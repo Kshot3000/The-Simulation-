@@ -162,7 +162,22 @@ Two further facts bear on the idea:
 
 In the terms of this paper, a black hole is where two renderings of one source come apart as far as they can. One observer sees the outside world's whole future rush past, and another at the same distance sees it slow down. Neither is wrong. That is the agreement test at its most extreme, and it is why black holes are the natural place to look for whatever lies beneath time.
 
-The refined claim is this: **a black hole is a door to the far future for whoever can stand at its edge, and an end of time for whoever steps through.** The first half follows from tested physics, although no one has done it. The second half is what Einstein's theory predicts, and the theory is expected to fail before the center is reached.
+### The end-of-time hypothesis {.unnumbered}
+
+This paper's proposal about black holes can now be stated: **time runs so differently in and around a black hole that anything drawn in is sent to the end of time itself, and the center is where spacetime ends.**
+
+Three results support it.
+
+- **By the far-away clock, the fall never finishes.** Measured in the standard time of a distant observer, an object takes *infinitely* long to reach the horizon. On that accounting, everything that has ever fallen in crosses only after all of outside time has passed.
+- **The gap between clocks has no limit.** A clock held near the edge can fall behind the outside world by any amount, as Figure 9 shows. To the one holding it, the universe is on fast-forward.
+- **Spacetime does end inside.** Penrose proved in 1965 that, under broad conditions, some paths inside a black hole must simply stop [@38]. In a simple black hole every path that falls in does. In Einstein's theory the center is not an object. It is an edge, with no "after" on the other side.
+
+Two results limit it.
+
+- **The infinite wait depends on how the clocks are compared.** The falling traveler's own watch shows a short, finite trip, and the light reaching the traveler carries only a finite stretch of outside history. So the traveler reaches *an* end of time, for everything on that path. The theory does not say they arrive at the last moment of the universe.
+- **Fast time is not shown to be the cause.** In Einstein's equations the extreme clock rates and the ending both follow from the curvature of spacetime. The hypothesis goes further by making one produce the other, and nothing yet confirms that step.
+
+In the language of claim 3, the hypothesis has a natural reading. If space and time belong to the rendering, the center of a black hole may be **where the rendering stops** and only the source remains. That is speculation. It would fail if a theory of quantum gravity showed that spacetime carries on through the center, as some "bounce" proposals suggest.
 
 ## Claim 4: the book that writes itself
 
@@ -213,7 +228,7 @@ So claim 5 stays open. It is consistent with claims 1 to 4 and is not supported 
 | **1. Rendering** | Perception shown to be complete and undistorted, with no filling-in and no differences between observers given the same input. Existing data already point the other way. | Vision science |
 | **2. Constraint** | Independent, well-functioning observers whose *everyday* records cannot be reconciled even in principle. | Larger "Wigner's friend" tests |
 | **3. Interface** | A confirmed theory of quantum gravity in which spacetime is basic; or gravity shown to be unable to entangle two masses, which would undercut the idea that geometry is quantum at heart. | Tabletop gravity-entanglement proposals [@35; @36] |
-| **Black holes** | Clocks held near a horizon shown not to slow as relativity says; or signs of a surface or barrier at the horizon that stops anything falling through. | Observations of stars and gas near black holes, gravitational waves |
+| **Black holes** | Clocks held near a horizon shown not to slow as relativity says; or signs of a surface or barrier at the horizon that stops anything falling through; or a confirmed theory in which spacetime continues past the center. | Observations of stars and gas near black holes, gravitational waves, quantum gravity |
 | **4. Self-writing** | Not directly testable. It fails if the reasoning fails, for instance if deliberation could be shown to play no causal role in action. | Philosophy, neuroscience of decision |
 | **5. Experiencer** | It has no agreed test, which is its main weakness. A useful version would have to name a mental ability that persists when the brain activity known to support it is absent, under controlled conditions. | Consciousness research |
 | **Bridge** | If brains and physics compress in the same way, distortions of perceived space should follow the same kind of efficiency trade-off, detail lost against structure kept, that relates entanglement to geometry. If the two follow unrelated laws, the bridge fails. | Not yet worked out; this is the next step |
@@ -270,4 +285,5 @@ The computation uses free fermions at half filling on a lattice with nearest-nei
 35. Bose, S., et al. (2017). Spin entanglement witness for quantum gravity. *Physical Review Letters*, 119, 240401.
 36. Marletto, C., & Vedral, V. (2017). Gravitationally induced entanglement between two massive particles is sufficient evidence of quantum effects in gravity. *Physical Review Letters*, 119, 240402.
 37. Hawking, S. W. (1975). Particle creation by black holes. *Communications in Mathematical Physics*, 43, 199–220.
+38. Penrose, R. (1965). Gravitational collapse and space-time singularities. *Physical Review Letters*, 14, 57–59.
 :::
