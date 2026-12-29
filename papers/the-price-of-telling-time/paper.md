@@ -4,7 +4,7 @@ A clock can keep time in silence, or it can tell others. We compare the least en
 
 $$\frac h{2\tau}\Big(1-\frac1k\Big)$$
 
-above its lowest state. A clock that announces every tick, with a messenger that leaves at that tick and carries the time with it, needs at least $k$ times as much. So every announcement costs as much as the whole silent clock, and entangling the messengers does not help. If the reader may sometimes be wrong, the price falls along an exact curve, which we give, and the factor $k$ stays. The proofs are short and the bounds can be reached. We then ask what gravity makes of this. A silent clock could tick as finely as about the Planck time for as long as it likes. A clock that carries its own energy, is no larger than light crosses in one tick, and announces every tick cannot be finer than $(2\pi t_P^2T)^{1/3}$ if it runs for a time $T$. For the age of the universe that is $2\times10^{-23}$ seconds. The size of this limit is known from other arguments, which have been disputed. The energy part rests on proof, and the gravity part is theory. Of nine tests with rules fixed in advance, six passed and three failed as written, none against the proofs. We found no earlier statement of the factor $k$ or of the curve.
+above its lowest state. A clock that announces every tick, with a messenger that leaves at that tick and carries the time with it, needs at least $k$ times as much. So every announcement costs as much as the whole silent clock, and entangling the messengers does not help. If the reader may sometimes be wrong, the price falls along an exact curve, which we give, and the factor $k$ stays. Two people whose clocks drift must also spend power for as long as they want to agree, and we give a simple recipe for it. The proofs are short and the bounds can be reached. We then ask what gravity makes of this. A silent clock could tick as finely as about the Planck time for as long as it likes. A clock that carries its own energy, is no larger than light crosses in one tick, and announces every tick cannot be finer than $(2\pi t_P^2T)^{1/3}$ if it runs for a time $T$. For the age of the universe that is $2\times10^{-23}$ seconds. The size of this limit is known from other arguments, which have been disputed. The energy part rests on proof, and the gravity part is theory. Of thirteen tests with rules fixed in advance, nine passed and four failed as written, none against the proofs. We found no earlier statement of the factor $k$ or of the curve.
 
 ## The question
 
@@ -88,6 +88,29 @@ The proof uses nothing about messengers except how they move in time, so the sam
 
 Short rows of ticks cost somewhat less than the formula, because there are fewer wrong answers. At $P=0.9$ we found $0.25$ for 8 ticks and $0.30$ for 32, where the formula gives $0.32$.
 
+## Staying in agreement
+
+Two people each carry a silent clock. If the clocks were perfect, they would agree for ever at no further cost. Real clocks drift. Let the difference between the two wander at random, so that its variance grows by $D$ in each unit of time. To stay in agreement one of them must send word now and then. How much power does that take, if the variance of the difference must never exceed $V$?
+
+One flash with mean energy $\varepsilon$ can tell its time with a typical error $s$, where $\varepsilon s\ge c\hbar$ and $c=1.376$. This constant comes from the Airy function and belongs to a known kind of uncertainty relation. The receiver moves their clock part of the way towards what the flash says.
+
+**A simple recipe.** *Among flashes that are read alike whatever the time is, and corrections of this simple kind, the least power is*
+
+$$P=\frac{2c\,\hbar D}{V^{3/2}}\approx2.75\,\frac{\hbar D}{V^{3/2}} .$$
+
+*It is reached by waiting until half of the allowed variance is new drift, and then sending one flash whose own error is as large as the whole allowance, $s=\sqrt V$.*
+
+*Proof.* Let the drift between flashes add a share $\theta$ of $V$. The flash must then bring the variance from $V$ down to $V(1-\theta)$. For the best correction of this kind the inverse variances add, so $1/s^2=\frac1V\big(\frac1{1-\theta}-1\big)$. Flashes come every $\theta V/D$. The power is $\frac{c\hbar}s\cdot\frac D{\theta V}=\frac{c\hbar D}{V^{3/2}}\cdot\frac1{\sqrt{\theta(1-\theta)}}$, which is least at $\theta=\frac12$. $\blacksquare$
+
+::: {.fig data-fig="agree" data-cap="**Figure 3. Keeping in step.** The blue line is the variance of the difference between two clocks. It grows with drift and drops at each flash. The slider sets how much drift is allowed to build up before the next flash."}
+:::
+
+Keeping time takes a store of energy, once. Keeping *agreement* takes power, for as long as it lasts. Agreeing twice as closely takes 2.8 times the power.
+
+**The recipe can be beaten.** The receiver already knows roughly what time it is, and a flash can be designed around that. If that knowledge is described by a normal curve each time, the best flash and the best reading bring the power down to about $1.1\,\hbar D/V^{3/2}$ (1.10 on our grid and 1.06 on a finer one), with a flash each time drift has used up 30% of the allowance. This is a numerical result under that assumption, not a proof. We do not know the true least power.
+
+The way the power grows is known. Berry, Hall and Wiseman proved the same law, up to a constant, for light that follows a wandering phase [@11].
+
 ## Three ways around it
 
 The theorem says exactly what has to be paid for. It also shows what does not.
@@ -114,7 +137,7 @@ $$\tau\ge\big(2\pi\,t_P^2\,T\big)^{1/3}.$$
 
 For the age of the universe this is $2.0\times10^{-23}$ seconds. In that time light crosses 6 millionths of a billionth of a metre, a few times the width of a proton. Such a clock could announce at most $2\times10^{40}$ ticks since the Big Bang, out of some $10^{61}$ Planck times.
 
-::: {.fig data-fig="fine" data-cap="**Figure 3. Silence is finer.** The finest tick allowed against the running time, for a clock that carries its own energy. This is theory, not proof."}
+::: {.fig data-fig="fine" data-cap="**Figure 4. Silence is finer.** The finest tick allowed against the running time, for a clock that carries its own energy. This is theory, not proof."}
 :::
 
 The cube root is not new. Ng and van Dam found the same law without the factor $2\pi$, from the spreading of a clock's position over time [@3; @4]. It has been disputed. Baez and Olson showed that a clock tied to a heavy rod escapes that argument and can reach the Planck length [@5]. Our reading suggests how both can be right. A clock has no such limit for keeping time. It has one for telling time, if it must pay for every tick from its own store.
@@ -125,7 +148,7 @@ The cube root is not new. Ng and van Dam found the same law without the factor $
 
 **Time that is told costs more than time that is kept.** This holds for any clock in ordinary quantum mechanics, not only in a model.
 
-**What it says about the theory.** The Inner Simulation says that each of us renders time, and that a common time comes from comparing. The result does not prove that. It adds a price. Private time is cheap. Each piece of common time has to be paid for, tick by tick, unless we carry clocks that already agree.
+**What it says about the theory.** The Inner Simulation says that each of us renders time, and that a common time comes from comparing. The result does not prove that. It adds a price. Private time is cheap. Each piece of common time has to be paid for, tick by tick, unless we carry clocks that already agree. And since real clocks drift, even that agreement fades unless power is spent on it.
 
 ## Tests
 
@@ -152,18 +175,27 @@ The rules for each round were committed to the repository before its first run.
 
 The last two mean that we have not shown how fast short rows approach the curve. Theorem 3 is about endless rows and does not depend on it.
 
+**Round four, on staying in agreement. Three passed and one failed as written.**
+
+| Test | Result | What happened |
+|:---|:---|:----------|
+| **One flash:** is the constant $c$ equal to 1.376 within 0.5%? | **Passed** | 1.3761. |
+| **The recipe:** does it hold the variance at $V$ within 2% for 200,000 simulated pairs of clocks? | **Passed** | 0.999 of $V$. |
+| **Other waiting times:** does none of 13 need less power? | **Passed** | The least was at one half. |
+| **Smarter flashes:** do they save less than half of the power? | **Failed** | They save 60%. |
+
 ## What is new and what is not
 
 The bound for the silent clock is Margolus and Levitin's [@1]. They also noted that the rates of separate systems add up. Lloyd used their bound to count the ticks and clicks that fit into a region of space before it becomes a black hole [@6]. He counts the energy of signals in the total, but does not work out what each tick's news must cost. Limits on how much information a given power can carry are also known, and grow in the same way, with the square of the rate [@7].
 
-For a fixed number of evenly spaced levels, Nair and colleagues found the best states when mistakes are allowed [@9]. Their amplitudes have the same form as ours, but they give no closed formula and no limit for many ticks. A recent paper gives a least energy for a single record that can be told apart within the time set by its temperature [@10]. We could read only a summary of it.
+For a fixed number of evenly spaced levels, Nair and colleagues found the best states when mistakes are allowed [@9]. Their amplitudes have the same form as ours, but they give no closed formula and no limit for many ticks. A recent paper gives a least energy for a single record that can be told apart within the time set by its temperature [@10]. We could read only a summary of it. The growth of the power needed to stay in agreement is due to Berry, Hall and Wiseman [@11].
 
-What this paper adds is the factor $k$ between keeping time and telling it, a proof of the silent bound that does not need the motion to repeat, the exact curve when mistakes are allowed, for any energy levels, and the reading of the disputed cube-root law. We found no earlier statement of these in several searches.
+What this paper adds is the factor $k$ between keeping time and telling it, a proof of the silent bound that does not need the motion to repeat, the exact curve when mistakes are allowed, for any energy levels, the recipe for staying in agreement, and the reading of the disputed cube-root law. We found no earlier statement of these in several searches.
 
 ## Limits
 
 - **The curve is for endless rows.** For short rows with mistakes we have numbers but no proof.
-- **One messenger per tick.** Section 5 lists what is not covered.
+- **One messenger per tick.** Section 6 lists what is not covered.
 - **Gravity is treated roughly.** The black hole condition is a rule of thumb here, and no accepted theory covers clocks this fine.
 - **It has not been peer reviewed.**
 
@@ -173,7 +205,7 @@ A clock can keep perfect time in silence for a fixed amount of energy. To announ
 
 ## Methods {.unnumbered}
 
-The searches are linear programs on a fine grid. The simulation follows the full quantum state of a clock with energy proportional to its momentum and three messengers with four levels each, on 1,536 positions. The wrong guesses in it come from the width of the clock's packet. Everything can be reproduced with [`tests.py`](tests.py) (a few seconds), [`mistakes.py`](mistakes.py) (about five minutes) and [`mistakes_two.py`](mistakes_two.py) (one minute).
+The searches are linear programs on a fine grid. The simulation follows the full quantum state of a clock with energy proportional to its momentum and three messengers with four levels each, on 1,536 positions. The wrong guesses in it come from the width of the clock's packet. Everything can be reproduced with [`tests.py`](tests.py) (a few seconds), [`mistakes.py`](mistakes.py) (about five minutes), [`mistakes_two.py`](mistakes_two.py) (one minute) and [`agree.py`](agree.py) (half a minute).
 
 ## References {.unnumbered}
 
@@ -188,4 +220,5 @@ The searches are linear programs on a fine grid. The simulation follows the full
 8. Gray, F., Schuster, S., Van-Brunt, A., & Visser, M. (2016). The Hawking cascade from a black hole is extremely sparse. *Classical and Quantum Gravity*, 33, 115003. [arXiv:1506.03975](https://arxiv.org/abs/1506.03975)
 9. Nair, R., Yen, B. J., Guha, S., Shapiro, J. H., & Pirandola, S. (2012). Symmetric M-ary phase discrimination using quantum-optical probe states. *Physical Review A*, 86, 022306. [arXiv:1206.0673](https://arxiv.org/abs/1206.0673)
 10. Sanna, A. P., Cadoni, M., et al. (2026). Quantum speed limit in thermal time and the price of resolvable records. [arXiv:2612.36988](https://arxiv.org/abs/2612.36988)
+11. Berry, D. W., Hall, M. J. W., & Wiseman, H. M. (2013). Stochastic Heisenberg limit: Optimal estimation of a fluctuating phase. *Physical Review Letters*, 111, 113601. [arXiv:1306.1279](https://arxiv.org/abs/1306.1279)
 :::
