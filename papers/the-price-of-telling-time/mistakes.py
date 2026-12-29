@@ -34,7 +34,7 @@ def levels(P, k=2000):
     f = lambda lm: top(np.exp(lm)).sum() ** 2 / k - P; a = top(np.exp(brentq(f, -8, 8))); return float(a ** 2 @ c)
 
 
-def search(job):
+def search(job, goal=.9):
     k, seed = job; N = 8 * k; x = np.arange(N) / N; n = np.arange(k); ph = np.exp(-2j * np.pi * np.outer(n, x)); rng = np.random.default_rng([k, seed])
     def run(mu, a, steps=400):
         old = -9
@@ -52,7 +52,7 @@ def search(job):
     a0 = np.exp(-x * rng.uniform(0, 3)) * (1 + .5 * rng.normal(size=N)) + 0j; a0 /= np.linalg.norm(a0); lo, hi = .05, 6.; a = a0
     for _ in range(16):
         mu = np.sqrt(lo * hi); P, E, a = run(mu, a if _ else a0)
-        if P > .9: lo = mu
+        if P > goal: lo = mu
         else: hi = mu
     return k, P, E
 
