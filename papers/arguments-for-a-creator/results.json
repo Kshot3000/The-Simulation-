@@ -1,0 +1,26 @@
+{
+ "steps_help": {
+  "reached": 9,
+  "of": 200,
+  "median_generation": 15277,
+  "irreducible": 8,
+  "parts": [
+   8,
+   10,
+   11
+  ]
+ },
+ "no_steps": {
+  "reached": 2,
+  "of": 200,
+  "median_generation": 9299,
+  "irreducible": 1,
+  "parts": [
+   9,
+   10,
+   11
+  ]
+ },
+ "test1": "argument stands",
+ "test2": "useful steps matter"
+}

@@ -18,3 +18,9 @@ Written and pushed on 29 December 2026, before `tests.py` was run. Lenski and co
 **What this cannot show.** It cannot show that any real biological system arose this way. The rewards are chosen by the model's author.
 
 **Ratings of the 20 arguments** are judgements, not tests. Strongest: the facts hold and no reply removes the argument. Fair: the facts mostly hold and the replies are serious. Weak: the facts hold at most in part, or a good natural explanation exists. Against the evidence: the main factual claim is contradicted by published findings.
+
+## Follow-up, written after the first run and before the second
+
+The first run gave "argument stands" by the rule above: only 9 of 200 runs reached the target with steps, and 2 of 200 without. Yet 8 of those 9 circuits were irreducible, which is what the argument says cannot happen. That suggests the obstacle is time, not possibility. If the chance per generation stays constant, ten times as many generations should lift 4.5% to about 37%.
+
+**Test 3.** The same model with new random numbers and 200,000 generations. *Time is the obstacle* if at least 25% of "steps help" runs reach the target and at least half of those are irreducible. Otherwise that explanation fails. The verdict of Test 1 is not changed by this.
