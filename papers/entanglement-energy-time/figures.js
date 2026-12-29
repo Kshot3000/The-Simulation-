@@ -1,0 +1,49 @@
+/* Figures for "Entanglement, Energy and Time". Uses the canvas helpers exposed by assets/anim.js. */
+(function () {
+  "use strict";
+  const { FIGS, C, dot, line, STILL } = window.FIGURES, Q = Math.PI / 2;
+  const units = x => { const d = (Math.PI - 2) / (4 * x); return Math.log2(1 + 2 * Math.sqrt(d * (1 - d))); };
+
+  FIGS.rest = {
+    label: "A half circle joining two distinct moments. A gold dot leaves one end, rests at the top, then moves on to the other. A bar shows the entanglement needed, which shrinks as energy and time grow.",
+    height: W => Math.min(W * .74, 390),
+    init(f) { f.x = 10; f.slider("Energy spread × time", Math.log(Q), Math.log(300), .01, Math.log(10), v => { f.x = Math.exp(v); f.t = 0; }, v => { const x = Math.exp(v); return x.toFixed(x < 10 ? 1 : 0) + " ħ"; }); },
+    draw(f) {
+      const g = f.g, base = f.H - 104, R = Math.min(f.W * .36, base - 34), cx = f.W / 2, x = f.x, span = 7, hold = 1.2;
+      const s = STILL ? x * .5 : Math.min(1, (f.t % (span + hold)) / span) * x;                 // turning time used so far
+      const a = s < Q / 2 ? s : s > x - Q / 2 ? s - (x - Q) : Q / 2;                             // angle from the first moment
+      g.beginPath(); g.arc(cx, base, R, Math.PI, 2 * Math.PI); g.strokeStyle = C.line; g.lineWidth = 3; g.stroke();
+      const P = u => [cx - R * Math.cos(2 * u), base - R * Math.sin(2 * u)], share = 1 - Q / x;
+      dot(g, ...P(Q / 2), 7 + 16 * share * Math.max(0, Math.min(1, (s - Q / 2) / Math.max(1e-6, x - Q))), C.panel);
+      dot(g, ...P(0), 8, C.blue); dot(g, ...P(Q), 8, C.blue); dot(g, ...P(a), 7, C.gold);
+      f.text("first moment", cx - R, base + 26, { align: "center", color: C.ink }); f.text("second moment", cx + R, base + 26, { align: "center", color: C.ink });
+      f.text("half way", cx, base - R + 42, { align: "center" });
+      const e = units(x), y = f.H - 22;
+      f.text("least entanglement: " + e.toFixed(2) + " units", 0, y - 8, { color: C.ink }); f.text("1", f.W, y - 8, { align: "right" });
+      g.fillStyle = C.panel; g.fillRect(0, y, f.W, 14); g.fillStyle = C.blue; g.fillRect(0, y, f.W * e, 14);
+      f.say(share < .01 ? "The least energy and time that allow two distinct moments. No time to rest, so entanglement is at its dearest." :
+        "It rests half way for " + (share * 100).toFixed(share > .99 ? 1 : 0) + "% of the time. Two distinct moments then need " + e.toFixed(2) + " units.");
+    }
+  };
+
+  FIGS.price = {
+    label: "Least entanglement against energy spread times time. The curve falls steadily. Dots from a numerical search lie on or just above it, and nothing lies below.",
+    height: W => Math.min(W * .74, 400),
+    init(f) { f.k = STILL ? 1 : 0; },
+    live: f => f.k < 1,
+    draw(f, dt) {
+      f.k = STILL ? 1 : Math.min(1, f.k + dt / 2.5);
+      const g = f.g, L = 40, R = f.W - 14, T = 30, B = f.H - 46, l0 = Math.log(Q), l1 = Math.log(60);
+      const X = x => L + (R - L) * (Math.log(x) - l0) / (l1 - l0), Y = e => B - (B - T) * e;
+      f.text("Entanglement, in units", 0, 14); f.text("energy spread × time, in units of ħ", (L + R) / 2, B + 40, { align: "center" });
+      const end = l0 + (l1 - l0) * f.k, pts = []; for (let i = 0; i <= 120; i++) { const v = Math.exp(l0 + (end - l0) * i / 120); pts.push([X(v), Y(units(v))]); }
+      g.beginPath(); g.moveTo(X(Q), B); pts.forEach(p => g.lineTo(...p)); g.lineTo(pts[120][0], B); g.closePath(); g.fillStyle = C.panel; g.fill();
+      [0, .25, .5, .75, 1].forEach(e => { line(g, L, Y(e), R, Y(e), C.line, 1); f.text(String(e), L - 8, Y(e) + 4, { align: "right" }); });
+      [2, 5, 10, 20, 40].forEach(x => f.text(String(x), X(x), B + 19, { align: "center" }));
+      g.beginPath(); pts.forEach((p, i) => i ? g.lineTo(...p) : g.moveTo(...p)); g.strokeStyle = C.ink; g.lineWidth = 2; g.stroke();
+      g.globalAlpha = .8; PRICE.forEach(p => { if (Math.log(p[0]) <= end) dot(g, X(p[0]), Y(p[1]), 4.5, C.blue); }); g.globalAlpha = 1;
+      f.text("ruled out", X(4), Y(.2), { align: "center", color: C.ink });
+      f.say("No history found lies below the line. The dots at 3 sit slightly high because the search stopped short.");
+    }
+  };
+})();
