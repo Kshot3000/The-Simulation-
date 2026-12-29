@@ -35,6 +35,21 @@
     }
   };
 
+  FIGS.agree = {
+    label: "The variance of the difference between two clocks over time. It climbs steadily and drops each time a flash is sent, never passing the allowed limit. Least power is needed when half of the allowance is drift.",
+    height: W => Math.min(W * .7, 370),
+    init(f) { f.q = .5; f.slider("Share of the allowance used by drift", .1, .9, .05, .5, v => { f.q = +v; }, v => Math.round(v * 100) + "%"); },
+    draw(f) {
+      const g = f.g, q = f.q, L = 58, R = f.W - 14, T = 58, B = f.H - 40, span = 4, t0 = STILL ? 0 : f.t * .35, X = t => L + (R - L) * (t - t0) / span, Y = v => B - (B - T) * v / 1.08;
+      line(g, L, Y(1), R, Y(1), C.gold, 2); f.text("limit", L - 8, Y(1) + 4, { align: "right" }); line(g, L, Y(0), R, Y(0), C.line, 1); f.text("0", L - 8, Y(0) + 4, { align: "right" });
+      f.text("Variance of the difference", 0, 14); f.text("time", (L + R) / 2, B + 26, { align: "center" });
+      g.save(); g.beginPath(); g.rect(L, 18, R - L, B - 18); g.clip(); g.beginPath(); const n0 = Math.floor(t0 / q);
+      for (let n = n0; n * q < t0 + span; n++) { n === n0 ? g.moveTo(X(n * q), Y(1 - q)) : g.lineTo(X(n * q), Y(1 - q)); g.lineTo(X((n + 1) * q), Y(1)); } g.strokeStyle = C.blue; g.lineWidth = 2.5; g.stroke();
+      const r = 3 + 4.5 * Math.sqrt(q / (1 - q)) ** .7; for (let n = n0; n * q < t0 + span; n++) dot(g, X(n * q), 38, Math.min(12, r), C.gold); g.restore();
+      const p = 1.376 / Math.sqrt(q * (1 - q)); f.say("Power needed: " + p.toFixed(2) + " in units of ħD/V¹·⁵" + (Math.abs(q - .5) < .01 ? ", the least for this recipe." : ", " + Math.round((p / 2.752 - 1) * 100) + "% more than the least.") + " Larger dots are flashes with more energy.");
+    }
+  };
+
   FIGS.fine = {
     label: "The finest possible tick against how long the clock has to run. For a silent clock it stays near the Planck time. For a clock that announces every tick it rises with the cube root of the running time.",
     height: W => Math.min(W * .82, 430),
