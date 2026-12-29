@@ -74,6 +74,26 @@
     }
   };
 
+  FIGS.wait = {
+    label: "A strip of squares, one per clock reading. Eight of them show new moments and the rest repeat the last one. A bar shows the entanglement needed, which shrinks as waiting grows.",
+    height: W => Math.min(W * .62, 330),
+    init(f) { f.M = 64; f.sl = f.slider("Clock readings", 3, 9, 1, 6, v => { f.M = Math.pow(2, v); f.t = 0; }, v => String(Math.pow(2, v))); },
+    draw(f) {
+      const g = f.g, k = 8, M = f.M, bar = 46, H = f.H - bar - 30, now = STILL ? M : Math.floor((f.t * M / 6) % (M * 1.25));
+      let c = 1; while (Math.ceil(M / c) * (f.W / c) > H) c++;
+      const s = f.W / c, tint = i => i >= k - 1 ? C.panel : i % 2 ? C.gold : C.blue;
+      for (let i = 0; i < M; i++) {
+        const x = (i % c) * s, y = Math.floor(i / c) * s, m = Math.min(i, k - 1);
+        g.globalAlpha = i <= now ? (m < k - 1 ? .4 + .6 * ((m >> 1) + 1) / 4 : 1) : .12; g.fillStyle = i <= now ? tint(i) : C.line; g.fillRect(x + s * .06, y + s * .06, s * .88, s * .88); g.globalAlpha = 1;
+        if (i === k - 1 && i <= now) { g.strokeStyle = C.ink; g.lineWidth = 1.5; g.strokeRect(x + s * .06, y + s * .06, s * .88, s * .88); }
+      }
+      const e = 2 * Math.log2((k - 1) / Math.sqrt(M) + Math.sqrt(1 - (k - 1) / M)), y = f.H - 24;
+      f.text("least entanglement: " + e.toFixed(2) + " units", 0, y - 8, { color: C.ink }); f.text("3", f.W, y - 8, { align: "right" });
+      g.fillStyle = C.panel; g.fillRect(0, y, f.W, 14); g.fillStyle = C.blue; g.fillRect(0, y, f.W * e / 3, 14);
+      f.say(M === 8 ? "Eight readings, eight moments, no waiting. This costs the full 3 units." : "Eight distinct moments, then " + (M - 8) + " readings with nothing new. The same history costs " + e.toFixed(2) + " units instead of 3.");
+    }
+  };
+
   FIGS.scatter = {
     label: "Advantage in telling the time against two to the power of the entanglement. Slices of time lie on or just above the diagonal. Leaky universes lie on or below it.",
     height: W => Math.min(W * .9, 470),
