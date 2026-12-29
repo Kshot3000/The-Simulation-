@@ -1,6 +1,6 @@
 ## Abstract {.unnumbered}
 
-Nobody experiences reality directly. Each of us lives inside a model that a brain builds from a thin stream of data, and physics increasingly suggests that space and time may themselves be a surface layer over something deeper. This paper joins the two observations into one framework, the *inner simulation*. It makes five claims: (1) every observer lives in a rendering, not in the source; (2) the source is real and constrains every rendering, so what survives a change of observer is our best guide to it; (3) space and time belong to the rendered layer; (4) a complete source can still be "written" partly by the choices inside it; and (5) whether something beyond the brain does the experiencing is an open question. The claims are not equally supported, and each is graded. The first has strong evidence. The second is supported and testable. The third is a serious research program without confirmation. The fourth is a philosophical position compatible with the evidence. The fifth is a conjecture that current evidence does not favor. A small computation shows a two-dimensional space being recovered from quantum entanglement alone (shape correlation 0.977), and forty distorted observers agreeing on its structure while disagreeing about its appearance. Four exact results are derived, including that in a timeless quantum model the average change seen from inside equals a measure of entanglement. Six tests with pass rules fixed in advance gave three passes and three failures, and the theory was revised to fit. The framework as a whole is not proven, and the paper says what would refute it.
+Nobody experiences reality directly. Each of us lives inside a model that a brain builds from a thin stream of data, and physics increasingly suggests that space and time may themselves be a surface layer over something deeper. This paper joins the two observations into one framework, the *inner simulation*. It makes five claims: (1) every observer lives in a rendering, not in the source; (2) the source is real and constrains every rendering, so what survives a change of observer is our best guide to it; (3) space and time belong to the rendered layer; (4) a complete source can still be "written" partly by the choices inside it; and (5) whether something beyond the brain does the experiencing is an open question. The claims are not equally supported, and each is graded. The first has strong evidence. The second is supported and testable. The third is a serious research program without confirmation. The fourth is a philosophical position compatible with the evidence. The fifth is a conjecture that current evidence does not favor. A small computation shows a two-dimensional space being recovered from quantum entanglement alone (shape correlation 0.977), and forty distorted observers agreeing on its structure while disagreeing about its appearance. Four exact results are derived, including that in a timeless quantum model the average change seen from inside equals a measure of entanglement. Six tests with pass rules fixed in advance gave three passes and three failures, and the theory was revised to fit. A second round asked whether each of us lives in a private world cut off from reality. No observer inside a finite world can experience all of it, which can be proven, but one test passed and four failed: our renderings are incomplete and personal, and they still carry a great deal of truth. The framework as a whole is not proven, and the paper says what would refute it.
 
 ## What this paper claims, and what it does not
 
@@ -211,7 +211,7 @@ So claim 5 stays open. It is consistent with claims 1 to 4 and is not supported 
 
 ## What can be proven
 
-Some questions in this theory can be settled with mathematics. The four results below are exact within their stated assumptions. They are known mathematics applied to this framework, not new theorems, and each was also checked numerically.
+Some questions in this theory can be settled with mathematics. The results below are exact within their stated assumptions. They are known mathematics applied to this framework, not new theorems, and each was also checked numerically.
 
 **Result 1. No set of preset local answers can do what entangled particles do.** Each particle would carry an answer, $+1$ or $-1$, for each of two possible questions: $a, a'$ on one side and $b, b'$ on the other. That makes only 16 possible instruction sets. For every one,
 
@@ -245,6 +245,20 @@ The measured slopes match the predicted $2/\xi$ to within 3% at four values of $
 $$\frac{d\theta}{d\tau}\le-\frac{\theta^2}{3},$$
 
 so a bundle that has begun to converge must come to a focus within a time $3/|\theta_0|$. Inside a horizon even outgoing light converges, and Penrose's theorem builds on the same focusing, applied to light, to show that some paths cannot continue [@38]. Clock rates appear nowhere in the argument. For a simple black hole the longest possible time from horizon to center is exactly $\tfrac{\pi}{2}\,r_s/c$, which is about 67 seconds for the one in the middle of our galaxy. Firing a rocket cannot extend it.
+
+**Result 5. Nobody inside a world can experience all of it.** Let the world be made of an observer with $m$ possible states and everything else with $n\ge 2$, giving $mn$ possible worlds. If what you experience is fixed by the state you are in, there are at most $m$ experiences for $mn$ worlds. Some different worlds must therefore feel exactly the same from inside, and if all are equally likely, the chance of naming the true one is at most
+
+$$\frac{m}{mn}=\frac1n .$$
+
+No better brain, instrument or training escapes this, because each becomes part of the observer. Breuer proved a stronger version that covers quantum systems too [@41]. The result has two conditions. The world must have finitely many distinguishable states, and experience must depend only on the observer's own state. Someone who accepts claim 5 may deny the second.
+
+**Result 6. One look cannot reveal even one particle.** For a single two-level quantum particle in an unknown pure state, the best possible measurement recovers the state with average fidelity $2/3$, where $1$ is perfect and a blind guess scores $1/2$. With $N$ identical copies the limit is $(N+1)/(N+2)$, which reaches 1 only for endless copies [@42]. A simulation of 400,000 single looks gave 0.667.
+
+**Result 7. Behavior cannot show what it is like inside.** Suppose every inner experience were swapped for another by a relabeling $\pi$, and actions were chosen by undoing the swap first. With $R$ for rendering and $B$ for behavior,
+
+$$(B\circ\pi^{-1})\circ(\pi\circ R)=B\circ R,$$
+
+so nothing the person says or does would change. Whether your red feels like my red cannot be settled by behavior alone. This is a limit on proof, and not evidence that our reds differ.
 
 ### A better "because" {.unnumbered}
 
@@ -286,10 +300,43 @@ By the rules as written the fifth test passed, which gives the count of three. I
 
 **The bridge.** The human brain's visual map is roughly logarithmic: a step near the center of gaze gets far more cortex than the same step at the edge [@40]. Entanglement distance is logarithmic too, but only in systems with no energy gap (Result 3). When each law was fitted to near distances and asked to predict far ones, the logarithm won easily in the gapless system and lost to a straight line in the gapped one. The bridge survives only in a narrower form: *brains and quantum space may share a law where neither has a built-in scale.* Both could follow from that lack of scale alone, with no deeper link, so this is not yet evidence for the bridge.
 
+### Round two: is each of us in a private world? {.unnumbered}
+
+The boldest reading of this theory is that nobody can see true reality and each of us lives in a simulation of our own. That is several claims, and they do not stand or fall together. Color is a good place to test them, because the light, the eye and the differences between people can all be measured. The people here are simulated, using a published model of normal color vision fitted to 75 real observers [@43]. The surfaces are measured from real materials. The pass rules were again posted before the first run. A difference of about 1 on the color scale used is just noticeable.
+
+| Claim | Result | What was found |
+|:---|:---|:----------|
+| **We cannot see reality completely** | **Passed** | 99.9% of 1,269 real surfaces have a possible twin that looks identical in daylight and is physically different. |
+| **The same light gives two people different colors** | **Failed** | True on a narrow-band screen (typical mismatch 2.6, noticeable for 91% of pairs). Not on an ordinary one (0.5, 7% of pairs). The rule required both. |
+| **Color alone makes every private world unique** | **Failed** | Only 0.4% of 1,000 people had no near-match. For most, someone else sees almost the same colors. |
+| **Experience tells us nothing about reality** | **Failed** | Three signals from the eye predicted 94% of the variation in how 1,348 unfamiliar objects reflect light. |
+| **What is hidden from us stays hidden** | **Failed** | Changing the lamp exposed 99.4% of the hidden twins. |
+
+**What we miss.** The eye reduces the whole spectrum of a light to three numbers. Sampled at 65 wavelengths, that leaves 62 directions in which a surface can change with no effect on what is seen. The twins are computed, not materials found in nature, but nothing in physics forbids them.
+
+::: {.fig data-fig="twins" data-cap="**Figure 15. Two realities, one experience.** Computed from measured surfaces. In daylight each pair looks identical, though the curves show that the two surfaces are different. Turn the light toward a lamp and they come apart. Each pair was picked for having a typical split, not the largest."}
+:::
+
+**What we do not miss.** The three signals still carry most of what matters about the objects around us. Overall lightness is not the whole story: with it removed, in a check added afterwards, the figure was 86%. And one change of lamp breaks nearly every tie. Reality cannot be taken in at a glance, but it can be questioned from another angle.
+
+**Whose world is it?** On a narrow-band screen, a match that is perfect for one person is visibly wrong for most others, with neither of them in error.
+
+::: {.fig data-fig="people" data-cap="**Figure 16. One screen, six people.** Computed. In each disc the left half is a real surface and the right half is a screen that person 1 has adjusted to match it. The other five are the next five simulated people drawn, not chosen. Colors are approximate, since your own screen and eyes come between you and them."}
+:::
+
+Color alone does not make anyone's world unique, but color is one thread of experience. Wang, Murai and Whitney measured where nine people saw objects and how large they looked. Each had a personal pattern of stretched and squeezed space: a person's results matched their own at another session ($r=0.71$) far better than they matched other people's ($r=0.22$) [@44]. That is direct human evidence for private renderings, from a small group.
+
+**What people share.** Kawakita and colleagues compared how groups of people judge the similarity of 93 colors, without telling the computer which color was which. Two groups with typical color vision could be lined up by structure alone, with the right color first 51% of the time against 1% by chance. Typical and atypical groups could not, at 3.8% [@45]. The worlds are private, and among similar brains they are built to nearly the same plan. The authors are careful to say, as Result 7 implies, that matching structure does not prove matching experience.
+
+**How the brain decides what is real.** In a 2025 brain-imaging study of 26 people, stronger activity in one visual region predicted that they would judge an image real, whether or not it was. Vivid imagination could cross the line [@46]. The feeling that something is real is itself a product of the brain.
+
+**The verdict.** "Nobody can experience all of reality" is proven, under the two conditions in Result 5. "Each of us has our own rendering" is supported by human evidence. "We cannot experience true reality *at all*" fails: what we have is a partial and personal view of something real, and it can be improved. Some philosophers would go further and say that seeing part of reality is still seeing reality itself. These tests do not rule that out. What cannot be proven, by Result 7, is what anyone else's world feels like.
+
 ### What changed because of the tests {.unnumbered}
 
 - The black hole hypothesis no longer says that fast time causes the end of time. It now points to entanglement, as a conjecture.
 - Claim 2 now requires independent errors, not just agreement.
+- Claim 1 now says that a rendering is incomplete and personal, not cut off from reality. The stronger reading failed.
 - Claim 3 now carries an open problem: why is the universe in a state that looks like space?
 - The bridge hypothesis is limited to systems without a built-in scale.
 
@@ -328,7 +375,7 @@ We never get to read the original. But every experiment is a comparison between 
 
 ## Methods {.unnumbered}
 
-The computation uses free fermions at half filling on a lattice with nearest-neighbor hopping of strength 1 and a staggered on-site mass of 1. The ground state is Gaussian, so the entropy of any one or two sites follows exactly from the correlation matrix $C_{ij}=\langle c_i^\dagger c_j\rangle$, and the mutual information is $I_{ij}=S_i+S_j-S_{ij}$. Each pair is given a length $1-\ln(I_{ij}/I_{\max})$, shortest paths through the resulting network define distance, and classical multidimensional scaling gives the coordinates. Shape correlation is $\sqrt{1-d}$, where $d$ is the Procrustes disparity. Dimension shares are fractions of the sum of positive eigenvalues. The random control uses symmetric Gaussian couplings between 100 sites. The unrelated-source comparison uses 200 pairs of independent 50-site random systems. The Bell figures come from 200,000 simulated pairs per setting. The clock rates in Section 6 are standard results for the Schwarzschild geometry, checked by tracing light rays numerically in `code/black_hole_clocks.py`. The rest can be reproduced with `code/space_from_entanglement.py`, except the unrelated-source comparison, which is in `code/null_comparison.py`. The exact results are checked in `code/exact_results.py` and the tests are in `code/tests.py`. Their pass rules were committed to the repository before the first run. Afterwards an error in one integral was corrected, which changed no verdict, the harder follow-up to the fifth test was added, and the third test was repeated on a sheet with bond strengths varied by up to 20%. The repeat was needed because a perfectly symmetric sheet folds mirror-image sites together when scrambled, which exaggerated the loss of space. The verdict held, and the repeated figures are the ones quoted.
+The computation uses free fermions at half filling on a lattice with nearest-neighbor hopping of strength 1 and a staggered on-site mass of 1. The ground state is Gaussian, so the entropy of any one or two sites follows exactly from the correlation matrix $C_{ij}=\langle c_i^\dagger c_j\rangle$, and the mutual information is $I_{ij}=S_i+S_j-S_{ij}$. Each pair is given a length $1-\ln(I_{ij}/I_{\max})$, shortest paths through the resulting network define distance, and classical multidimensional scaling gives the coordinates. Shape correlation is $\sqrt{1-d}$, where $d$ is the Procrustes disparity. Dimension shares are fractions of the sum of positive eigenvalues. The random control uses symmetric Gaussian couplings between 100 sites. The unrelated-source comparison uses 200 pairs of independent 50-site random systems. The Bell figures come from 200,000 simulated pairs per setting. The clock rates in Section 6 are standard results for the Schwarzschild geometry, checked by tracing light rays numerically in `code/black_hole_clocks.py`. The rest can be reproduced with `code/space_from_entanglement.py`, except the unrelated-source comparison, which is in `code/null_comparison.py`. The exact results are checked in `code/exact_results.py` and the tests are in `code/tests.py`. The second round is in `code/private_worlds.py`. It uses light sampled every 5 nm from 390 to 710 nm, observers aged 32 viewing a 10-degree patch, the between-person spreads published in [@43], and the CIEDE2000 color difference. The model may overstate the spread between people, and cutting it by 20% changed no verdict. All pass rules were committed to the repository before the first run. After the first round an error in one integral was corrected, which changed no verdict, the harder follow-up to the fifth test was added, and the third test was repeated on a sheet with bond strengths varied by up to 20%. The repeat was needed because a perfectly symmetric sheet folds mirror-image sites together when scrambled, which exaggerated the loss of space. The verdict held, and the repeated figures are the ones quoted.
 
 ## References {.unnumbered}
 
@@ -373,4 +420,10 @@ The computation uses free fermions at half filling on a lattice with nearest-nei
 38. Penrose, R. (1965). Gravitational collapse and space-time singularities. *Physical Review Letters*, 14, 57–59.
 39. Hayward, S. A. (2006). Formation and evaporation of nonsingular black holes. *Physical Review Letters*, 96, 031103.
 40. Horton, J. C., & Hoyt, W. F. (1991). The representation of the visual field in human striate cortex. *Archives of Ophthalmology*, 109, 816–824.
+41. Breuer, T. (1995). The impossibility of accurate state self-measurements. *Philosophy of Science*, 62(2), 197–214.
+42. Massar, S., & Popescu, S. (1995). Optimal extraction of information from finite quantum ensembles. *Physical Review Letters*, 74, 1259–1263.
+43. Asano, Y., Fairchild, M. D., & Blondé, L. (2016). Individual colorimetric observer model. *PLoS ONE*, 11(2), e0145671. [doi:10.1371/journal.pone.0145671](https://doi.org/10.1371/journal.pone.0145671)
+44. Wang, Z., Murai, Y., & Whitney, D. (2020). Idiosyncratic perception: a link between acuity, perceived position and apparent size. *Proceedings of the Royal Society B*, 287, 20200825. [doi:10.1098/rspb.2020.0825](https://doi.org/10.1098/rspb.2020.0825)
+45. Kawakita, G., Zeleznikow-Johnston, A., Takeda, K., Tsuchiya, N., & Oizumi, M. (2025). Is my "red" your "red"?: Evaluating structural correspondences between color similarity judgments using unsupervised alignment. *iScience*, 28(3), 112029. [doi:10.1016/j.isci.2025.112029](https://doi.org/10.1016/j.isci.2025.112029)
+46. Dijkstra, N., et al. (2025). A neural basis for distinguishing imagination from reality. *Neuron*. [doi:10.1016/j.neuron.2025.05.015](https://doi.org/10.1016/j.neuron.2025.05.015)
 :::

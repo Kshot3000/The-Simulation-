@@ -38,6 +38,11 @@ CIEDE2000, for which about 1 is a just noticeable difference.
 Robustness, reported but not used for verdicts: P1 and P2 with the spread
 between people cut by 20%, because the model may overstate it by up to 22%.
 
+Added after the first run (the rules above are untouched, no verdict uses these):
+ * P4 follow-up: the same prediction after overall lightness is removed, since
+   lightness alone could account for a high score.
+ * export(): figure data for the website.
+
 Needs numpy (below 2.4), scipy and luxpy.
 """
 import json, pathlib
@@ -150,6 +155,42 @@ def twins(surf, eye):
     return np.array(out)
 
 
+def rgb(xyz, white):
+    """Screen color for a signal, taking this person's own white as white."""
+    x = np.asarray(xyz) / white * [.95047, 1, 1.08883]
+    c = x @ np.array([[3.2406, -1.5372, -.4986], [-.9689, 1.8758, .0415], [.0557, -.204, 1.057]]).T
+    c = np.clip(c, 0, 1); c = np.where(c > .0031308, 1.055 * c ** (1 / 2.4) - .055, 12.92 * c)
+    return "#" + "".join(f"{int(round(v * 255)):02x}" for v in c)
+
+
+def export(P, chart, munsell, T, dl, ok, eye):
+    # Twins: colorful surfaces of six hues whose split is nearest the median, so they are typical.
+    L = lab(munsell * D65 @ eye.T, eye @ D65); hue = np.degrees(np.arctan2(L[:, 2], L[:, 1])) % 360
+    pick = []
+    for h in range(0, 360, 60):
+        c = np.where(ok & (hue >= h) & (hue < h + 60) & (np.hypot(L[:, 1], L[:, 2]) > 20) & (L[:, 0] > 45))[0]
+        pick.append(int(c[np.argmin(np.abs(dl[c] - np.median(dl[ok])))]))
+    tw = []
+    for i in pick:
+        steps = []
+        for t in np.linspace(0, 1, 11):
+            S = (1 - t) * D65 + t * LAMP; w = eye @ S; a, b = eye @ (munsell[i] * S), eye @ (T[i] * S)
+            steps.append([rgb(a, w), rgb(b, w), round(float(de2000(lab(a, w), lab(b, w))), 1)])
+        tw.append(dict(a=np.round(munsell[i], 3).tolist(), b=np.round(T[i], 3).tolist(), s=steps))
+    # People: the first six drawn, none chosen. Person 1 sets the match.
+    ppl = {}
+    for kind in ("narrow", "ordinary"):
+        S = screen(kind); rows = []
+        for r in chart[[1, 2, 3, 6]]:
+            m = np.linalg.solve(P[0] @ S.T, P[0] @ (r * D65)); row = []
+            for q in P[:6]:
+                w = q @ D65; a, b = q @ (r * D65), q @ S.T @ m
+                row.append([rgb(a, w), rgb(b, w), round(float(de2000(lab(a, w), lab(b, w))), 1)])
+            rows.append(row)
+        ppl[kind] = rows
+    (OUT / "private.js").write_text("window.PRIVATE=" + json.dumps(dict(twins=tw, people=ppl), separators=(",", ":")) + ";\n")
+
+
 def main():
     res = dict(exact=exact()); chart = table("MacbethColorChecker.dat")[:24]; munsell = table("Munsell1269.dat")
     o = lx._IESTM3015["R"]["2696"]["1nm"]; objects = np.array([np.interp(WL, o[0], r) for r in o[1:]]); print(chart.shape, munsell.shape, objects.shape)
@@ -174,7 +215,9 @@ def main():
     res["P4"] = dict(verdict="PASS" if v < .1 else "FAIL", variance_predicted=v)
     dl = de2000(look(munsell, LAMP), look(T, LAMP)); s = float(np.mean(dl[ok] < 1))
     res["P5"] = dict(verdict="PASS" if s >= .9 else "FAIL", share_still_hidden=s, median_difference=float(np.median(dl[ok])))
-    np.savez("/tmp/private.npz", N=N, W=W, mix=mix, P=P, chart=chart, munsell=munsell, T=T, dl=dl, rms=rms, eye=eye)
+    flat = lambda R: R - R.mean(1)[:, None]
+    res["P4"]["follow_up_shape_only"] = float(1 - np.sum((flat(te) - flat(X(te) @ B)) ** 2) / np.sum((flat(te) - flat(tr).mean(0)) ** 2))
+    export(P, chart, munsell, T, dl, ok, eye)
     print(json.dumps(res, indent=1)); (OUT / "private.json").write_text(json.dumps(res, indent=1))
 
 

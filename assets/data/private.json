@@ -1,0 +1,54 @@
+{
+ "exact": {
+  "E1": {
+   "always_collides": true,
+   "max_success_times_rest": 1.0
+  },
+  "E2": {
+   "fidelity": 0.6669579684165379,
+   "exact": 0.6666666666666666
+  },
+  "E3": {
+   "behaviour_unchanged": true
+  }
+ },
+ "P1": {
+  "verdict": "FAIL",
+  "narrow": 2.632532133883267,
+  "ordinary": 0.5193267841511455,
+  "narrow_less_spread": 2.1273155898072496,
+  "ordinary_less_spread": 0.4148994140249352,
+  "pairs_above_1": [
+   0.912956956956957,
+   0.0711031031031031
+  ],
+  "self_mismatch": 1.9595029462002213e-14
+ },
+ "P2": {
+  "verdict": "FAIL",
+  "share_unique": 0.004,
+  "median_nearest": 0.23284201749280398,
+  "share_unique_less_spread": 0.002
+ },
+ "P3": {
+  "verdict": "PASS",
+  "share": 0.9992119779353822,
+  "median_rms": 0.2667147696154273,
+  "max_difference_seen": 1.567580328820144e-11,
+  "hidden_dimensions": [
+   62,
+   65
+  ],
+  "largest_step_in_real_surfaces": 0.13570000000000004
+ },
+ "P4": {
+  "verdict": "FAIL",
+  "variance_predicted": 0.9402557717067938,
+  "follow_up_shape_only": 0.8635609213292005
+ },
+ "P5": {
+  "verdict": "FAIL",
+  "share_still_hidden": 0.005520504731861199,
+  "median_difference": 9.30527016830565
+ }
+}
