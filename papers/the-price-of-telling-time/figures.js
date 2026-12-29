@@ -18,6 +18,23 @@
     }
   };
 
+  const curve = u => [Math.pow(u / Math.sinh(u), 2), u / 2 / Math.pow(Math.sinh(u), 2) - (1 / Math.tanh(u) - 1) / 2];
+  FIGS.wrong = {
+    label: "Least energy per announced tick against the chance that the reader is right. It rises slowly at first and then steeply, reaching one half at certainty.",
+    height: W => Math.min(W * .78, 410),
+    init(f) { f.p = .9; f.slider("Chance of being right", .05, 1, .005, .9, v => { f.p = +v; }, v => (+v * 100).toFixed(+v > .99 && +v < 1 ? 1 : 0) + "%"); },
+    draw(f) {
+      const g = f.g, L = 44, R = f.W - 14, T = 32, B = f.H - 46, X = p => L + (R - L) * p, Y = e => B - (B - T) * e / .55;
+      f.text("Energy per tick (1 = h / time between ticks)", 0, 14); f.text("chance that the reader is right", (L + R) / 2, B + 40, { align: "center" });
+      [0, .1, .2, .3, .4, .5].forEach(e => { line(g, L, Y(e), R, Y(e), C.line, 1); f.text(e.toFixed(1), L - 8, Y(e) + 4, { align: "right" }); });
+      [0, .25, .5, .75, 1].forEach(p => f.text(p * 100 + "%", X(p), B + 19, { align: p === 1 ? "right" : "center" }));
+      g.beginPath(); g.moveTo(X(1), Y(.5)); for (let u = .01; u < 9; u += .03) { const [p, e] = curve(u); g.lineTo(X(p), Y(e)); } g.lineTo(X(0), Y(0)); g.strokeStyle = C.blue; g.lineWidth = 2.5; g.stroke();
+      let a = 1e-4, b = 12; for (let i = 0; i < 60; i++) { const m = (a + b) / 2; curve(m)[0] > f.p ? a = m : b = m; }
+      const e = f.p >= 1 ? .5 : curve(a)[1]; line(g, X(f.p), B, X(f.p), Y(e), C.gold, 2); dot(g, X(f.p), Y(e), 7, C.gold);
+      f.say(f.p >= 1 ? "To be always right costs the full price, 0.50." : "The least price is " + e.toFixed(2) + ", which is " + Math.round(e * 200) + "% of the full price.");
+    }
+  };
+
   FIGS.fine = {
     label: "The finest possible tick against how long the clock has to run. For a silent clock it stays near the Planck time. For a clock that announces every tick it rises with the cube root of the running time.",
     height: W => Math.min(W * .82, 430),
