@@ -9,7 +9,7 @@ You live in a simulation, and you are running it. Not on an alien computer: in y
 - **Website:** https://kshot3000.github.io/The-Simulation-/
 - **Paper with animated figures:** [on the site](https://kshot3000.github.io/The-Simulation-/paper.html)
 - **Paper as PDF:** [paper/the-inner-simulation.pdf](paper/the-inner-simulation.pdf)
-- **Shorter papers, one question each:** [papers/](papers/), starting with [What Time Costs](papers/what-time-costs/what-time-costs.pdf), [The Case for Creation](papers/the-case-for-creation/the-case-for-creation.pdf) [Chance or Creation?](papers/arguments-for-a-creator/chance-or-creation.pdf) and [Entanglement, Energy and Time](papers/entanglement-energy-time/entanglement-energy-time.pdf)
+- **Shorter papers, one question each:** [papers/](papers/), starting with [What Time Costs](papers/what-time-costs/what-time-costs.pdf), [The Case for Creation](papers/the-case-for-creation/the-case-for-creation.pdf), [Chance or Creation?](papers/arguments-for-a-creator/chance-or-creation.pdf), [Entanglement, Energy and Time](papers/entanglement-energy-time/entanglement-energy-time.pdf) and [An Observer's Time](papers/an-observers-time/an-observers-time.pdf)
 
 ## The theory in five claims
 
@@ -43,6 +43,7 @@ python3 code/null_comparison.py           # baseline for unrelated sources
 python3 code/build_paper.py --pdf         # rebuild the paper; needs pandoc, Playwright and Chrome
 python3 code/build_papers.py --pdf        # rebuild the shorter papers
 python3 papers/what-time-costs/tests.py   # its first tests; also needs cvxpy, about 2.5 minutes
+python3 papers/an-observers-time/tests.py          # moments an observer can tell apart in a closed universe, seconds; round_two.py takes 1.5 minutes
 python3 papers/entanglement-energy-time/tests.py  # search for cheaper histories; also needs jax, about 2 minutes
 python3 papers/entanglement-energy-time/check.py  # checks of the proof, about 1 minute
 python3 papers/entanglement-energy-time/many.py   # three to six moments, under a minute; many_check.py is a second route
