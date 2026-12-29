@@ -94,6 +94,24 @@
     }
   };
 
+  FIGS.lab = {
+    label: "Two bars. The upper one shows how well two moments can be told apart, the lower one the most a steady clock could manage with the same entanglement. Noise lengthens the lower bar until it overtakes.",
+    height: () => 150,
+    init(f) {
+      f.v = .995; f.q = .129;
+      f.slider("Purity of the state", .95, 1, .001, .995, v => { f.v = v; }, v => (v * 100).toFixed(1) + "%");
+      f.slider("Dial q", .02, .25, .001, .129, v => { f.q = v; }, v => v.toFixed(3));
+    },
+    draw(f) {
+      const g = f.g, v = f.v, q = f.q, e = (1 - v) / 3, A = 1 + 4 * v * Math.sqrt(q * (.5 - q)), s = Math.sqrt(v * (1 - q) + e) + Math.sqrt(v * q + e) + Math.sqrt(e), S = s * s, X = u => f.W * Math.max(0, u - 1) / 1.2;
+      [["telling the moments apart: " + A.toFixed(3), A, C.blue], ["most a steady clock could do: " + S.toFixed(3), S, C.gold]].forEach((b, i) => {
+        const y = 26 + i * 62; f.text(b[0], 0, y - 8, { color: C.ink }); g.fillStyle = C.panel; g.fillRect(0, y, f.W, 22); g.fillStyle = b[2]; g.fillRect(0, y, Math.min(f.W, X(b[1])), 22); });
+      line(g, X(A), 18, X(A), 120, C.ink, 1.5);
+      f.text("1", 0, 140); f.text("2", X(2), 140, { align: "center" });
+      f.say(A > S + .0005 ? "Signal " + (A - S).toFixed(3) + ". No steady clock can do this, so the clock is seen to wait." : "No signal. Noise has hidden the waiting.");
+    }
+  };
+
   FIGS.price = {
     label: "Least entanglement against energy spread times time. The curve falls steadily. Dots from a numerical search lie on or just above it, and nothing lies below.",
     height: W => Math.min(W * .74, 400),
