@@ -8,7 +8,7 @@ The exact form for any amount of entanglement is given, and one history reaches 
 
 $$k\;\lesssim\;\frac12\left(\frac{E\ln2\;s\,T}{\hbar}\right)^{2/3},$$
 
-and an explicit history comes within 6% of this count. If instead the *largest* spread the system ever has is limited, a second pair of laws holds, with different powers. With no entanglement at all nothing ever becomes distinct. The laws are proven in a model with an ideal clock. Of ten tests with rules fixed in advance, five passed and five failed as written, and none contradicts the proofs. We found no earlier statement of these laws.
+and an explicit history comes within 6% of this count. If instead the *largest* spread the system ever has is limited, a second pair of laws holds, with different powers. With no entanglement at all nothing ever becomes distinct. A lowest energy, which every real clock has, does not raise the price. But no such law exists for the clock's *average* energy: both it and the entanglement can be made as small as we like. The laws are proven in a model with an idealised clock. Of thirteen tests with rules fixed in advance, eight passed and five failed as written, and none contradicts the proofs. We found no earlier statement of these laws.
 
 ## The question
 
@@ -169,6 +169,48 @@ For small entanglement this says $E\ln2\cdot sT/\hbar\ge2Q_k$. For large $k$ the
 | 5 | 15.1 | 16.8 |
 | 6 | 22.5 | 25.1 |
 
+## Clocks with a lowest energy
+
+The clock so far could hold any energy, positive or negative. Every real clock has a lowest energy. Two questions follow. Does that raise the price? And could the price be stated in the clock's *average* energy above its lowest, which is what one would call its energy in daily life?
+
+With a lowest energy, the readings of the clock can no longer all be perfectly distinct. We keep the usual meaning of a reading, $|t\rangle=\sum_n e^{-iE_nt/\hbar}|n\rangle$ up to a constant, and call two moments distinct when the states of the *system* found at those two readings are perfectly distinct.
+
+**The spread law survives.** Theorems 3 and 4 use only how $\psi(t)$ changes with the reading and never ask the sign of the energy. So they hold for a clock with a lowest energy, if all readings are equally likely. The price is no higher either. Take the best closed history, smooth it slightly, and drop its negligible high frequencies. Then raise all its energies by the same amount until none is below the lowest. The spread, the entanglement and the moments are unchanged. So the floor of $2.34\,\hbar$ for a closed loop can still be approached as closely as we like, by a clock that sits well above its lowest energy.
+
+**The average obeys no such law.**
+
+**Theorem 5.** *Let $m$ be the clock's average energy above its lowest. There are still universes with equally likely readings and two perfectly distinct moments in which both $E$ and $mT/\hbar$ are as small as we like.*
+
+*Proof.* Put the clock on a ring, let $z=e^{-2\pi it/T}$, and for $r<1$ let
+
+$$f(z)=\frac{\log(1-rz)}{\log(1-r)}$$
+
+$$b(t)=N\,[f(z)-f(-z)] .$$
+
+Only energies at or above the lowest appear in $b$. It has two opposite peaks, at $t=0$ and $t=T/2$. Choose $N$ so that $|b|^2=\frac12$ there. Let $a(t)$ be the function with $|a|^2=1-|b|^2$ that also has no energies below the lowest. One exists, since $|a|^2\ge\frac12$. Because $b$ changes sign after half a turn and $|b|$ does not, $a$ is the same at the two peaks, so the states $(a,b)$ there are perfectly distinct.
+
+Write $\Lambda=\log\frac1{1-r}$. The coefficients of $f$ are $r^n/n\Lambda$. The weight of $b$ is therefore of order $1/\Lambda^2$, and so $E$ is at most of order $1/\Lambda$. The average energy of $b$ is of order $\sum_n n\,(r^n/n\Lambda)^2\approx1/\Lambda$. That of $a$ is at most a fixed multiple of it, by Carleson's formula [@11], because $\log|a|$ is a smooth function of $|b|$. As $r\to1$, all of these vanish. $\blacksquare$
+
+| Width of the peaks | Entanglement | $mT/\hbar$ | Spread, $sT/\hbar$ |
+|:--|:--|:--|:--|
+| 1 in 256 | 0.57 units | 1.04 | 14 |
+| 1 in 4,096 | 0.43 units | 0.77 | 39 |
+| 1 in 65,536 | 0.34 units | 0.60 | 123 |
+| 1 in 1,048,576 | 0.28 units | 0.50 | 404 |
+
+For a system with a fixed energy operator, a distinct state needs $mT/\hbar\ge\pi/2$, the Margolus–Levitin limit [@5]. Here $mT/\hbar$ is already less than a third of that. It was known that this limit fails when the energy operator changes with time [@12]. What is added is that entanglement can vanish along with the average energy, for a clock that has a lowest energy and runs evenly. The spread pays: it grows without limit, as Theorem 3 demands. **What time costs in energy is spread, not average.**
+
+::: {.fig data-fig="spike" data-cap="**Figure 4. Cheap on average.** Exact shapes, with computed values. The curve shows how far the system is from its usual state during one turn of the clock. As the two visits get sharper, the entanglement and the average energy both fall, while the spread in energy soars."}
+:::
+
+**When some readings are rare.** A real clock need not show all readings equally often. Let $p$ be the chance per unit time of finding a given reading, at the rarer of the two moments.
+
+**Theorem 6.** *For any clock, whatever its energies, if the chance of a reading dies away at both ends of time, then $2^E\ge1+2\sqrt{e(1-e)}$ with $e=(\hbar p/2s)^2$, whenever $e\le\frac12$.*
+
+*Proof.* Shift all energies so that their mean is zero. Let $b(t)$ be the part of $\psi(t)$ perpendicular to the main eigenvector. Then $1-\lambda=\int|b|^2dt$ and $s^2\ge\hbar^2\int|\dot b|^2dt$. By Cauchy–Schwarz, $\sqrt{1-\lambda}\;s/\hbar\ge\int|b||\dot b|\,dt$. This is at least the greatest value of $|b|^2$, since $|b|^2$ rises from zero and falls back. The angles of two distinct moments to the eigenvector add up to at least $\pi/2$, so at one of them $|b|^2\ge p/2$. Step 2 of Theorem 1 finishes the proof. $\blacksquare$
+
+When entanglement is scarce this reads $E\ln2\cdot s\ge\hbar p$. A moment that is seldom read can be cheap. This bound is safe but probably not the best possible: among 3,361 random histories the closest was more than three times above it.
+
 ## What it means
 
 **A clock that drives pays exactly what it delivers.** There is no extra charge for control in this model. The clock's spread in energy matches what the system uses, no more and no less. The two pairs of laws answer different questions. Theorems 1 and 2 apply when the system can only ever be driven so hard. Theorems 3 and 4 apply when short bursts are allowed and the whole bill is what counts.
@@ -234,7 +276,15 @@ The third says that Theorem 4 is not the whole story for a few moments. All four
 
 The fourth failed because of the finite clock. The best history turns back sharply at each moment, and a clock with few readings cannot follow a sharp turn. Checked afterwards, the error shrinks in step with the number of readings, down to 0.08% at 16,384. A history with smooth turns is held still by one fixed law to one part in $10^{14}$ with 256 readings. Clock and system then have equal spreads.
 
-::: {.fig data-fig="price" data-cap="**Figure 4. The price of two moments.** The line is Theorem 1. Blue dots are the best histories found by a search that was not told the answer, in 2, 3 and 4 dimensions. The shaded region is ruled out."}
+**Round four, clocks with a lowest energy. All three passed.**
+
+| Test | Result | What happened |
+|:---|:---|:----------|
+| **No surcharge:** do raised histories come within 3% of the closed-loop law, and never go below it? | **Passed** | Within 1.2%, and closer the less they are smoothed. |
+| **Average energy:** in the family of Theorem 5, do entanglement and average energy both fall at every step, ending well below the old limits? | **Passed** | Both fall. At the end $mT/\hbar=0.50$ and the product with entanglement is $0.097$. |
+| **How fast:** does that product fall as $1/\Lambda^2$, within 15% in the power? | **Passed** | Only just. The measured power is 1.70, and the fall is still steepening. |
+
+::: {.fig data-fig="price" data-cap="**Figure 5. The price of two moments.** The line is Theorem 1. Blue dots are the best histories found by a search that was not told the answer, in 2, 3 and 4 dimensions. The shaded region is ruled out."}
 :::
 
 ## What is new and what is not
@@ -253,17 +303,17 @@ We found no earlier statement of these three-way laws in several searches. The p
 
 - **It is a model.** The clock is ideal, runs evenly, and is not disturbed by the system. Nothing here shows that our universe is a still state of this kind.
 - **It follows from standard quantum theory.** An experiment could check it, but success would not single out the inner simulation as a whole.
-- **The clock is still ideal.** It can hold any amount of energy, positive or negative, and its readings are perfectly distinct. A real clock has a lowest energy, and its price may be higher.
+- **The clock is still idealised.** It may have a lowest energy, but nothing disturbs it, and it reaches the best price only when it sits well above that lowest energy. The least price for a clock near its lowest energy is not known here.
 - **The laws for three or more moments are not quite exact.** The true price is a little above the floor. For very many moments it is at most 16% above in Theorem 2 and 8% above in Theorem 4.
 - **It has not been peer reviewed.**
 
 ## Conclusion
 
-In a still universe, moments are not free. Entanglement, energy spread and elapsed time are tied together, and for two moments the law is exact. When entanglement is scarce, the product of all three has a floor of about $1.17\,\hbar$. A clock that does its own driving pays just what it delivers. Entanglement can be made as small as we like if there is enough energy or time, but it can never reach zero. The next question is what a real clock, with a lowest energy, must pay.
+In a still universe, moments are not free. Entanglement, energy spread and elapsed time are tied together, and for two moments the law is exact. When entanglement is scarce, the product of all three has a floor of about $1.17\,\hbar$. A clock that does its own driving pays just what it delivers. Entanglement can be made as small as we like if there is enough energy or time, but it can never reach zero. The same law holds for clocks with a lowest energy, but only for the spread in energy. The average can be as small as we like. The next question is whether any of this can be seen in a system that can be built and measured.
 
 ## Methods {.unnumbered}
 
-Paths were made of 48 straight arcs, with rests allowed at every joint, and improved by gradient descent from four random starts per case. The search was not given the resting path. Its first version got stuck far above the bound in trial runs. The starting paths, a temporary smoothing term and the number of steps were then changed until it worked better, before the full test was run. The first full run stopped on an error while saving, and was repeated unchanged. The pass rules were not touched. In the three-moment test, six starts each in three and four dimensions agreed within 0.1% on the cost $2^E$. Everything can be reproduced with [`tests.py`](tests.py) (about two minutes) and [`check.py`](check.py) (about one) for two moments, and with [`many.py`](many.py) and [`many_check.py`](many_check.py) (under a minute each) for more. The search for three to six moments treats the limit of long times, where the price depends only on the moving part of the path. Theorems 3 and 4 are tested by [`clock.py`](clock.py) (about a minute and a half) and checked by a second route in [`clock_check.py`](clock_check.py). The test of one fixed law was meant to run at $y=12$. A limit on the range of $c$ in the script stopped it at about $7.8$, which does not affect why it failed.
+Paths were made of 48 straight arcs, with rests allowed at every joint, and improved by gradient descent from four random starts per case. The search was not given the resting path. Its first version got stuck far above the bound in trial runs. The starting paths, a temporary smoothing term and the number of steps were then changed until it worked better, before the full test was run. The first full run stopped on an error while saving, and was repeated unchanged. The pass rules were not touched. In the three-moment test, six starts each in three and four dimensions agreed within 0.1% on the cost $2^E$. Everything can be reproduced with [`tests.py`](tests.py) (about two minutes) and [`check.py`](check.py) (about one) for two moments, and with [`many.py`](many.py) and [`many_check.py`](many_check.py) (under a minute each) for more. The search for three to six moments treats the limit of long times, where the price depends only on the moving part of the path. Theorems 3 and 4 are tested by [`clock.py`](clock.py) (about a minute and a half) and checked by a second route in [`clock_check.py`](clock_check.py). Theorems 5 and 6 are covered by [`ground.py`](ground.py) and [`ground_check.py`](ground_check.py), under half a minute each. The test of one fixed law was meant to run at $y=12$. A limit on the range of $c$ in the script stopped it at about $7.8$, which does not affect why it failed.
 
 ## References {.unnumbered}
 
@@ -278,4 +328,6 @@ Paths were made of 48 straight arcs, with rests allowed at every joint, and impr
 8. Montanaro, A. (2007). On the distinguishability of random quantum states. *Communications in Mathematical Physics*, 273, 619–636. [arXiv:quant-ph/0607011](https://arxiv.org/abs/quant-ph/0607011)
 9. Miyadera, T. (2011). Time-energy uncertainty relation for a quantum clock as a control device. [arXiv:1108.3518](https://arxiv.org/abs/1108.3518)
 10. Lautenbacher, L., Spaventa, G., Cilluffo, D., Huelga, S. F., & Plenio, M. B. (2024). Physically constrained quantum clock-driven dynamics. [arXiv:2409.02857](https://arxiv.org/abs/2409.02857)
+11. Carleson, L. (1960). A representation formula for the Dirichlet integral. *Mathematische Zeitschrift*, 73, 190–196.
+12. Hörnedal, N., & Sönnerborn, O. (2023). Closed systems refuting quantum-speed-limit hypotheses. *Physical Review A*, 108, 052421. [arXiv:2303.09423](https://arxiv.org/abs/2303.09423)
 :::
