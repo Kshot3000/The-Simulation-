@@ -1,6 +1,6 @@
 ## Abstract {.unnumbered}
 
-A universe can stand completely still as a whole and still have time inside it, if a clock in one part is entangled with the rest. How much time does a given amount of entanglement buy? This paper gives an exact answer for the standard model of such a universe. Let an observer inside look at everything except the clock and guess what the clock says. If the clock runs steadily and nothing has leaked away, the observer beats a blind guess by a factor of exactly $2^{E_N}$, where $E_N$ is the logarithmic negativity, a standard measure of entanglement. It follows that $M$ perfectly distinct moments need at least $\log_2 M$ units of entanglement, and that with none there is only one moment. When part of the universe has leaked away, the same number is still a ceiling. When the history is unsteady but nothing has leaked, it is a floor. The same law covers space: add a ruler, and places and moments are paid for from one budget of entanglement, so without any, space and time end together. Entanglement between two particular parts is not required, however. If the clock's reading has been copied elsewhere, time survives with none between clock and system. What can never run out while space or time remains is the system's entanglement with *everything else*. Of five tests whose results were not known beforehand, three passed and two failed. The mathematics is known, some of it for decades. What is offered here is its reading as a count of moments and places.
+A universe can stand completely still as a whole and still have time inside it, if a clock in one part is entangled with the rest. How much time does a given amount of entanglement buy? This paper gives an exact answer for the standard model of such a universe. Let an observer inside look at everything except the clock and guess what the clock says. If the clock runs steadily and nothing has leaked away, the observer beats a blind guess by a factor of exactly $2^{E_N}$, where $E_N$ is the logarithmic negativity, a standard measure of entanglement. It follows that $M$ perfectly distinct moments need at least $\log_2 M$ units of entanglement, and that with none there is only one moment. When part of the universe has leaked away, the same number is still a ceiling. When the history is unsteady but nothing has leaked, it is a floor. The same law covers space: add a ruler, and places and moments are paid for from one budget of entanglement, so without any, space and time end together. Entanglement between two particular parts is not required, however. If the clock's reading has been copied elsewhere, time survives with none between clock and system. What can never run out while space or time remains is the system's entanglement with *everything else*. That holds for any clock, even one that disturbs what it times, but the price of a moment then changes: a clock that waits can buy many moments with very little entanglement, and the exact least price is given. Of six tests whose results were not known beforehand, three passed and three failed. The mathematics is known, some of it for decades. What is offered here is its reading as a count of moments and places.
 
 ## The question
 
@@ -144,6 +144,52 @@ Other work in this project tested the original wording, "space and time both end
 - **A heated field.** Space and time could still be read after all entanglement *between the field's parts* was gone. Theorem 5 allows this. A hot field is entangled with whatever heated it, and that is not counted when only the parts are compared. The theorem's clock and ruler are also idealized, so this is consistency and not an explanation.
 - **Inside a black hole.** Entanglement between neighboring regions levels off toward the center and does not run out. Theorem 5 gives no rescue here. It says what must happen *if* entanglement with everything else reaches zero, and nothing suggests that it does. As a cause for the end of time in a black hole, vanishing entanglement remains unsupported.
 
+## When the clock disturbs the system
+
+Real clocks push on the things around them. A clock that interacts with the system can hurry it, hold it still or scramble it, differently at each reading. Any such history can still sit inside a motionless universe: Feynman and Kitaev showed how to write a fixed set of constraints that the whole state satisfies [@15; @16], and Smith and Ahmadi worked out how interacting clocks change the equation of motion inside [@17]. So the steady clock can be dropped. Keep only a clock whose $M$ readings are equally likely and can be told apart, and let $E^*$ again be the system's entanglement with everything else.
+
+**Theorem 6 (any clock).** *Whatever the clock does to the system, and whatever is lost or copied, $A\le\sqrt{M\,2^{E^*}}$. If $E^*=0$ there is only one moment.*
+
+*Proof.* The system's average state $\bar\rho$ satisfies $\rho_t\le M\bar\rho$ for each reading. Taking square roots keeps the order, and $\rho_t\le\sqrt{\rho_t}$, so $\rho_t\le\sqrt{M\bar\rho}$. Summing over the outcomes of any measurement gives $A\le\sqrt M\operatorname{Tr}\sqrt{\bar\rho}=\sqrt{M\,2^{E^*}}$. If $E^*=0$ then $\bar\rho$ is pure, and a pure average means that every $\rho_t$ is that same state. $\blacksquare$
+
+The ceiling $A\le2^{E^*}$ is gone. In its place is a rule about waiting.
+
+**Theorem 7 (the price with patience).** *To have $k$ perfectly distinct moments among $M$ readings, a clock of any kind needs*
+
+$$2^{E^*}\;\ge\;\Big(\frac{k-1}{\sqrt M}+\sqrt{1-\frac{k-1}M}\Big)^2,$$
+
+*and there is a clock that needs no more.*
+
+*Proof.* $2^{E^*/2}=\operatorname{Tr}\sqrt{\bar\rho}$ is a concave function of the states at each reading, so it is least when all of them are pure. Then $\bar\rho=\frac1MQ+(1-\frac kM)\sigma$, where $Q$ projects onto the $k$ distinct states and $\sigma$ describes the other readings. By concavity again the least value has $\sigma=|\phi\rangle\langle\phi|$. If $\phi$ lies among the $k$ states, $\bar\rho$ has $k-1$ eigenvalues equal to $1/M$ and one equal to $1-(k-1)/M$, which gives the formula. If part of $\phi$ lies outside, the last eigenvalue splits into two with the same sum, and the sum of roots is larger. The bound is met by a clock that shows $k-1$ distinct moments and then holds the system still in a $k$-th. $\blacksquare$
+
+With $k=M$, when every reading is a new moment, this is the steady price $\log_2M$. With longer waits it falls:
+
+| Readings available, for 8 distinct moments | Least entanglement |
+|:--|:--|
+| 8 (no waiting) | 3 units |
+| 64 | 1.73 units |
+| 512 | 0.76 units |
+| 4,096 | 0.30 units |
+
+::: {.fig data-fig="wait" data-cap="**Figure 4. Waiting makes moments cheap.** Exact. Each square is one reading of the clock, and each new color is a moment that can be told from all the others. All eight moments happen, and then the clock holds the system still. The longer it waits, the less entanglement the same eight moments need."}
+:::
+
+For a fixed amount of entanglement the number of distinct moments can grow with the *square root* of the number of readings. A million distinct moments in a universe with one reading for every Planck time since the Big Bang would need only about $10^{-24}$ units, where a steady clock with just those million readings would need 20. The price never reaches zero. A universe can be almost free of entanglement and still have a rich history, provided that nearly all of its time is spent with nothing happening.
+
+So the corrected claim no longer needs a steady clock:
+
+> **In a still universe, whatever its clock is like, time cannot outlast the system's entanglement with everything else. But a little entanglement can go a very long way.**
+
+**Do ordinary disturbances matter?** Three more pass rules were fixed before the first run.
+
+| Test | Result | What happened |
+|:---|:---|:----------|
+| **Price:** can a numerical search over 60 random settings find a history cheaper than Theorem 7? | **Passed** | None was. The best history found always matched the formula to one part in ten million. |
+| **Limits:** do 200 universes with randomly kicked systems obey $2^{E^*}\le A\le\sqrt{M\,2^{E^*}}$? | **Passed** | All did. |
+| **Kicks:** does the steady law $A=2^{E^*}$ hold within 5% in at least 90% of those universes? | **Failed** | Narrowly: 89.0%. It held in every case with weak kicks, and the worst was 18% off. |
+
+The first two check the proofs. Only the third was open. A disturbance usually bends the steady law by a few percent, and a clock designed to wait breaks it completely.
+
 ## What is new and what is not
 
 *Updated after a fuller literature search. The first version claimed more than it should have.*
@@ -152,24 +198,26 @@ Other work in this project tested the original wording, "space and time both end
 
 **Nor is the wider idea.** Boette and colleagues defined entanglement between a system and time, showed that it is greatest when every step reaches a new distinct state, and bounded it by the spread in energy [@7]. Coles and colleagues treated guessing the time as a game [@8]. Mendes and Soares-Pinto argued that a clock needs a system's internal coherence and can work without entanglement [@14], in line with the copied clock in Section 6. Favalli and Smerzi built a model in which space and time emerge together from entanglement in a still universe [@10].
 
-**What this paper adds** is the reading that joins them: that $2^{E_N}$ counts the moments and places available inside a still universe, that the two are paid for from one supply, and that neither can outlast entanglement with everything else. We found no earlier statement of these, but each follows in a few lines from the work above.
+Boette and Rossignoli also read $2^E$, with the ordinary entropy, as an effective number of distinct states visited [@18]. De la Hamette and colleagues proved that a system's asymmetry relative to an internal reference frame equals a different entropy of entanglement, for any symmetry group [@19].
+
+**What this paper adds** is mostly a way of joining these: that $2^{E_N}$ is the exact advantage in telling moments and places apart inside a still universe with steady clocks, that the two are paid for from one supply, and that neither can outlast entanglement with everything else. Each follows in a few lines from the work above. The part that goes further is Theorem 7, the exact least entanglement for $k$ distinct moments among $M$ readings, and the square-root gain from waiting. We found no earlier statement of these in several searches. The proof is short, so it may exist somewhere under another name.
 
 ## Limits
 
-- **It is a model.** The clock is ideal, its cycle is finite and it does not interact with the system. Real clocks do. Nothing here shows that our universe is a still state of this kind.
+- **It is a model.** The clock is ideal: it has a finite number of readings that can be told apart perfectly. Theorems 1, 2, 4 and 5 also need it to run steadily. Nothing here shows that our universe is a still state of this kind.
 - **It predicts nothing that standard quantum theory does not.** The results are theorems of that theory. An experiment with entangled photons or trapped ions could check them, but success would confirm quantum theory and not the inner simulation as a whole.
 - **"Moment" has a narrow meaning:** a state that can be told apart from others by a measurement. It says nothing about how time feels.
 - **It has not been peer reviewed.**
 
 ## Conclusion
 
-In the simplest still universe, moments and places can be counted, and both are paid for with entanglement. Each extra unit doubles the number of events that can be told apart. With none, there is one moment and one place. That much is proven, inside the model.
+In the simplest still universe, moments and places can be counted, and both are paid for with entanglement. With steady clocks, each extra unit doubles the number of events that can be told apart. A clock that waits can do far better, at a price given exactly by Theorem 7. With no entanglement, there is one moment and one place. That much is proven, inside the model.
 
 The original claim needed two corrections. The entanglement that matters is with everything else, not between chosen parts. And its loss is enough to end space and time, but it is not the only way they can end. Whether any place in our universe reaches that point is unknown, and the evidence so far says that the center of a black hole does not get there in this way.
 
 ## Methods {.unnumbered}
 
-The best guess was found by semidefinite programming. Each answer was bracketed between a valid measurement and a valid upper bound, which had to agree to one part in $10^4$. The solver was not told the theorems. Steady universes had two to five levels and 12 readings; slices had two to six levels and 4 to 32 consecutive readings out of 64; leaky universes had three to six levels, 8 readings and random mixed states of random rank. Energies were chosen at random without repeats. The first attempts to run the tests stopped on a numerical accuracy check before giving any verdict. The solver was made more careful, and the pass rules were not touched. Everything can be reproduced with [`tests.py`](tests.py), [`space_and_time.py`](space_and_time.py) and [`checks.py`](checks.py).
+The best guess was found by semidefinite programming. Each answer was bracketed between a valid measurement and a valid upper bound, which had to agree to one part in $10^4$. The solver was not told the theorems. Steady universes had two to five levels and 12 readings; slices had two to six levels and 4 to 32 consecutive readings out of 64; leaky universes had three to six levels, 8 readings and random mixed states of random rank. Energies were chosen at random without repeats. The first attempts to run the tests stopped on a numerical accuracy check before giving any verdict. The solver was made more careful, and the pass rules were not touched. Everything can be reproduced with [`tests.py`](tests.py), [`space_and_time.py`](space_and_time.py), [`interacting.py`](interacting.py) and [`checks.py`](checks.py).
 
 ## References {.unnumbered}
 
@@ -188,4 +236,9 @@ The best guess was found by semidefinite programming. Each answer was bracketed 
 12. Chiribella, G., D'Ariano, G. M., Perinotti, P., & Sacchi, M. F. (2004). Covariant quantum measurements that maximize the likelihood. *Physical Review A*, 70, 062105. [arXiv:quant-ph/0403083](https://arxiv.org/abs/quant-ph/0403083)
 13. Zhou, J., Chessa, S., Chitambar, E., & Leditzky, F. (2025). On the distinguishability of geometrically uniform quantum states. [arXiv:2501.12376](https://arxiv.org/abs/2501.12376)
 14. Mendes, L. R. S., & Soares-Pinto, D. O. (2018). Time as consequence of internal coherence. [arXiv:1806.09669](https://arxiv.org/abs/1806.09669)
+15. Feynman, R. P. (1986). Quantum mechanical computers. *Foundations of Physics*, 16, 507–531.
+16. Kitaev, A. Yu., Shen, A. H., & Vyalyi, M. N. (2002). *Classical and Quantum Computation*. American Mathematical Society.
+17. Smith, A. R. H., & Ahmadi, M. (2019). Quantizing time: Interacting clocks and systems. *Quantum*, 3, 160. [doi:10.22331/q-2019-07-08-160](https://doi.org/10.22331/q-2019-07-08-160)
+18. Boette, A., & Rossignoli, R. (2018). History states of systems and operators. *Physical Review A*, 98, 032108. [arXiv:1806.00956](https://arxiv.org/abs/1806.00956)
+19. de la Hamette, A.-C., Ludescher, S. L., & Müller, M. P. (2022). Entanglement-asymmetry correspondence for internal quantum reference frames. *Physical Review Letters*, 129, 260404. [arXiv:2112.00046](https://arxiv.org/abs/2112.00046)
 :::

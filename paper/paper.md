@@ -291,7 +291,7 @@ So the proposal is **not supported as stated**. The first test shows entanglemen
 
 > **Space and time cannot outlast a system's entanglement with *everything else*.**
 
-This is consistent with the heated field, which stays entangled with whatever heated it. It is a one-way rule, since space and time can also end for other reasons, and it does not rescue the black hole claim. Nothing suggests that a system's total entanglement reaches zero at the center.
+This is consistent with the heated field, which stays entangled with whatever heated it. The rule holds whatever the clock is like, even if it disturbs the system. But the price of time is not fixed: a clock that spends most of its readings waiting can show many distinct moments with very little entanglement, and the companion paper gives the exact least amount. It is a one-way rule, since space and time can also end for other reasons, and it does not rescue the black hole claim. Nothing suggests that a system's total entanglement reaches zero at the center.
 
 ## Testing the theory
 
