@@ -1,16 +1,14 @@
 ## Abstract {.unnumbered}
 
-In a universe that stands still as a whole, time can exist for those inside if one part, a clock, is entangled with the rest. [What Time Costs](../what-time-costs/index.html) showed that a clock which waits can buy distinct moments with very little entanglement. This paper asks what the waiting costs. The answer is an exact inequality between three quantities: the entanglement $E$ between the system and everything else, the system's largest spread in energy $\Delta E$, and the time $T$ that the clock shows. If the system passes through two moments that can be told apart with certainty, then
+In a universe that stands still as a whole, time can exist for those inside if one part, a clock, is entangled with the rest. [What Time Costs](../what-time-costs/index.html) showed that a clock which waits can buy distinct moments with very little entanglement. This paper asks what the waiting costs in energy. The answer is a limit on three quantities at once: the entanglement $E$ between the system and everything else, the spread in energy $s$, and the time $T$ that the clock shows. To pass through two moments that can be told apart with certainty, when entanglement is scarce, they must satisfy
 
-$$2^{E}\;\ge\;1+2\sqrt{d(1-d)}$$
+$$E\ln2\;\cdot\;s\;\cdot\;T\;\gtrsim\;2(2-\sqrt2)\,\hbar .$$
 
-$$d=\frac{\pi-2}{4}\,\frac{\hbar}{\Delta E\,T}.$$
+The exact form for any amount of entanglement is given, and one history reaches it. Here the whole universe obeys a single fixed law and the clock does all the driving itself, so $s$ is the clock's own spread in energy as well as the system's. For $k$ moments, when $k$ is large,
 
-When the entanglement is small this says that $(E\ln2)^2\,\Delta E\,T$ is at least about $(\pi-2)\hbar$. The bound is reached by one history: start at the first moment, rest half way, and end at the second. So entanglement can be made as small as we like, but only by paying in energy or in time, and with none at all nothing ever becomes distinct. A second theorem covers any number of moments $k$. For many moments and little entanglement,
+$$k\;\lesssim\;\frac12\left(\frac{E\ln2\;s\,T}{\hbar}\right)^{2/3},$$
 
-$$k\;\lesssim\;\frac{E\ln2}{\sqrt{\pi+2}}\,\sqrt{\frac{\Delta E\,T}{\hbar}},$$
-
-and explicit histories come within 8% of this count. So the number of moments a still universe can hold is, up to a constant, its entanglement times the square root of its energy spread times time. Both theorems are proven for any system and any driving, in a model with an ideal clock. Of six tests with rules fixed in advance, the first three failed as written and the last three passed. We found no earlier statement of either inequality.
+and an explicit history comes within 6% of this count. If instead the *largest* spread the system ever has is limited, a second pair of laws holds, with different powers. With no entanglement at all nothing ever becomes distinct. The laws are proven in a model with an ideal clock. Of ten tests with rules fixed in advance, five passed and five failed as written, and none contradicts the proofs. We found no earlier statement of these laws.
 
 ## The question
 
@@ -114,9 +112,68 @@ For large $k$ the floor approaches $(\pi+2)k^2\approx5.14k^2$ and the chain appr
 ::: {.fig data-fig="many" data-cap="**Figure 2. Resting between visits.** The star history, drawn as a map and not to scale. The gold dot rests in the middle and visits each moment in turn. The bar runs from the proven floor to the price of this history, so the true least price is somewhere in the light part."}
 :::
 
+## The clock's own bill
+
+So far the driving was free. Something had to start and stop the system, and the largest spread $\Delta E$ took no account of it. Now let the whole universe obey one fixed law, with nothing outside it. The still state satisfies $H|\Psi\rangle=0$ with
+
+$$H=H_C+V$$
+
+$$V=\int|t\rangle\langle t|\otimes H_S(t)\,dt .$$
+
+$H_C=-i\hbar\,\partial_t$ moves the clock on, and $V$ lets the clock's reading decide what is done to the system [@9]. Then $H_C|\Psi\rangle=-V|\Psi\rangle$, so the clock's spread in energy equals the spread in $V$. **Whatever the system uses, the clock must hold.** Call this common spread $s$. Its square is at least the average of $\Delta E(t)^2$ over the history. Resting costs the clock nothing. Write $y=sT/\hbar$.
+
+**Theorem 3.** *If the system passes through two states an angle $\theta$ apart, then for every $c\ge0$*
+
+$$2^E\ge1+2\sqrt{e(1-e)},$$
+
+$$e=\frac{4I_c^2}{y^2}-c$$
+
+$$I_c=\int_0^{\theta/2}\!\!\sqrt{\sin^2\!a+c}\;da,$$
+
+*whenever $0\le e\le\frac12$. With the best choice of $c$ this is exact: some history reaches it.*
+
+*Proof.* As in Theorem 1, let $\alpha(t)$ be the angle to the main eigenvector of $\bar\rho$, so $1-\lambda$ is the average of $\sin^2\alpha$. Let $v(t)$ be the rate of turning, so $T\int v^2dt\le y^2$. By the Cauchy–Schwarz inequality,
+
+$$(1-\lambda+c)\,y^2\;\ge\;\Big(\int\!\sqrt{\sin^2\!\alpha+c}\;v\,dt\Big)^2\ge\;4I_c^2 .$$
+
+The last step is Step 1 of Theorem 1 with $\sqrt{\sin^2\!a+c}$ in place of $\sin^2\!a$. All it needs is a function that increases with $a$. Step 2 of Theorem 1 then finishes the proof. Equality holds for the shortest path, with the middle state as the eigenvector and with $v$ proportional to $\sqrt{\sin^2\!\alpha+c}$. As $c$ goes from large to small, this covers every $y$ from $\theta$ upwards. $\blacksquare$
+
+For large $y$ the best $c$ is almost zero. Then $\sqrt e=4\sin^2(\theta/4)/y$, which for distinct moments is $(2-\sqrt2)/y$, and
+
+$$E\ln2\;\cdot\;s\,T\;\approx\;2(2-\sqrt2)\,\hbar\approx1.17\,\hbar .$$
+
+At the other end, large $c$ gives back the Mandelstam–Tamm limit $y\ge\theta$.
+
+A universe that is still at every reading, with no first or last one, must also bring the system back to where it began. It then makes the trip twice, and $I_c$ is doubled. The constant becomes $2.34\,\hbar$.
+
+::: {.fig data-fig="drive" data-cap="**Figure 3. How the cheapest history spends its energy.** Exact. Above, where the system is, from the first moment to the second. Below, the energy spread in use, which the clock must supply. The system creeps while it is near the middle and hurries at the ends, so almost all the energy goes into reaching the two moments."}
+:::
+
+**Theorem 4.** *Let the system pass through $k$ moments, every one distinct from every other. Let $Q_k$ be the least value of*
+
+$$\Big(\sum_{i=1}^kc_i^{2/3}\Big)^{3/2}\qquad\text{with}\quad\sum_i\cos^2\beta_i=1,$$
+
+$$c_i=w_i\sin\beta_i\big(\cos(\max(\beta_i-\tfrac\pi4,0))-\cos\beta_i\big).$$
+
+*Then Theorem 2 holds with $D=Q_k^2/y^2$.*
+
+*Proof.* Keep Step 1 of Theorem 2, which gives $r\ge\sum\sqrt{q_i}$. Let $S_i=\int_{W_i}v^2dt$. Within the window of $m_i$ the overlap is at least $\sin\beta_i\sin(\beta_i-s')$ after turning by $s'$, so by Cauchy–Schwarz $T\,q_iS_i\ge c_i^2$. The windows share one supply, $T\sum S_i\le y^2$. By Hölder's inequality $\sum c_i^{2/3}\le\big(\sum c_i/\sqrt{S_i}\big)^{2/3}\big(\sum S_i\big)^{1/3}$, so $r\ge Q_k/y$. Step 3 is unchanged. $\blacksquare$
+
+For small entanglement this says $E\ln2\cdot sT/\hbar\ge2Q_k$. For large $k$ the floor approaches $2\sqrt2\,k^{3/2}$, while the chain at steady speed costs $3.05\,k^{3/2}$.
+
+| Distinct moments | Proven floor for $E\ln2\cdot sT/\hbar$ | Best history found |
+|:--|:--|:--|
+| 2 | 1.17 | 1.17 |
+| 3 | 3.81 | 4.39 |
+| 4 | 8.70 | 9.77 |
+| 5 | 15.1 | 16.8 |
+| 6 | 22.5 | 25.1 |
+
 ## What it means
 
-**A second moment costs three things.** For small entanglement the law for two moments takes a simple form,
+**A clock that drives pays exactly what it delivers.** There is no extra charge for control in this model. The clock's spread in energy matches what the system uses, no more and no less. The two pairs of laws answer different questions. Theorems 1 and 2 apply when the system can only ever be driven so hard. Theorems 3 and 4 apply when short bursts are allowed and the whole bill is what counts.
+
+**A second moment costs three things.** For small entanglement, and a limit on the largest spread, the law for two moments takes a simple form,
 
 $$(E\ln 2)^2\;\Delta E\;T\;\gtrsim\;(\pi-2)\,\hbar .$$
 
@@ -130,7 +187,7 @@ The familiar limit on energy and time says that a distinct moment needs $\Delta 
 | 300 | 0.09 units |
 | $1.5\times10^{15}$: one electronvolt for one second | 0.00000004 units |
 
-**Counting moments.** For many moments the price grows as $k^2$, so the number that can be had grows in step with the entanglement and with the square root of energy spread times time. One unit of entanglement, one electronvolt of spread and one second allow at most about 24 million distinct moments. A steady clock with one unit allows only two. The difference is what waiting buys.
+**Counting moments.** With a limit on the largest spread, the price of many moments grows as $k^2$, so the number that can be had grows in step with the entanglement and with the square root of energy spread times time. One unit of entanglement, one electronvolt of spread and one second allow at most about 24 million distinct moments. A steady clock with one unit allows only two. The difference is what waiting buys.
 
 **No entanglement, no second moment.** At $E=0$ the law cannot be met with any finite energy and time. The earlier paper proved that already. What is added is how the end is approached. As entanglement runs out, keeping even two moments apart takes a growing amount of energy or time, without limit.
 
@@ -164,7 +221,20 @@ The third failure was the useful one. Three moments were dearer than the obvious
 
 The first checks the proof. The other two were open. As a second route, 6,000 histories with two to eight moments and any amount of spare time were averaged directly. None fell below Theorem 2, beyond a sampling error that shrinks to nothing as the sampling gets finer. The closest are two-moment histories, where the law is exact.
 
-::: {.fig data-fig="price" data-cap="**Figure 3. The price of two moments.** The line is Theorem 1. Blue dots are the best histories found by a search that was not told the answer, in 2, 3 and 4 dimensions. The shaded region is ruled out."}
+**Round three, the clock's own bill. Two passed and two failed as written.**
+
+| Test | Result | What happened |
+|:---|:---|:----------|
+| **Two moments:** does a search stay within 1% below and 3% above Theorem 3, in all 10 cases? | **Passed** | Always above it, and never by more than 0.3%. |
+| **Many moments:** does a search ever find a price below Theorem 4? | **Passed** | Never. |
+| **Tightness:** for three to six moments, is the best history found within 10% of Theorem 4? | **Failed** | It is 12% to 15% above. |
+| **One fixed law:** on a clock with 256 readings, does a fixed $H$ hold the best closed history still, to one part in a million? | **Failed** | It was off by 8%. |
+
+The third says that Theorem 4 is not the whole story for a few moments. All four starts of the search agreed, so the true price is probably the higher one.
+
+The fourth failed because of the finite clock. The best history turns back sharply at each moment, and a clock with few readings cannot follow a sharp turn. Checked afterwards, the error shrinks in step with the number of readings, down to 0.08% at 16,384. A history with smooth turns is held still by one fixed law to one part in $10^{14}$ with 256 readings. Clock and system then have equal spreads.
+
+::: {.fig data-fig="price" data-cap="**Figure 4. The price of two moments.** The line is Theorem 1. Blue dots are the best histories found by a search that was not told the answer, in 2, 3 and 4 dimensions. The shaded region is ruled out."}
 :::
 
 ## What is new and what is not
@@ -173,25 +243,27 @@ The ingredients are known. The limit on speed is due to Mandelstam and Tamm [@2]
 
 The closest earlier result is by Boette and Rossignoli [@6]. For a system with a fixed energy operator and equally spaced readings, they found the least entanglement between system and time for given first and last states. It is reached by steady motion along the shortest path, and they connect that path to the Mandelstam–Tamm limit. Their measure is a different one, the quadratic entropy. Here the motion may be driven, so it can stop and wait, and that is what brings the time and the energy into the price. A recent paper by Cadoni, Sanna and Tuveri [@7] finds the energy spread needed for a distinguishable record within a given thermal time. We could read only its summary, which does not mention entanglement.
 
+Miyadera studied a clock that controls another system through one fixed law, as here, and related the clock's spread in energy to how quickly it can act [@9]. That paper notes that clock and system become entangled, but puts no number on it. Lautenbacher and colleagues bound how fast such a clock degrades [@10].
+
 Limits on how many distinct states a system can pass through in a given time, for a given energy, are also known [@5]. They do not involve entanglement. Step 1 of the second proof is a cousin of Montanaro's bound on telling pure states apart [@8].
 
-We found no earlier statement of either three-way inequality in several searches. The proofs are short, so they may exist under another name.
+We found no earlier statement of these three-way laws in several searches. The proofs are short, so they may exist under another name.
 
 ## Limits
 
 - **It is a model.** The clock is ideal, runs evenly, and is not disturbed by the system. Nothing here shows that our universe is a still state of this kind.
 - **It follows from standard quantum theory.** An experiment could check it, but success would not single out the inner simulation as a whole.
-- **Driving is free here.** Stopping and starting the system needs an energy operator that changes with time. What runs that change, and what it costs, is left out. If the clock itself has to do it, the full price may be higher.
-- **The law for three or more moments is not quite exact.** The true price is a little above the floor, by at most 16% when there are very many moments.
+- **The clock is still ideal.** It can hold any amount of energy, positive or negative, and its readings are perfectly distinct. A real clock has a lowest energy, and its price may be higher.
+- **The laws for three or more moments are not quite exact.** The true price is a little above the floor. For very many moments it is at most 16% above in Theorem 2 and 8% above in Theorem 4.
 - **It has not been peer reviewed.**
 
 ## Conclusion
 
-In a still universe, moments are not free. Entanglement, energy spread and elapsed time are joined by one exact inequality. Any of the three can be made small if the others are large enough, down to the known limit on energy and time, but entanglement can never reach zero. The number of distinct moments grows in step with the entanglement and with the square root of energy spread times time. The next question is whether a clock that does its own driving must pay more.
+In a still universe, moments are not free. Entanglement, energy spread and elapsed time are tied together, and for two moments the law is exact. When entanglement is scarce, the product of all three has a floor of about $1.17\,\hbar$. A clock that does its own driving pays just what it delivers. Entanglement can be made as small as we like if there is enough energy or time, but it can never reach zero. The next question is what a real clock, with a lowest energy, must pay.
 
 ## Methods {.unnumbered}
 
-Paths were made of 48 straight arcs, with rests allowed at every joint, and improved by gradient descent from four random starts per case. The search was not given the resting path. Its first version got stuck far above the bound in trial runs. The starting paths, a temporary smoothing term and the number of steps were then changed until it worked better, before the full test was run. The first full run stopped on an error while saving, and was repeated unchanged. The pass rules were not touched. In the three-moment test, six starts each in three and four dimensions agreed within 0.1% on the cost $2^E$. Everything can be reproduced with [`tests.py`](tests.py) (about two minutes) and [`check.py`](check.py) (about one) for two moments, and with [`many.py`](many.py) and [`many_check.py`](many_check.py) (under a minute each) for more. The search for three to six moments treats the limit of long times, where the price depends only on the moving part of the path.
+Paths were made of 48 straight arcs, with rests allowed at every joint, and improved by gradient descent from four random starts per case. The search was not given the resting path. Its first version got stuck far above the bound in trial runs. The starting paths, a temporary smoothing term and the number of steps were then changed until it worked better, before the full test was run. The first full run stopped on an error while saving, and was repeated unchanged. The pass rules were not touched. In the three-moment test, six starts each in three and four dimensions agreed within 0.1% on the cost $2^E$. Everything can be reproduced with [`tests.py`](tests.py) (about two minutes) and [`check.py`](check.py) (about one) for two moments, and with [`many.py`](many.py) and [`many_check.py`](many_check.py) (under a minute each) for more. The search for three to six moments treats the limit of long times, where the price depends only on the moving part of the path. Theorems 3 and 4 are tested by [`clock.py`](clock.py) (about a minute and a half) and checked by a second route in [`clock_check.py`](clock_check.py). The test of one fixed law was meant to run at $y=12$. A limit on the range of $c$ in the script stopped it at about $7.8$, which does not affect why it failed.
 
 ## References {.unnumbered}
 
@@ -204,4 +276,6 @@ Paths were made of 48 straight arcs, with rests allowed at every joint, and impr
 6. Boette, A., & Rossignoli, R. (2018). History states of systems and operators. *Physical Review A*, 98, 032108. [arXiv:1806.00956](https://arxiv.org/abs/1806.00956)
 7. Cadoni, M., Sanna, A. P., & Tuveri, M. (2026). Quantum speed limit in thermal time and the price of resolvable records. [arXiv:2612.36988](https://arxiv.org/abs/2612.36988)
 8. Montanaro, A. (2007). On the distinguishability of random quantum states. *Communications in Mathematical Physics*, 273, 619–636. [arXiv:quant-ph/0607011](https://arxiv.org/abs/quant-ph/0607011)
+9. Miyadera, T. (2011). Time-energy uncertainty relation for a quantum clock as a control device. [arXiv:1108.3518](https://arxiv.org/abs/1108.3518)
+10. Lautenbacher, L., Spaventa, G., Cilluffo, D., Huelga, S. F., & Plenio, M. B. (2024). Physically constrained quantum clock-driven dynamics. [arXiv:2409.02857](https://arxiv.org/abs/2409.02857)
 :::
