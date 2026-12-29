@@ -383,6 +383,44 @@
     }
   };
 
+  /* Inside a black hole: entanglement freezes, contact ends (computed) */
+  FIGS.frozen = {
+    label: "On the way to the center of a black hole, entanglement levels off at 63 and 23 percent of its peak while the distance a signal can still travel falls to zero.",
+    height: W => W < 560 ? W * 1.45 : Math.min(W * .56, 400),
+    init(f) {
+      f.k = 0; f.go = null; const D = window.HOLE;
+      f.at = (A, q) => { const x = D.r.map(r => -Math.log10(r)); if (q <= x[0]) return A[0]; for (let i = 1; i < x.length; i++) if (q <= x[i]) return lerp(A[i - 1], A[i], (q - x[i - 1]) / (x[i] - x[i - 1])); return A[A.length - 1]; };
+      f.reach = q => 2 * Math.asin(Math.sqrt(Math.min(1, Math.pow(10, -q))));
+      const name = q => { const n = Math.round(Math.pow(10, q)); return q < .005 ? "at the horizon" : n < 10 ? Math.pow(10, -q).toFixed(2) + " × horizon" : "horizon ÷ " + (q < 6 ? (+n.toPrecision(2)).toLocaleString("en-US") : Math.pow(10, q - 3 * Math.floor(q / 3)).toFixed(0) + " " + ["", "", "million", "billion", "trillion"][Math.floor(q / 3)]); };
+      f.sl = f.slider("Fall toward the center", 0, 120, 1, STILL ? 12 : 0, (v, u) => { f.k = v / 10; if (u) f.go = null; }, v => name(v / 10));
+      f.k = f.sl.get() / 10; f.button("Replay", () => { f.go = 0; });
+    },
+    enter(f) { f.go = -.8; }, live: f => f.go !== null,
+    draw(f, dt) {
+      if (f.go !== null) { f.go += dt; const p = clamp(f.go / 8, 0, 1); f.sl.set(Math.round(p * 120)); if (p >= 1) f.go = null; }
+      const D = window.HOLE, g = f.g, tall = f.W < 560, a = f.reach(f.k), link = f.at(D.sphere, f.k), n = 24;
+      const cw = tall ? f.W : f.W * .42, chH = tall ? f.H * .5 : f.H, R = Math.min(cw / 2 - 16, chH / 2 - 44), cx = cw / 2, cy = 34 + R;
+      f.text("A ring around the shrinking sphere", cx, 16, { align: "center", color: C.ink, bold: 1 });
+      g.beginPath(); g.moveTo(cx, cy); g.arc(cx, cy, R, -Math.PI / 2 - a, -Math.PI / 2 + a); g.closePath(); g.fillStyle = C.panel; g.fill();
+      const P = [...Array(n)].map((_, i) => { const t = i / n * TAU - Math.PI / 2; return [cx + R * Math.cos(t), cy + R * Math.sin(t)]; });
+      P.forEach((p, i) => { const q = P[(i + 1) % n]; line(g, p[0], p[1], q[0], q[1], C.gold, .8 + 5 * link); });
+      P.forEach((p, i) => { const d = Math.min(i, n - i) / n * TAU, on = d <= a + 1e-6; dot(g, p[0], p[1], i ? 6 : 9, C.paper); dot(g, p[0], p[1], i ? 4.5 : 7, on ? C.ink : C.line); });
+      f.text("gold: entanglement", cx, cy + R + 24, { align: "center" }); f.text("wedge: all the top dot can still reach", cx, cy + R + 41, { align: "center" });
+      const L = (tall ? 0 : cw + 18) + 42, Rr = f.W - 14, T = (tall ? chH + 34 : 34), B = f.H - 42, X = q => lerp(L, Rr, q / 12), Y = v => lerp(B, T, v);
+      f.text("Share of largest value", L - 34, T - 18, { color: C.ink, bold: 1 });
+      [0, .5, 1].forEach(v => { line(g, L, Y(v), Rr, Y(v), C.line, 1); f.text(v * 100 + "%", L - 6, Y(v) + 4, { align: "right" }); });
+      [[0, "horizon", "left"], [6, "÷ million", "center"], [12, "÷ trillion", "right"]].forEach(([q, s, al]) => f.text(s, X(q), B + 17, { align: al }));
+      f.text("distance from the center", (L + Rr) / 2, B + 34, { align: "center" });
+      const S = [[q => f.at(D.tunnel, q), C.blue, "entanglement, along"], [q => f.at(D.sphere, q), C.gold, "entanglement, around"], [q => f.reach(q) / Math.PI, C.ink, "contact"]];
+      S.forEach(([h, c]) => { g.globalAlpha = .28; g.beginPath(); for (let q = 0; q <= 12.001; q += .05) g.lineTo(X(q), Y(h(q))); g.strokeStyle = c; g.lineWidth = 2; g.stroke();
+        g.globalAlpha = 1; g.beginPath(); for (let q = 0; q <= f.k + .001; q += .05) g.lineTo(X(q), Y(h(q))); g.stroke(); });
+      S.forEach(([h, c]) => { dot(g, X(f.k), Y(h(f.k)), 7, C.paper); dot(g, X(f.k), Y(h(f.k)), 5, c); });
+      f.text(S[1][2], Rr, Y(.63) - 9, { align: "right", color: C.ink }); f.text(S[0][2], Rr, Y(.23) - 9, { align: "right", color: C.ink }); f.text(S[2][2], Rr, Y(0) - 8, { align: "right", color: C.ink });
+      const deg = a * 180 / Math.PI, m = v => (v * 100).toFixed(0) + "%";
+      f.say("Entanglement left: " + m(link) + " around, " + m(f.at(D.tunnel, f.k)) + " along. A signal can still travel " + (deg >= 10 ? deg.toFixed(0) : deg >= .1 ? deg.toFixed(1) : "under 0.1") + "° around the sphere.");
+    }
+  };
+
   /* 7. Moving clocks */
   FIGS.clocks = {
     label: "Two clocks. The traveler's clock runs slower as its speed approaches the speed of light.",

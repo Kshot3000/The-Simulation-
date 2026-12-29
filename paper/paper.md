@@ -1,6 +1,6 @@
 ## Abstract {.unnumbered}
 
-Nobody experiences reality directly. Each of us lives inside a model that a brain builds from a thin stream of data, and physics increasingly suggests that space and time may themselves be a surface layer over something deeper. This paper joins the two observations into one framework, the *inner simulation*. It makes five claims: (1) every observer lives in a rendering, not in the source; (2) the source is real and constrains every rendering, so what survives a change of observer is our best guide to it; (3) space and time belong to the rendered layer; (4) a complete source can still be "written" partly by the choices inside it; and (5) whether something beyond the brain does the experiencing is an open question. The claims are not equally supported, and each is graded. The first has strong evidence. The second is supported and testable. The third is a serious research program without confirmation. The fourth is a philosophical position compatible with the evidence. The fifth is a conjecture that current evidence does not favor. A small computation shows a two-dimensional space being recovered from quantum entanglement alone (shape correlation 0.977), and forty distorted observers agreeing on its structure while disagreeing about its appearance. Four exact results are derived, including that in a timeless quantum model the average change seen from inside equals a measure of entanglement. Six tests with pass rules fixed in advance gave three passes and three failures, and the theory was revised to fit. The framework as a whole is not proven, and the paper says what would refute it.
+Nobody experiences reality directly. Each of us lives inside a model that a brain builds from a thin stream of data, and physics increasingly suggests that space and time may themselves be a surface layer over something deeper. This paper joins the two observations into one framework, the *inner simulation*. It makes five claims: (1) every observer lives in a rendering, not in the source; (2) the source is real and constrains every rendering, so what survives a change of observer is our best guide to it; (3) space and time belong to the rendered layer; (4) a complete source can still be "written" partly by the choices inside it; and (5) whether something beyond the brain does the experiencing is an open question. The claims are not equally supported, and each is graded. The first has strong evidence. The second is supported and testable. The third is a serious research program without confirmation. The fourth is a philosophical position compatible with the evidence. The fifth is a conjecture that current evidence does not favor. A small computation shows a two-dimensional space being recovered from quantum entanglement alone (shape correlation 0.977), and forty distorted observers agreeing on its structure while disagreeing about its appearance. Four exact results are derived, including that in a timeless quantum model the average change seen from inside equals a measure of entanglement. Six tests with pass rules fixed in advance gave three passes and three failures, and the theory was revised to fit. A second round then tested the revised claim that entanglement runs out toward the center of a black hole. It does not: for a free quantum field on a fixed black hole background it levels off and freezes. What does run out is contact between neighboring places. The framework as a whole is not proven, and the paper says what would refute it.
 
 ## What this paper claims, and what it does not
 
@@ -252,7 +252,7 @@ Entanglement suggests a replacement for the cause that failed. In Section 5, wea
 
 > **Space and time both end where entanglement ends.** A black hole's center would be an end of time because the entanglement that makes time there has run out.
 
-The first half holds in the models above. The second is a conjecture. No calculation here shows entanglement vanishing at a black hole's center, and in some well-studied models the entanglement linked to a black hole's interior *grows* for a long time, which may count against it.
+The first half holds in the models above. The second was a conjecture when it was written. It has since been tested, and the calculation in Section 10 goes against it: toward the center, entanglement freezes instead of running out.
 
 ## Testing the theory
 
@@ -286,9 +286,50 @@ By the rules as written the fifth test passed, which gives the count of three. I
 
 **The bridge.** The human brain's visual map is roughly logarithmic: a step near the center of gaze gets far more cortex than the same step at the edge [@40]. Entanglement distance is logarithmic too, but only in systems with no energy gap (Result 3). When each law was fitted to near distances and asked to predict far ones, the logarithm won easily in the gapless system and lost to a straight line in the gapped one. The bridge survives only in a narrower form: *brains and quantum space may share a law where neither has a built-in scale.* Both could follow from that lack of scale alone, with no deeper link, so this is not yet evidence for the bridge.
 
+### Round 2: does entanglement run out inside a black hole? {.unnumbered}
+
+This paper staked its black hole claim on one calculation, so here it is. Take a free quantum field inside a simple black hole. Start it at the horizon in the state that a falling observer finds smooth, with the heat Hawking predicted. Follow it inward, and measure the entanglement between neighboring regions with a quantity called negativity, which counts only quantum links and ignores ordinary correlation. The pass rules were again posted before the first run, along with a note that the equations already hinted at failure.
+
+| Test | Rule for a pass | Result |
+|:---|:---|:----------|
+| **Along the interior** | Falls below 1% of its peak | **Unresolved by the rule.** It levels off at 23%. Five of six variations failed, and an unphysically hot start leveled off at 0.95%. |
+| **Around the sphere** | Falls below 1% of its peak | **Failed.** It *grows* twentyfold inside the horizon, then levels off at 63%. All six variations agree. |
+| **Seen with a ruler of fixed size** | Falls below 1%, and does *not* do so around an ordinary point of empty space | **Failed.** It falls to 0.09% in the black hole, and to 0.04% around an ordinary point where nothing ends. |
+
+The conjecture needed all three, so it is **not supported**.
+
+::: {.fig data-fig="frozen" data-cap="**Figure 15. The links freeze and the contact goes.** Computed data. Gold links are entanglement around the sphere. The shaded wedge shows how far a signal from the top dot could still travel before the center. The ring is drawn at a fixed size; the real one shrinks to nothing."}
+:::
+
+**Why it freezes.** This can be shown exactly for a field with any finite number of parts. Use $y=\ln(r_s/r-1)$ as the time inside, so that the center lies at $y\to\infty$. In units where $r_s=c=\hbar=1$, each mode of the field, with momentum $k$ along the interior and angular number $l$, obeys
+
+$$H=\tfrac12 p^2+\tfrac12\big[\,r^4k^2+r^2f\,(l(l+1)+m^2r^2)\,\big]x^2,\qquad f=e^{y},\quad r=\frac{1}{1+e^{y}}.$$
+
+The first term acts on each place separately, and nothing done to places separately can change the entanglement between them. The bracket is what links one place to the next, and near the center it dies away like $e^{-y}$. Free motion makes $x$ grow only in proportion to $y$, so the total effect still to come is at most of order $\int y^2e^{-y}\,dy$, which is finite and shrinks to zero. The entanglement therefore settles to a fixed value. The argument does not say how large that value is. The computation does.
+
+**The unclear case.** The hot start was five times Hawking's temperature. Heat destroys entanglement, and in later checks hotter starts left less: 23% at Hawking's temperature, 1.5% at twice that and 0.2% at ten times. In every case the value froze above zero. The 1% rule could not tell "small" from "running out", which was a flaw in the rule. The verdict stays as written.
+
+**The ruler.** There is one sense in which entanglement does run out. A sphere shrinking to nothing has less and less room for parts of a given size, and entanglement across a surface is known to follow the surface's area [@42]. But the same is true of a small sphere around any point in this room. Running out in that sense does not mark the end of anything.
+
+**What others have found.** For strongly interacting matter described by a different kind of gravity model, Engelhardt and Horowitz found that near some singularities the leading, area-like part of the entanglement goes to zero while the remaining part can grow without limit [@41]. They suggested the free-field case as future work. Caceres and colleagues built a measure of the number of active degrees of freedom that does vanish at such a singularity [@43]. So the question is not closed, and the answer depends on what is counted.
+
+**What this does not show.** The field here does not interact with itself or push back on the black hole. Very fine detail freezes later than coarse detail, so for any fixed distance from the center there is detail that has not frozen yet. Closer than about the Planck length, where quantum gravity should take over, the calculation means nothing.
+
+#### What does end at the center {.unnumbered}
+
+The same equations show what goes when entanglement stays. From radius $r$, light sent around the sphere can still travel through an angle of at most
+
+$$\Delta\phi=2\arcsin\sqrt{r/r_s}$$
+
+before the center. At the horizon that is 180°, just enough to reach the far side. At a hundredth of the horizon radius it is 11°, and at the center it is zero. The reach along the interior, $-r-r_s\ln(1-r/r_s)$ in the standard coordinate, also goes to zero. Neighboring places stay entangled and lose all power to affect one another. That suggests a second replacement for the cause:
+
+> **Time ends where contact ends.** At a black hole's center every place is cut off from every other within a finite time, with its entanglement frozen in.
+
+This idea was chosen *after* seeing the results, so nothing here counts as a test of it. It also restates something known: loss of contact near singularities is called asymptotic silence [@44]. In its favor, contact is *not* lost in all directions at the edges that fooled the earlier ideas, such as the horizon seen by an accelerating observer in empty space or the inner horizon of an idealized charged black hole. Against it, the center of that charged black hole is an ending of a different kind, and the idea may not cover it. It needs its own rules and its own test.
+
 ### What changed because of the tests {.unnumbered}
 
-- The black hole hypothesis no longer says that fast time causes the end of time. It now points to entanglement, as a conjecture.
+- The black hole hypothesis no longer says that fast time causes the end of time. It pointed to entanglement next, and round 2 counted against that too. Loss of contact is the current candidate, untested.
 - Claim 2 now requires independent errors, not just agreement.
 - Claim 3 now carries an open problem: why is the universe in a state that looks like space?
 - The bridge hypothesis is limited to systems without a built-in scale.
@@ -316,9 +357,10 @@ By the rules as written the fifth test passed, which gives the count of three. I
 | **4. Self-writing** | Not directly testable. It fails if the reasoning fails, for instance if deliberation could be shown to play no causal role in action. | Philosophy, neuroscience of decision |
 | **5. Experiencer** | It has no agreed test, which is its main weakness. A useful version would have to name a mental ability that persists when the brain activity known to support it is absent, under controlled conditions. | Consciousness research |
 | **Bridge** | In its narrowed form: a scale-free quantum system whose distance law is not logarithmic, or evidence that the brain's map is logarithmic for reasons unrelated to compression. | Vision data, quantum simulators |
-| **Time from entanglement** | A quantum clock and system with no entanglement between them that still show change to an observer inside; or a calculation showing entanglement surviving at a black hole's center. | Photon and trapped-ion clocks, quantum gravity models |
+| **Time from entanglement** | A quantum clock and system with no entanglement between them that still show change to an observer inside; or a calculation showing entanglement surviving at a black hole's center. **The second has now happened** for a free field on a fixed background (Section 10), so the black hole half of this claim is not supported. | Photon and trapped-ion clocks, quantum gravity models |
+| **Time ends with contact** | A place where every direction loses contact within a finite time and spacetime still continues; or an ending where contact survives. | Known solutions of Einstein's equations, quantum gravity models |
 
-The last two rows matter most for the future of this theory. They now rest on equations and not only on analogy, but neither yet predicts a number that existing physics does not. Until one does, the inner simulation is a way of organizing what others have found, and not a theory in the full scientific sense.
+The last three rows matter most for the future of this theory. They now rest on equations and not only on analogy, but none yet predicts a number that existing physics does not. Until one does, the inner simulation is a way of organizing what others have found, and not a theory in the full scientific sense.
 
 ## Conclusion
 
@@ -329,6 +371,8 @@ We never get to read the original. But every experiment is a comparison between 
 ## Methods {.unnumbered}
 
 The computation uses free fermions at half filling on a lattice with nearest-neighbor hopping of strength 1 and a staggered on-site mass of 1. The ground state is Gaussian, so the entropy of any one or two sites follows exactly from the correlation matrix $C_{ij}=\langle c_i^\dagger c_j\rangle$, and the mutual information is $I_{ij}=S_i+S_j-S_{ij}$. Each pair is given a length $1-\ln(I_{ij}/I_{\max})$, shortest paths through the resulting network define distance, and classical multidimensional scaling gives the coordinates. Shape correlation is $\sqrt{1-d}$, where $d$ is the Procrustes disparity. Dimension shares are fractions of the sum of positive eigenvalues. The random control uses symmetric Gaussian couplings between 100 sites. The unrelated-source comparison uses 200 pairs of independent 50-site random systems. The Bell figures come from 200,000 simulated pairs per setting. The clock rates in Section 6 are standard results for the Schwarzschild geometry, checked by tracing light rays numerically in `code/black_hole_clocks.py`. The rest can be reproduced with `code/space_from_entanglement.py`, except the unrelated-source comparison, which is in `code/null_comparison.py`. The exact results are checked in `code/exact_results.py` and the tests are in `code/tests.py`. Their pass rules were committed to the repository before the first run. Afterwards an error in one integral was corrected, which changed no verdict, the harder follow-up to the fifth test was added, and the third test was repeated on a sheet with bond strengths varied by up to 20%. The repeat was needed because a perfectly symmetric sheet folds mirror-image sites together when scrambled, which exaggerated the loss of space. The verdict held, and the repeated figures are the ones quoted.
+
+Round 2 is in `code/black_hole_entanglement.py`, whose pass rules were committed before the first run. It uses a real scalar field on the fixed interior of a Schwarzschild black hole, in the Hartle-Hawking state, with modes evolved by a fourth-order Magnus method. The interior test uses a ring of 128 sites spaced half a horizon radius apart, two neighboring blocks of 32, and $l\le 8$. The sphere test uses 32 rings of latitude, $|m|\le16$ and 32 momenta. Both run from $r=0.999$ to $10^{-12}$ horizon radii, and both were repeated with half and double the spacing, a massive field, no initial heat, and five times the heat. Percentages depend on the grid: over all the grids tried, the sphere kept 60% to 68% and the interior 18% to 31% at Hawking's temperature. That both level off does not depend on it. The tools were checked first against a two-mode squeezed state, an independent equation solver, and the known entropy of a massless chain. Later checks are in `code/black_hole_follow_up.py`.
 
 ## References {.unnumbered}
 
@@ -373,4 +417,8 @@ The computation uses free fermions at half filling on a lattice with nearest-nei
 38. Penrose, R. (1965). Gravitational collapse and space-time singularities. *Physical Review Letters*, 14, 57–59.
 39. Hayward, S. A. (2006). Formation and evaporation of nonsingular black holes. *Physical Review Letters*, 96, 031103.
 40. Horton, J. C., & Hoyt, W. F. (1991). The representation of the visual field in human striate cortex. *Archives of Ophthalmology*, 109, 816–824.
+41. Engelhardt, N., & Horowitz, G. T. (2013). Entanglement entropy near cosmological singularities. [arXiv:1303.4442](https://arxiv.org/abs/1303.4442)
+42. Srednicki, M. (1993). Entropy and area. *Physical Review Letters*, 71, 666–669. [arXiv:hep-th/9303048](https://arxiv.org/abs/hep-th/9303048)
+43. Caceres, E., Kundu, A., Patra, A. K., & Shashi, S. (2022). Trans-IR flows to black hole singularities. *Physical Review D*, 106, 046005. [arXiv:2201.06579](https://arxiv.org/abs/2201.06579)
+44. Andersson, L., van Elst, H., Lim, W. C., & Uggla, C. (2005). Asymptotic silence of generic cosmological singularities. *Physical Review Letters*, 94, 051101. [arXiv:gr-qc/0402051](https://arxiv.org/abs/gr-qc/0402051)
 :::
