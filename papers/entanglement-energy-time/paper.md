@@ -8,7 +8,7 @@ The exact form for any amount of entanglement is given, and one history reaches 
 
 $$k\;\lesssim\;\frac12\left(\frac{E\ln2\;s\,T}{\hbar}\right)^{2/3},$$
 
-and an explicit history comes within 6% of this count. If instead the *largest* spread the system ever has is limited, a second pair of laws holds, with different powers. With no entanglement at all nothing ever becomes distinct. A lowest energy, which every real clock has, does not raise the price. But no such law exists for the clock's *average* energy: both it and the entanglement can be made as small as we like. The laws are proven in a model with an idealised clock. Of thirteen tests with rules fixed in advance, eight passed and five failed as written, and none contradicts the proofs. We found no earlier statement of these laws.
+and an explicit history comes within 6% of this count. If instead the *largest* spread the system ever has is limited, a second pair of laws holds, with different powers. With no entanglement at all nothing ever becomes distinct. A lowest energy, which every real clock has, does not raise the price. But no such law exists for the clock's *average* energy: both it and the entanglement can be made as small as we like. The laws are proven in a model with an idealised clock. A small experiment that could show a clock waiting is worked out, and it needs a very clean laboratory. Of seventeen tests with rules fixed in advance, ten passed and seven failed as written, and none contradicts the proofs. We found no earlier statement of these laws.
 
 ## The question
 
@@ -211,6 +211,47 @@ For a system with a fixed energy operator, a distinct state needs $mT/\hbar\ge\p
 
 When entanglement is scarce this reads $E\ln2\cdot s\ge\hbar p$. A moment that is seldom read can be cheap. This bound is safe but probably not the best possible: among 3,361 random histories the closest was more than three times above it.
 
+## A test someone could run
+
+Waiting is what makes moments cheap, so the thing to look for is a clock that waits. There is a sharp sign of it. [What Time Costs](../what-time-costs/index.html) proved that a steady clock obeys $A\le2^E$, where $A$ is twice the chance of telling two moments apart and $E$ is the clock's entanglement with everything else. So a result with
+
+$$W=A-2^E>0$$
+
+rules out every steady clock, whatever else is going on.
+
+The smallest setup is a clock with three equally spaced levels, $n=-1,0,1$, and one qubit. Prepare the state $\sum_n|n\rangle\otimes c_n$ with
+
+$$c_0=\big(\sqrt{1-2q},\,0\big)$$
+
+$$c_{\pm1}=\sqrt{\tfrac q2}\,\big(\pm1,\,1\big).$$
+
+All readings are equally likely for any $q$ up to $\frac14$. Compare the readings half a turn apart. A direct calculation gives
+
+$$A=1+4\sqrt{q(\tfrac12-q)},$$
+
+$$2^E=1+2\sqrt{q(1-q)}.$$
+
+At $q=\frac14$ the two moments are perfectly distinct and $W=0.134$. The strongest signal is at $q=0.129$, where they are slightly blurred and $W=0.205$.
+
+**What to measure.** Read the clock in the basis of the two readings and guess which one it was from the qubit. That gives $A$. In separate runs, read the clock's levels in any fixed basis and add up the square roots of the frequencies. The square of that sum is never below $2^E$, apart from counting errors. So a poor choice of basis can hide the effect but cannot fake it.
+
+**What it takes.** The signal is fragile. If the state is mixed with a fraction $1-v$ of pure noise, $W$ stays positive only for $v$ above $0.984$, which is a state fidelity of about 98.7%. Noise is entanglement with the surroundings, and this test counts all of it.
+
+| Purity $v$ | Best signal $W$ |
+|:--|:--|
+| 1 | 0.205 |
+| 0.995 | 0.093 |
+| 0.99 | 0.044 |
+| 0.985 | 0.004 |
+| 0.98 | none |
+
+At $v=0.995$, a simulation with 30,000 useful runs gives $W=0.094\pm0.013$, counting errors only. For comparison, a two-qutrit gate reported in 2022 reached a fidelity of 97.3% [@13]. The test is therefore demanding, and close to what laboratories have done. The photon experiment of 2014 [@14] showed time from entanglement with a clock that does not wait, so it could not see this.
+
+A result of $W>0$ would confirm a prediction of standard quantum theory for a universe whose clock waits. It would not show that our universe is of this kind.
+
+::: {.fig data-fig="lab" data-cap="**Figure 5. How clean must it be?** Exact. The upper bar is how well the two moments can be told apart. The lower bar is what a steady clock could manage with the same entanglement. The test succeeds when the upper bar is longer."}
+:::
+
 ## What it means
 
 **A clock that drives pays exactly what it delivers.** There is no extra charge for control in this model. The clock's spread in energy matches what the system uses, no more and no less. The two pairs of laws answer different questions. Theorems 1 and 2 apply when the system can only ever be driven so hard. Theorems 3 and 4 apply when short bursts are allowed and the whole bill is what counts.
@@ -284,7 +325,16 @@ The fourth failed because of the finite clock. The best history turns back sharp
 | **Average energy:** in the family of Theorem 5, do entanglement and average energy both fall at every step, ending well below the old limits? | **Passed** | Both fall. At the end $mT/\hbar=0.50$ and the product with entanglement is $0.097$. |
 | **How fast:** does that product fall as $1/\Lambda^2$, within 15% in the power? | **Passed** | Only just. The measured power is 1.70, and the fall is still steepening. |
 
-::: {.fig data-fig="price" data-cap="**Figure 5. The price of two moments.** The line is Theorem 1. Blue dots are the best histories found by a search that was not told the answer, in 2, 3 and 4 dimensions. The shaded region is ruled out."}
+**Round five, the laboratory test. Two passed and two failed as written.**
+
+| Test | Result | What happened |
+|:---|:---|:----------|
+| **Best state:** is the state with $q=\frac14$, found by hand, the best with three levels? | **Failed** | Slightly blurred moments do better, 0.205 against 0.134. |
+| **Robust:** does some state with up to five levels survive 5% noise? | **Failed** | None found. The best survives 1.6%, and more levels did not help. |
+| **Law:** does every state found obey Theorem 3? | **Passed** | All of them, with room to spare. |
+| **No false alarms:** do 20,000 random steady clocks, with random noise, ever give $W>0$? | **Passed** | Never. |
+
+::: {.fig data-fig="price" data-cap="**Figure 6. The price of two moments.** The line is Theorem 1. Blue dots are the best histories found by a search that was not told the answer, in 2, 3 and 4 dimensions. The shaded region is ruled out."}
 :::
 
 ## What is new and what is not
@@ -309,11 +359,11 @@ We found no earlier statement of these three-way laws in several searches. The p
 
 ## Conclusion
 
-In a still universe, moments are not free. Entanglement, energy spread and elapsed time are tied together, and for two moments the law is exact. When entanglement is scarce, the product of all three has a floor of about $1.17\,\hbar$. A clock that does its own driving pays just what it delivers. Entanglement can be made as small as we like if there is enough energy or time, but it can never reach zero. The same law holds for clocks with a lowest energy, but only for the spread in energy. The average can be as small as we like. The next question is whether any of this can be seen in a system that can be built and measured.
+In a still universe, moments are not free. Entanglement, energy spread and elapsed time are tied together, and for two moments the law is exact. When entanglement is scarce, the product of all three has a floor of about $1.17\,\hbar$. A clock that does its own driving pays just what it delivers. Entanglement can be made as small as we like if there is enough energy or time, but it can never reach zero. The same law holds for clocks with a lowest energy, but only for the spread in energy. The average can be as small as we like. A three-level clock and one qubit are enough to see waiting at work, if the state can be made about 99% pure.
 
 ## Methods {.unnumbered}
 
-Paths were made of 48 straight arcs, with rests allowed at every joint, and improved by gradient descent from four random starts per case. The search was not given the resting path. Its first version got stuck far above the bound in trial runs. The starting paths, a temporary smoothing term and the number of steps were then changed until it worked better, before the full test was run. The first full run stopped on an error while saving, and was repeated unchanged. The pass rules were not touched. In the three-moment test, six starts each in three and four dimensions agreed within 0.1% on the cost $2^E$. Everything can be reproduced with [`tests.py`](tests.py) (about two minutes) and [`check.py`](check.py) (about one) for two moments, and with [`many.py`](many.py) and [`many_check.py`](many_check.py) (under a minute each) for more. The search for three to six moments treats the limit of long times, where the price depends only on the moving part of the path. Theorems 3 and 4 are tested by [`clock.py`](clock.py) (about a minute and a half) and checked by a second route in [`clock_check.py`](clock_check.py). Theorems 5 and 6 are covered by [`ground.py`](ground.py) and [`ground_check.py`](ground_check.py), under half a minute each. The test of one fixed law was meant to run at $y=12$. A limit on the range of $c$ in the script stopped it at about $7.8$, which does not affect why it failed.
+Paths were made of 48 straight arcs, with rests allowed at every joint, and improved by gradient descent from four random starts per case. The search was not given the resting path. Its first version got stuck far above the bound in trial runs. The starting paths, a temporary smoothing term and the number of steps were then changed until it worked better, before the full test was run. The first full run stopped on an error while saving, and was repeated unchanged. The pass rules were not touched. In the three-moment test, six starts each in three and four dimensions agreed within 0.1% on the cost $2^E$. Everything can be reproduced with [`tests.py`](tests.py) (about two minutes) and [`check.py`](check.py) (about one) for two moments, and with [`many.py`](many.py) and [`many_check.py`](many_check.py) (under a minute each) for more. The search for three to six moments treats the limit of long times, where the price depends only on the moving part of the path. Theorems 3 and 4 are tested by [`clock.py`](clock.py) (about a minute and a half) and checked by a second route in [`clock_check.py`](clock_check.py). Theorems 5 and 6 are covered by [`ground.py`](ground.py) and [`ground_check.py`](ground_check.py), under half a minute each, and the laboratory test by [`lab.py`](lab.py) and [`lab_check.py`](lab_check.py). The test of one fixed law was meant to run at $y=12$. A limit on the range of $c$ in the script stopped it at about $7.8$, which does not affect why it failed.
 
 ## References {.unnumbered}
 
@@ -330,4 +380,6 @@ Paths were made of 48 straight arcs, with rests allowed at every joint, and impr
 10. Lautenbacher, L., Spaventa, G., Cilluffo, D., Huelga, S. F., & Plenio, M. B. (2024). Physically constrained quantum clock-driven dynamics. [arXiv:2409.02857](https://arxiv.org/abs/2409.02857)
 11. Carleson, L. (1960). A representation formula for the Dirichlet integral. *Mathematische Zeitschrift*, 73, 190–196.
 12. Hörnedal, N., & Sönnerborn, O. (2023). Closed systems refuting quantum-speed-limit hypotheses. *Physical Review A*, 108, 052421. [arXiv:2303.09423](https://arxiv.org/abs/2303.09423)
+13. Goss, N., et al. (2022). High-fidelity qutrit entangling gates for superconducting circuits. *Nature Communications*, 13, 7481. [arXiv:2206.07216](https://arxiv.org/abs/2206.07216)
+14. Moreva, E., et al. (2014). Time from quantum entanglement: An experimental illustration. *Physical Review A*, 89, 052122. [arXiv:1310.4691](https://arxiv.org/abs/1310.4691)
 :::

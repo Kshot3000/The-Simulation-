@@ -48,6 +48,7 @@ python3 papers/entanglement-energy-time/check.py  # checks of the proof, about 1
 python3 papers/entanglement-energy-time/many.py   # three to six moments, under a minute; many_check.py is a second route
 python3 papers/entanglement-energy-time/clock.py  # the clock's own bill, about 1.5 minutes; clock_check.py is a second route
 python3 papers/entanglement-energy-time/ground.py  # clocks with a lowest energy, seconds; ground_check.py checks uneven readings
+python3 papers/entanglement-energy-time/lab.py  # a small laboratory test, seconds; lab_check.py works out noise and run counts
 python3 papers/the-case-for-creation/tests.py   # eclipses and dark energy; seconds
 python3 papers/the-case-for-creation/weigh.py   # how the judgements change the answer
 python3 papers/arguments-for-a-creator/tests.py        # can small steps build a system that needs all its parts?
