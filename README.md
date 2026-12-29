@@ -9,6 +9,7 @@ You live in a simulation, and you are running it. Not on an alien computer: in y
 - **Website:** https://kshot3000.github.io/The-Simulation-/
 - **Paper with animated figures:** [on the site](https://kshot3000.github.io/The-Simulation-/paper.html)
 - **Paper as PDF:** [paper/the-inner-simulation.pdf](paper/the-inner-simulation.pdf)
+- **Shorter papers, one question each:** [papers/](papers/), starting with [What Time Costs](papers/what-time-costs/what-time-costs.pdf)
 
 ## The theory in five claims
 
@@ -20,7 +21,7 @@ You live in a simulation, and you are running it. Not on an alien computer: in y
 | 4. A complete universe can still be written partly by the choices inside it | Philosophical position |
 | 5. Something beyond the brain may do the experiencing | Open; not favored by current evidence |
 
-Twenty-one tests with pass rules fixed in advance gave six passes, thirteen failures and two unresolved results. The theory was revised to fit. The proposal that space and time both end where entanglement ends went against the evidence twice and is no longer held as stated. The theory is not proven. The paper lists what would refute each claim. It has not been peer reviewed.
+Twenty-one tests with pass rules fixed in advance gave six passes, thirteen failures and two unresolved results. The theory was revised to fit. The proposal that space and time both end where entanglement ends went against the evidence twice and is no longer held as stated. A corrected version, that neither can outlast a system's entanglement with everything else, is proven inside a simple model in [What Time Costs](papers/what-time-costs/what-time-costs.pdf). The theory is not proven. The paper lists what would refute each claim. It has not been peer reviewed.
 
 ## Run it yourself
 
@@ -37,6 +38,8 @@ python3 code/mind_tests.py                # consciousness and meaning: exact res
 python3 code/mind_followups.py            # why those tests failed; takes a few minutes
 python3 code/null_comparison.py           # baseline for unrelated sources
 python3 code/build_paper.py --pdf         # rebuild the paper; needs pandoc, Playwright and Chrome
+python3 code/build_papers.py --pdf        # rebuild the shorter papers
+python3 papers/what-time-costs/tests.py   # its first tests; also needs cvxpy, about 2.5 minutes
 ```
 
 Edit the paper in `paper/paper.md`, then rebuild.

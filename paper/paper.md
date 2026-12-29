@@ -285,7 +285,13 @@ Entanglement suggests a replacement for the cause that failed. In Section 5, wea
 - *Inside a black hole*, entanglement does not run out toward the center. For a free field it levels off and freezes.
 - *In a heated field*, space and time can both still be read after all entanglement between the field's parts is gone.
 
-So the proposal is **not supported as stated**. The first test shows entanglement lasting to a place where time ends. The second shows time lasting where that entanglement has ended. What survives is narrower. In the timeless model of Result 2, time inside stops exactly when the *system and its clock* are no longer entangled. That is a different entanglement from the kind that links the parts of a system to one another. A new candidate for black holes, that time ends where *contact* ends, came out of the first test and has not been tested itself.
+So the proposal is **not supported as stated**. The first test shows entanglement lasting to a place where time ends. The second shows time lasting where that entanglement has ended. What survives is narrower. In the timeless model of Result 2, where nothing has leaked away, time inside stops exactly when the *system and its clock* are no longer entangled. That is a different entanglement from the kind that links the parts of a system to one another. A new candidate for black holes, that time ends where *contact* ends, came out of the first test and has not been tested itself.
+
+**A corrected version can be proven, inside a model.** A companion paper, [What Time Costs](papers/what-time-costs/index.html), gives the still universe a ruler as well as a clock. An observer inside can then tell events apart only by drawing on entanglement, and places and moments share one supply of it. If the system is entangled with nothing at all, space and time end together. Entanglement between two chosen parts is not required, because a clock whose reading has been copied elsewhere still tells time. So the corrected claim is:
+
+> **Space and time cannot outlast a system's entanglement with *everything else*.**
+
+This is consistent with the heated field, which stays entangled with whatever heated it. It is a one-way rule, since space and time can also end for other reasons, and it does not rescue the black hole claim. Nothing suggests that a system's total entanglement reaches zero at the center.
 
 ## Testing the theory
 
@@ -431,7 +437,7 @@ The exact ratio should not be trusted, because it depends on arbitrary choices. 
 - Claim 1 now says that a rendering is incomplete and personal, not cut off from reality. The stronger reading failed.
 - Claim 3 now carries an open problem: why is the universe in a state that looks like space?
 - The bridge hypothesis is limited to systems without a built-in scale.
-- The proposal that space and time *both* end where entanglement ends is no longer held as stated. Two tests in different models went against it. What remains is a result about timeless models: time ends there when the system is no longer entangled with its clock.
+- The proposal that space and time *both* end where entanglement ends is no longer held as stated. Two tests in different models went against it. What remains is a result about timeless models: space and time both end there when the system is no longer entangled with anything else.
 
 ## Consciousness and the meaning of life
 

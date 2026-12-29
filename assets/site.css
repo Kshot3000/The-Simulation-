@@ -1,3 +1,4 @@
+@font-face{font-family:"Paper Math";src:url(fonts/STIXTwoMath-Regular.woff2) format("woff2");font-display:swap}
 @font-face{font-family:"Crimson Pro";src:url(fonts/CrimsonPro-Regular.woff) format("woff");font-weight:400;font-display:swap}
 @font-face{font-family:"Crimson Pro";src:url(fonts/CrimsonPro-Italic.woff) format("woff");font-weight:400;font-style:italic;font-display:swap}
 @font-face{font-family:"Crimson Pro";src:url(fonts/CrimsonPro-Bold.woff) format("woff");font-weight:700;font-display:swap}
@@ -66,7 +67,7 @@ footer{border-top:1.5px solid var(--ink);margin-top:5rem;padding:1.5rem 0 3rem;f
 .paper h2{font-size:calc(1.9rem*var(--hs));margin:3.4rem 0 1rem;line-height:1.1}
 .paper h3{font-size:calc(1.35rem*var(--hs));margin:2.2rem 0 .6rem}
 .paper p,.paper li{hyphens:manual}
-math{font-family:"STIX Two Math","Cambria Math","Latin Modern Math","TeX Gyre Termes Math","DejaVu Math TeX Gyre",math}
+math{font-family:"Paper Math","STIX Two Math","Cambria Math","Latin Modern Math","TeX Gyre Termes Math","DejaVu Math TeX Gyre",math}
 .paper math[display=block]{margin:1.3rem 0;overflow-x:auto;overflow-y:hidden;max-width:100%;padding:.2rem 0}
 .tw{overflow-x:auto;margin:1.6rem 0}
 table{border-collapse:collapse;width:100%;font-size:.95rem;line-height:1.4}
