@@ -464,6 +464,92 @@
     }
   };
 
+  /* 15. A looped machine and a loop-free one with identical behavior */
+  FIGS.loop = {
+    label: "Two machines get the same input. One feeds its output back into itself and the other does not. Their outputs are always identical.",
+    height: W => W < 450 ? 330 : 360,
+    init(f) {
+      f.reset = () => { f.u = []; f.o = []; f.x = [0, 0, 0]; f.line = Array(12).fill(0); f.w = 0; };
+      f.step = u => {
+        const x = f.x; f.x = [u ^ x[2], x[0], x[1]]; f.line = [u, ...f.line.slice(0, 11)];
+        const b = f.line[2] ^ f.line[5] ^ f.line[8] ^ f.line[11];
+        f.u.push(u); f.o.push([f.x[2], b]);
+      };
+      f.reset(); f.button("New random input", () => { f.reset(); if (STILL) f.fill(); });
+      f.fill = () => { while (f.u.length < 12) f.step(Math.random() < .5 ? 1 : 0); };
+      if (STILL) f.fill();
+    },
+    draw(f, dt) {
+      f.w += dt; if (dt && f.w > .55) { if (f.u.length >= 12) { if (f.w > 3) f.reset(); } else { f.w = 0; f.step(Math.random() < .5 ? 1 : 0); } }
+      const g = f.g, h = f.W / 2, r = f.W < 450 ? 11 : 15, y = 105;
+      const node = (x, y, on, c, q) => { dot(g, x, y, q || r, on ? c : C.panel); g.beginPath(); g.arc(x, y, q || r, 0, TAU); g.strokeStyle = C.ink; g.lineWidth = 1.5; g.stroke(); };
+      f.text("With a loop", h / 2, 20, { align: "center", bold: 1, color: C.ink, size: 14 });
+      f.text("No loop", h * 1.5, 20, { align: "center", bold: 1, color: C.ink, size: 14 });
+      const X = [h * .2, h * .5, h * .8];
+      line(g, X[0], y, X[2], y, C.muted, 2);
+      g.beginPath(); g.moveTo(X[2], y); g.bezierCurveTo(X[2], y - 85, X[0], y - 85, X[0], y); g.strokeStyle = C.gold; g.lineWidth = 3; g.stroke();
+      X.forEach((x, i) => node(x, y, f.x[i], C.blue));
+      const rr = Math.min(9, h / 34), L = i => h * 1.08 + i * h * .84 / 11, oy = y + 38;
+      line(g, L(0), y - 30, L(11), y - 30, C.muted, 2);
+      [2, 5, 8, 11].forEach(i => line(g, L(i), y - 30, h * 1.5, oy, C.muted, 1.5));
+      f.line.forEach((v, i) => node(L(i), y - 30, v, C.blue, rr)); node(h * 1.5, oy, f.o.length ? f.o[f.o.length - 1][1] : 0, C.blue);
+      line(g, h, 8, h, 160, C.line, 1);
+      const lx = f.W < 450 ? 74 : 110, cw = (f.W - lx - 8) / 12, top = 190, ch = (f.H - top - 8) / 3;
+      ["Input", "Loop", "No loop"].forEach((n, k) => {
+        f.text(n, 4, top + ch * (k + .5), { color: C.ink, base: "middle" });
+        for (let i = 0; i < 12; i++) {
+          const on = i < f.u.length ? (k ? f.o[i][k - 1] : f.u[i]) : 0;
+          g.fillStyle = on ? (k ? C.blue : C.gold) : C.panel; g.fillRect(lx + i * cw + 1.5, top + k * ch + 4, cw - 3, ch - 8);
+        }
+      });
+      const same = f.o.every(q => q[0] === q[1]);
+      f.say(f.u.length < 1 ? "Feeding both machines the same input." : "Steps so far: " + f.u.length + ". Outputs " + (same ? "identical." : "differ."));
+    }
+  };
+
+  /* 16. Rendering against integration (computed data) */
+  FIGS.nets = {
+    label: "Three hundred random networks plotted by how well they render a hidden world and how integrated they are. The two do not rise together.",
+    height: W => Math.min(W * .7, 400),
+    init(f) { f.go = STILL ? 1 : 0; f.button("Replay", () => { f.go = STILL ? 1 : 0; }); },
+    live: f => f.go < 1,
+    draw(f, dt) {
+      f.go = Math.min(1, f.go + dt / 4);
+      const g = f.g, D = window.MIND.nets, L = 46, T = 30, B = f.H - 44, Rr = f.W - 12, X = v => lerp(L, Rr, v / .5), Y = v => lerp(B, T, Math.sqrt(v / .56));
+      [0, .05, .2, .5].forEach(v => { line(g, L, Y(v), Rr, Y(v), C.line, 1); f.text("" + v, L - 8, Y(v) + 4, { align: "right" }); });
+      [0, .25, .5].forEach(v => f.text("" + v, X(v), B + 17, { align: v === .5 ? "right" : "center" }));
+      f.text("Integration (bits, stretched scale)", 4, 16); f.text("Rendering: information about the world (bits)", (L + Rr) / 2, B + 35, { align: "center" });
+      const n = Math.round(D.length * f.go); g.globalAlpha = .75;
+      for (let i = 0; i < n; i++) dot(g, X(D[i][0]), Y(D[i][1]), clamp(f.W / 150, 3, 4.5), C.blue); g.globalAlpha = 1;
+      f.say(n < D.length ? "Networks measured: " + n + "." : "300 networks. Rank correlation −0.43. The rule needed at least +0.5.");
+    }
+  };
+
+  /* 17. The mark of one choice (computed data) */
+  FIGS.mark = {
+    label: "The effect of changing one part spreads along a chain of twelve and fades from each part, while the whole chain keeps it completely.",
+    height: W => W < 450 ? 430 : 470,
+    init(f) {
+      f.k = STILL ? 39 : 0; f.go = null;
+      f.sl = f.slider("Time", 0, 39, 1, f.k, (v, u) => { f.k = v; if (u) f.go = null; }, v => (v / 2).toFixed(1));
+      f.button("Replay", () => { f.go = 0; });
+    },
+    enter(f) { f.go = -.8; }, live: f => f.go !== null,
+    draw(f, dt) {
+      if (f.go !== null) { f.go += dt; const k = clamp(Math.floor(f.go * 5), 0, 39); f.sl.set(k); if (f.go > 8) f.go = null; }
+      const g = f.g, D = window.MIND, n = 12, L = 4, w = (f.W - 8) / n, T = 28, mapH = f.H * .5 - T, h = mapH / 40;
+      f.text("Twelve parts, side by side. Time runs down.", L, 16);
+      for (let i = 0; i <= f.k; i++) for (let j = 0; j < n; j++) { g.fillStyle = mix(C.panel, C.gold, Math.sqrt(D.heat[i][j])); g.fillRect(L + j * w + 1, T + i * h, w - 2, h + .5); }
+      const top = f.H * .5 + 34, B = f.H - 40;
+      f.text(f.W < 450 ? "Mark shown by a piece of each size, late on" : "How much of the mark a piece of each size shows, at late times", L, top - 14);
+      const done = f.k >= 39;
+      line(g, L, B, f.W - 4, B, C.line, 1);
+      D.size.forEach((v, i) => { g.globalAlpha = done ? 1 : .25; g.fillStyle = i === n - 1 ? C.gold : C.blue; g.fillRect(L + i * w + 3, lerp(B, top, v), w - 6, (B - top) * v); g.globalAlpha = 1; f.text("" + (i + 1), L + (i + .5) * w, B + 16, { align: "center" }); });
+      f.text("parts you can look at", f.W / 2, B + 34, { align: "center" });
+      f.say("Largest mark on any one part now: " + Math.max(...D.heat[f.k]).toFixed(2) + ". Mark on the whole chain: 1.00.");
+    }
+  };
+
   function boot() {
     readColors(); document.querySelectorAll("[data-fig]").forEach(mount); kick();
     let to; addEventListener("resize", () => { clearTimeout(to); to = setTimeout(() => { all.forEach(f => { if (f.host.clientWidth !== f.W) size(f); }); kick(); }, 120); });
