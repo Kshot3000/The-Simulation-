@@ -9,6 +9,7 @@ You live in a simulation, and you are running it. Not on an alien computer: in y
 - **Website:** https://kshot3000.github.io/The-Simulation-/
 - **Paper with animated figures:** [on the site](https://kshot3000.github.io/The-Simulation-/paper.html)
 - **Paper as PDF:** [paper/the-inner-simulation.pdf](paper/the-inner-simulation.pdf)
+- **Shorter papers, one question each:** [papers/](papers/), starting with [What Time Costs](papers/what-time-costs/what-time-costs.pdf)
 
 ## The theory in five claims
 
@@ -31,6 +32,8 @@ python3 code/exact_results.py             # the four exact results
 python3 code/tests.py                     # the six tests
 python3 code/null_comparison.py           # baseline for unrelated sources
 python3 code/build_paper.py --pdf         # rebuild the paper; needs pandoc, Playwright and Chrome
+python3 code/build_papers.py --pdf        # rebuild the shorter papers
+python3 papers/what-time-costs/tests.py   # its four tests; also needs cvxpy, about 2.5 minutes
 ```
 
 Edit the paper in `paper/paper.md`, then rebuild.

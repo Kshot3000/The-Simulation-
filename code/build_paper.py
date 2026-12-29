@@ -1,6 +1,6 @@
 """Build paper.html (animated) and the PDF from paper/paper.md.
 Needs pandoc; the PDF step also needs Playwright and Chrome."""
-import html, pathlib, re, subprocess, sys
+import html, os, pathlib, re, subprocess, sys
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 TITLE = "The Inner Simulation"
 SUB = "Experience as a rendering, spacetime as an interface, and what would prove it wrong"
@@ -53,7 +53,7 @@ print("paper.html written;", i, "references,", n, "figures")
 if "--pdf" in sys.argv:
     from playwright.sync_api import sync_playwright
     with sync_playwright() as p:
-        b = p.chromium.launch(executable_path="/usr/bin/google-chrome")
+        b = p.chromium.launch(executable_path=next(c for c in ("/usr/bin/google-chrome", "/opt/pw-browsers/chromium") if os.path.exists(c)))
         pg = b.new_page(viewport=dict(width=640, height=900), device_scale_factor=2)
         pg.goto((ROOT / "paper.html").as_uri() + "?still"); pg.wait_for_timeout(800)
         pg.emulate_media(media="print")

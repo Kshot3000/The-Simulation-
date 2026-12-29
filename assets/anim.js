@@ -471,7 +471,7 @@
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { drawAll(); });
     addEventListener("beforeprint", () => { all.forEach(size); drawAll(); });
   }
-  window.FIGURES = { all, drawAll, size };
+  window.FIGURES = { all, drawAll, size, FIGS, C, dot, line, STILL };
 
   /* Observer switch: same words, different rendering */
   const NAMES = ["1", "2", "3"];
