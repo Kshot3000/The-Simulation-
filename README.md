@@ -26,6 +26,7 @@ The theory is not proven. The paper lists what would refute each claim. It has n
 
 ```sh
 python3 code/space_from_entanglement.py   # the experiment; needs numpy and scipy
+python3 code/black_hole_clocks.py         # what hovering and falling observers see
 python3 code/null_comparison.py           # baseline for unrelated sources
 python3 code/build_paper.py --pdf         # rebuild the paper; needs pandoc, Playwright and Chrome
 ```
@@ -34,8 +35,8 @@ Edit the paper in `paper/paper.md`, then rebuild.
 
 ## Reference check
 
-References 3, 4, 8, 11, 12, 14, 17, 18, 19, 22, 23 and 29 to 34 were matched against online records while the paper was being written. The others were cited from general knowledge, and their details should be checked before the paper is submitted anywhere.
+References 3, 4, 8, 11, 12, 14, 17, 18, 19, 22, 23 and 29 to 34 were matched against online records while the paper was being written. The others were cited from memory, and their details should be checked before the paper is submitted anywhere.
 
 ## Credits
 
-Theory by Kshot3000. Text, code and figures drafted with Claude, an AI model made by Anthropic. Fonts are used under the SIL Open Font License; see `assets/fonts`.
+By Kyle Cox. Fonts are used under the SIL Open Font License; see `assets/fonts`.

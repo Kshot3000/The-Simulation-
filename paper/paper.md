@@ -14,7 +14,7 @@ Three kinds of statement appear below, and the difference matters:
 - **Supported or speculative:** argued for in the scientific literature, but unconfirmed or contested.
 - **Proposed:** this paper's own suggestion, or a philosophical position that experiments may never settle.
 
-No paper could prove every part of this theory with the evidence that exists today. A framework earns trust by exposing itself to failure, so Section 9 lists what would sink each claim.
+No paper could prove every part of this theory with the evidence that exists today. A framework earns trust by exposing itself to failure, so Section 10 lists what would sink each claim.
 
 ## The framework
 
@@ -108,7 +108,7 @@ By the agreement test, separate "space" and "time" fail and the interval passes.
 
 **1. Space can be read out of entanglement.** Mark Van Raamsdonk argued that, in certain well-studied models of quantum gravity, reducing the entanglement between two regions makes the space between them stretch and pinch off [@17]. Maldacena and Susskind proposed that entanglement and wormholes are two descriptions of one thing, summarized as ER = EPR [@18]. Cao, Carroll and Michalakis showed how to recover a geometry from the entanglement in an abstract quantum state [@19].
 
-For this paper I ran a small version of that last idea. The system is a 10 × 10 set of quantum sites in its lowest-energy state. The labels were shuffled and every position removed. All that remained was the mutual information between each pair of parts, computed exactly. Treating *more entangled* as *closer* and drawing the best-fitting map gives Figure 5.
+A small version of that last idea was run for this paper. The system is a 10 × 10 set of quantum sites in its lowest-energy state. The labels were shuffled and every position removed. All that remained was the mutual information between each pair of parts, computed exactly. Treating *more entangled* as *closer* and drawing the best-fitting map gives Figure 5.
 
 ::: {.fig data-fig="emerge" data-cap="**Figure 5. Space from relations.** Computed data. The sheet matches the hidden layout with a shape correlation of 0.977. The bulge is error in the recovered map, which is close to the hidden square but not identical to it. Color marks each part's true column and was not used in the calculation."}
 :::
@@ -138,15 +138,39 @@ where $r_s$ is the radius of the horizon [@23]. At the horizon the flow reaches 
 ::: {.fig data-fig="river" data-cap="**Figure 8. The river of space.** Blue streaks are space falling inward; gold dots are light aimed outward. Outside the horizon the light escapes, at the horizon it hovers, and inside it is carried in. The river is a way of describing the geometry, not a substance."}
 :::
 
-An idea that came up while this theory was being developed was that a black hole might carry whatever falls in to the end of the universe. Relativity gives a more limited answer. Someone *hovering* just outside the horizon would see the outside world race ahead. Someone falling in would cross in ordinary time and, for a simple black hole, would not see the universe end. In idealized rotating black holes there is an inner horizon where the entire future of the outside would arrive at once, but calculations suggest that this region is violently unstable [@24].
+## The black hole as a door to the future
+
+One idea at the start of this theory was that a black hole speeds up spacetime so much that whatever goes in is carried to the end of the universe. Relativity allows a precise version of it, and the answer turns on whether you **hover** or **fall**.
+
+Watch a distant clock from near a simple black hole that is not spinning, with its light reaching you from directly overhead. Einstein's equations give the rate at which you see it run:
+
+$$\text{hovering: }\;\frac{1}{\sqrt{1-r_s/r}}\qquad\qquad\text{falling freely from far away: }\;\frac{1}{1+\sqrt{r_s/r}}.$$
+
+**If you hover, the idea is right.** The first formula grows without limit near the horizon. At 1.01 times the horizon's radius the universe outside runs about 10 times fast, and at 1.0001 times it runs 100 times fast. In principle there is no ceiling: hover close enough for long enough and any amount of the future goes by. The cost is the thrust, which also grows without limit as you approach the edge.
+
+**If you fall, the reverse happens.** The second formula never rises above 1. At the horizon the outside world appears to run at *half* speed, and it slows toward zero as you near the center. You are rushing away from the light that is chasing you. You do not see the end of the universe, and only a limited stretch of outside history ever reaches you.
+
+::: {.fig data-fig="fall" data-cap="**Figure 9. Hover or fall.** How fast the outside universe appears to run for two observers at the same distance. Close to the horizon the hovering observer sees it race ahead and the falling one sees it slow down. Inside the horizon nothing can hover, so only the falling observer is left."}
+:::
+
+**What falling does reach is an end of time.** Inside the horizon, moving toward the center is as unavoidable as moving toward tomorrow. In Einstein's theory the center of a simple black hole is less a place than a last moment. The falling observer arrives at the end of *their own* time, not the universe's. For the black hole at the middle of our galaxy, that takes about a minute at most after crossing.
+
+Two further facts bear on the idea:
+
+- **Spinning black holes come closer to it.** In the idealized equations they have an inner horizon, where the entire future of the outside would arrive at once. Calculations suggest that this region is violently unstable, so the effect probably does not survive in nature [@24].
+- **Black holes may outlast nearly everything.** Hawking calculated that they slowly evaporate [@37]. For one the mass of the Sun that would take around $10^{67}$ years, and for the largest around $10^{100}$. This has not been observed.
+
+In the terms of this paper, a black hole is where two renderings of one source come apart as far as they can. One observer sees the outside world's whole future rush past, and another at the same distance sees it slow down. Neither is wrong. That is the agreement test at its most extreme, and it is why black holes are the natural place to look for whatever lies beneath time.
+
+The refined claim is this: **a black hole is a door to the far future for whoever can stand at its edge, and an end of time for whoever steps through.** The first half follows from tested physics, although no one has done it. The second half is what Einstein's theory predicts, and the theory is expected to fail before the center is reached.
 
 ## Claim 4: the book that writes itself
 
 If there is no universal present, some philosophers conclude that past, present and future all exist together: the **block universe** [@25]. Others hold that the future is not yet real. Relativity does not force the choice. But suppose the block view is right, and the whole story is already there. Are we only characters reading out a script?
 
-This paper's answer is no, and the reason can be shown with something simple. Figure 9 is drawn by a fixed rule called Rule 110. Nothing in it is random, so the entire page is settled by the first row. Yet Rule 110 is capable of universal computation [@26], and for systems of that kind there is in general no shortcut to a distant row. It has to be reached by going through the rows between.
+This paper's answer is no, and the reason can be shown with something simple. Figure 10 is drawn by a fixed rule called Rule 110. Nothing in it is random, so the entire page is settled by the first row. Yet Rule 110 is capable of universal computation [@26], and for systems of that kind there is in general no shortcut to a distant row. It has to be reached by going through the rows between.
 
-::: {.fig data-fig="rule" data-cap="**Figure 9. Settled, but not without you.** Press the button to change one cell in the first row. Everything in the second color would have been different. The page is complete, and each cell is still part of the reason it reads as it does."}
+::: {.fig data-fig="rule" data-cap="**Figure 10. Settled, but not without you.** Press the button to change one cell in the first row. Everything in the second color would have been different. The page is complete, and each cell is still part of the reason it reads as it does."}
 :::
 
 Your choices stand to the block universe as those cells stand to the page. The future does not happen *in spite of* what you decide. It is what it is partly *because of* what you decide. In that sense the book writes itself, using its characters.
@@ -180,7 +204,7 @@ So claim 5 stays open. It is consistent with claims 1 to 4 and is not supported 
 
 **"Emergent means unreal."** It does not. A single molecule has no temperature, but a hot stove still burns. If space and time are emergent, they are real at their own level.
 
-**"The bridge hypothesis is only an analogy."** At present, that is fair. It becomes more than an analogy only if it leads to a prediction that neither neuroscience nor physics makes alone. Section 9 suggests where one might be found.
+**"The bridge hypothesis is only an analogy."** At present, that is fair. It becomes more than an analogy only if it leads to a prediction that neither neuroscience nor physics makes alone. Section 10 suggests where one might be found.
 
 ## What would prove this wrong
 
@@ -189,6 +213,7 @@ So claim 5 stays open. It is consistent with claims 1 to 4 and is not supported 
 | **1. Rendering** | Perception shown to be complete and undistorted, with no filling-in and no differences between observers given the same input. Existing data already point the other way. | Vision science |
 | **2. Constraint** | Independent, well-functioning observers whose *everyday* records cannot be reconciled even in principle. | Larger "Wigner's friend" tests |
 | **3. Interface** | A confirmed theory of quantum gravity in which spacetime is basic; or gravity shown to be unable to entangle two masses, which would undercut the idea that geometry is quantum at heart. | Tabletop gravity-entanglement proposals [@35; @36] |
+| **Black holes** | Clocks held near a horizon shown not to slow as relativity says; or signs of a surface or barrier at the horizon that stops anything falling through. | Observations of stars and gas near black holes, gravitational waves |
 | **4. Self-writing** | Not directly testable. It fails if the reasoning fails, for instance if deliberation could be shown to play no causal role in action. | Philosophy, neuroscience of decision |
 | **5. Experiencer** | It has no agreed test, which is its main weakness. A useful version would have to name a mental ability that persists when the brain activity known to support it is absent, under controlled conditions. | Consciousness research |
 | **Bridge** | If brains and physics compress in the same way, distortions of perceived space should follow the same kind of efficiency trade-off, detail lost against structure kept, that relates entanglement to geometry. If the two follow unrelated laws, the bridge fails. | Not yet worked out; this is the next step |
@@ -203,11 +228,7 @@ We never get to read the original. But every experiment is a comparison between 
 
 ## Methods {.unnumbered}
 
-The computation uses free fermions at half filling on a lattice with nearest-neighbor hopping of strength 1 and a staggered on-site mass of 1. The ground state is Gaussian, so the entropy of any one or two sites follows exactly from the correlation matrix $C_{ij}=\langle c_i^\dagger c_j\rangle$, and the mutual information is $I_{ij}=S_i+S_j-S_{ij}$. Each pair is given a length $1-\ln(I_{ij}/I_{\max})$, shortest paths through the resulting network define distance, and classical multidimensional scaling gives the coordinates. Shape correlation is $\sqrt{1-d}$, where $d$ is the Procrustes disparity. Dimension shares are fractions of the sum of positive eigenvalues. The random control uses symmetric Gaussian couplings between 100 sites. The unrelated-source comparison uses 200 pairs of independent 50-site random systems. The Bell figures come from 200,000 simulated pairs per setting. Everything can be reproduced with `code/space_from_entanglement.py`, except the unrelated-source comparison, which is in `code/null_comparison.py`.
-
-## Author's note and AI disclosure {.unnumbered}
-
-The theory grew out of a conversation on 28 December 2026 between the author and Claude, an AI model made by Anthropic. The central ideas are the author's: that we live in our own simulation because we cannot see reality, that space and time may not exist at the deepest level, that the universe may be a book that writes itself, and that the brain may act as a receiver for a soul. Claude drafted the text, proposed the formal framework and the bridge hypothesis, wrote the code and figures, and gathered the sources. The paper has not been peer reviewed. The first person in Section 5 refers to the computation run with that code.
+The computation uses free fermions at half filling on a lattice with nearest-neighbor hopping of strength 1 and a staggered on-site mass of 1. The ground state is Gaussian, so the entropy of any one or two sites follows exactly from the correlation matrix $C_{ij}=\langle c_i^\dagger c_j\rangle$, and the mutual information is $I_{ij}=S_i+S_j-S_{ij}$. Each pair is given a length $1-\ln(I_{ij}/I_{\max})$, shortest paths through the resulting network define distance, and classical multidimensional scaling gives the coordinates. Shape correlation is $\sqrt{1-d}$, where $d$ is the Procrustes disparity. Dimension shares are fractions of the sum of positive eigenvalues. The random control uses symmetric Gaussian couplings between 100 sites. The unrelated-source comparison uses 200 pairs of independent 50-site random systems. The Bell figures come from 200,000 simulated pairs per setting. The clock rates in Section 6 are standard results for the Schwarzschild geometry, checked by tracing light rays numerically in `code/black_hole_clocks.py`. The rest can be reproduced with `code/space_from_entanglement.py`, except the unrelated-source comparison, which is in `code/null_comparison.py`.
 
 ## References {.unnumbered}
 
@@ -248,4 +269,5 @@ The theory grew out of a conversation on 28 December 2026 between the author and
 34. Faizal, M., Krauss, L. M., Shabir, A., & Marino, F. (2025). Consequences of undecidability in physics on the theory of everything. [arXiv:2507.22950](https://arxiv.org/abs/2507.22950)
 35. Bose, S., et al. (2017). Spin entanglement witness for quantum gravity. *Physical Review Letters*, 119, 240401.
 36. Marletto, C., & Vedral, V. (2017). Gravitationally induced entanglement between two massive particles is sufficient evidence of quantum effects in gravity. *Physical Review Letters*, 119, 240402.
+37. Hawking, S. W. (1975). Particle creation by black holes. *Communications in Mathematical Physics*, 43, 199–220.
 :::

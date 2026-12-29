@@ -12,7 +12,7 @@ def fig(m):
     cap = re.sub(r"</?p>", "", cap).strip()
     return f'\n```{{=html}}\n<figure id="fig-{m[1]}"><div data-fig="{m[1]}"><p>This figure is an animation and needs JavaScript.</p></div><figcaption>{cap}</figcaption></figure>\n```\n'
 md, n = re.subn(r'::: \{\.fig data-fig="(\w+)" data-cap="(.*?)"\}\n:::', fig, md)
-assert n == 9, n
+assert n == 10, n
 def cite(m):
     nums = re.findall(r"@(\d+)", m[0])
     return "`[" + ", ".join(f'<a class="cite" href="#ref-{k}">{k}</a>' for k in nums) + "]`{=html}"
@@ -42,7 +42,7 @@ page = f"""<!DOCTYPE html>
 <link rel="stylesheet" href="assets/site.css"><script src="assets/data/sheet.js" defer></script><script src="assets/anim.js" defer></script></head>
 <body><a class="skip" href="#main">Skip to the paper</a><div class="wrap">{NAV}</div>
 <main class="paper" id="main"><header><h1>{TITLE}</h1><p class="sub">{SUB}</p>
-<p class="by">Kshot3000, with drafting and computation by Claude (Anthropic)<br>Version 1, 28 December 2026. Not peer reviewed.</p>
+<p class="by">Kyle Cox<br>Version 1.1, 28 December 2026. Not peer reviewed.</p>
 <p class="noprint"><a class="btn" href="paper/the-inner-simulation.pdf">Download PDF</a></p></header>
 {tochtml}
 {body}

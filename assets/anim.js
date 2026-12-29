@@ -261,6 +261,43 @@
     }
   };
 
+  /* 6b. Hovering and falling near a black hole */
+  FIGS.fall = {
+    label: "Two clocks show how fast the outside universe appears to run for a hovering and a falling observer. Near the horizon the first races and the second slows.",
+    height: W => W < 450 ? 300 : 380,
+    init(f) {
+      const R = q => q <= 65 ? 1 + 3 * Math.pow(10, -q / 65 * 4.4771) : Math.max(.02, 1 - (q - 64) / 36);
+      f.map = R; f.r = 4; f.go = null; f.a = 0; f.b = 0;
+      f.sl = f.slider("Distance", 0, 100, 1, STILL ? 44 : 0, (q, u) => { f.r = R(q); if (u) f.go = null; }, q => { const r = R(q); return r.toFixed(r > 1 && r < 1.1 ? 4 : 2) + " × horizon"; });
+      f.r = R(f.sl.get()); f.button("Replay", () => { f.go = 0; });
+      if (STILL) { f.a = .62; f.b = .06; }
+    },
+    enter(f) { f.go = -1; },
+    draw(f, dt) {
+      if (f.go !== null) { f.go += dt; const p = clamp(f.go / 11, 0, 1); f.sl.set(Math.round(p * 100)); if (p >= 1) f.go = null; }
+      const g = f.g, r = f.r, inside = r <= 1, hv = inside ? 0 : 1 / Math.sqrt(1 - 1 / r), fl = 1 / (1 + Math.sqrt(1 / r));
+      f.a += dt * .2 * Math.min(hv, 8); f.b += dt * .2 * fl;
+      const R = Math.min(f.W / 4 - 22, (f.H - 130) / 2), y = 34 + R;
+      [[f.W * .26, f.a, hv, "Hovering", C.blue], [f.W * .74, f.b, fl, "Falling", C.gold]].forEach(([x, t, v, n, c]) => {
+        const off = v === 0; g.globalAlpha = off ? .3 : 1;
+        f.text(n, x, 18, { align: "center", color: C.ink, bold: 1, size: 14 });
+        g.beginPath(); g.arc(x, y, R, 0, TAU); g.strokeStyle = C.ink; g.lineWidth = 2; g.stroke();
+        if (!off) {
+          const a = t * TAU, sweep = v > 3 ? clamp((v - 3) / 12, 0, 1) * TAU * .9 : 0;
+          if (sweep) { g.globalAlpha = .28; g.beginPath(); g.moveTo(x, y); g.arc(x, y, R * .8, a - Math.PI / 2 - sweep, a - Math.PI / 2); g.closePath(); g.fillStyle = c; g.fill(); g.globalAlpha = 1; }
+          line(g, x, y, x + Math.sin(a) * R * .8, y - Math.cos(a) * R * .8, c, 4); dot(g, x, y, 4.5, C.ink);
+        }
+        g.globalAlpha = 1;
+        f.text(off ? "impossible here" : "outside runs " + (v >= 10 ? v.toFixed(0) : v.toFixed(2)) + "×", x, y + R + 23, { align: "center", color: C.ink, size: 14 });
+      });
+      const ty = f.H - 36, L = 16, Rr = f.W - 16, X = q => lerp(L, Rr, q / 4), hx = X(1);
+      g.fillStyle = C.panel; g.fillRect(L, ty - 11, hx - L, 22); line(g, L, ty, Rr, ty, C.line, 2); line(g, hx, ty - 13, hx, ty + 13, C.ink, 2);
+      f.text("center", L, ty + 29); f.text("horizon", hx, ty + 29, { align: "center" }); f.text("far away", Rr, ty + 29, { align: "right" });
+      const px = X(Math.min(4, r)); dot(g, px, ty, 8, C.paper); dot(g, px, ty, 6, C.gold); if (!inside) { g.beginPath(); g.arc(px, ty, 9, 0, TAU); g.strokeStyle = C.blue; g.lineWidth = 2.5; g.stroke(); }
+      f.say(inside ? "Past the horizon nothing can hover. The falling observer sees the outside slow toward a stop." : "Same distance, opposite views of the same universe outside.");
+    }
+  };
+
   /* 7. Moving clocks */
   FIGS.clocks = {
     label: "Two clocks. The traveler's clock runs slower as its speed approaches the speed of light.",
