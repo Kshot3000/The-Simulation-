@@ -235,6 +235,62 @@
     }
   };
 
+  // One disc in two colors, with no seam when the colors are equal.
+  function halves(g, x, y, R, a, b) {
+    dot(g, x, y, R, a); if (a === b) return;
+    g.beginPath(); g.arc(x, y, R, -Math.PI / 2, Math.PI / 2); g.closePath(); g.fillStyle = b; g.fill();
+  }
+
+  /* Two surfaces, one color (computed from measured surfaces) */
+  FIGS.twins = {
+    label: "Six pairs of different surfaces. In daylight each pair is one color. As the light changes to a lamp, a seam appears in every disc.",
+    height: W => Math.min(W * .92, 520),
+    init(f) {
+      f.k = 0; f.go = null; f.sel = 0;
+      f.sl = f.slider("Daylight to lamp", 0, 100, 1, STILL ? 100 : 0, (v, u) => { f.k = v / 10; if (u) f.go = null; }, v => v + "%");
+      f.k = f.sl.get() / 10; f.button("Next pair", () => { f.sel = (f.sel + 1) % 6; }); f.button("Replay", () => { f.go = 0; });
+    },
+    enter(f) { f.go = -1.2; }, live: f => f.go !== null,
+    draw(f, dt) {
+      if (f.go !== null) { f.go += dt; const p = clamp(f.go / 5, 0, 1); f.sl.set(Math.round(ease(p) * 100)); if (p >= 1) f.go = null; }
+      const D = window.PRIVATE.twins, g = f.g, i = Math.min(9, Math.floor(f.k)), u = f.k - i, cw = f.W / 6, R = Math.min(cw / 2 - 5, 46), y = R + 8;
+      D.forEach((d, n) => {
+        const x = (n + .5) * cw, c = j => mix(d.s[i][j], d.s[i + 1][j], u);
+        halves(g, x, y, R, c(0), c(1));
+        if (n === f.sel) { g.beginPath(); g.arc(x, y, R + 4, 0, TAU); g.strokeStyle = C.ink; g.lineWidth = 2; g.stroke(); }
+      });
+      const L = 40, Rr = f.W - 12, T = 2 * R + 48, B = f.H - 38, d = D[f.sel], X = j => lerp(L, Rr, j / 64), Y = v => lerp(B, T, v);
+      f.text("Light reflected by the circled pair", L, T - 12);
+      [0, .5, 1].forEach(v => { line(g, L, Y(v), Rr, Y(v), C.line, 1); f.text(v * 100 + "%", L - 6, Y(v) + 4, { align: "right", size: 12 }); });
+      [[2, "400 nm"], [32, "550"], [62, "700"]].forEach(([j, t]) => f.text(t, X(j), B + 17, { align: "center" }));
+      f.text("wavelength of light", (L + Rr) / 2, B + 34, { align: "center" });
+      [["a", C.blue], ["b", C.gold]].forEach(([k, c]) => { g.beginPath(); d[k].forEach((v, j) => g.lineTo(X(j), Y(v))); g.strokeStyle = c; g.lineWidth = 2.5; g.stroke(); });
+      const e = lerp(d.s[i][2], d.s[i + 1][2], u);
+      f.say(e < .05 ? "Two different surfaces, one experience. The eye has no way to tell." : "Color difference in the circled pair: " + e.toFixed(1) + ". About 1 is just noticeable.");
+    }
+  };
+
+  /* One screen, six people (computed) */
+  FIGS.people = {
+    label: "Four surfaces seen by six people. Each disc is half real surface, half screen match made by person 1. For the others the halves differ.",
+    height: W => Math.min(W * .8, 460), live: false,
+    init(f) {
+      f.kind = "narrow";
+      f.button("Try an ordinary screen", b => { f.kind = f.kind === "narrow" ? "ordinary" : "narrow"; b.textContent = f.kind === "narrow" ? "Try an ordinary screen" : "Back to the narrow-band screen"; });
+    },
+    draw(f) {
+      const D = window.PRIVATE.people[f.kind], g = f.g, cw = f.W / 6, ch = (f.H - 24) / 4, R = Math.min(cw / 2 - 5, (ch - 24) / 2);
+      for (let p = 0; p < 6; p++) f.text((f.W < 480 ? "" : "Person ") + (p + 1), (p + .5) * cw, 15, { align: "center", color: C.ink, bold: 1 });
+      let n = 0;
+      D.forEach((row, r) => row.forEach((q, p) => {
+        const x = (p + .5) * cw, y = 24 + r * ch + R + 2;
+        halves(g, x, y, R, q[0], q[1]);
+        f.text(q[2].toFixed(1), x, y + R + 15, { align: "center", color: q[2] > 1 ? C.ink : C.muted, bold: q[2] > 1 }); if (p && q[2] > 1) n++;
+      }));
+      f.say((f.kind === "narrow" ? "Narrow-band screen. " : "Ordinary screen. ") + "The match is noticeably off (above 1) in " + n + " of the other people's 20 views.");
+    }
+  };
+
   /* 6. River model of a black hole */
   FIGS.river = {
     label: "Space drawn as a river flowing into a black hole, faster than light inside the horizon.",
