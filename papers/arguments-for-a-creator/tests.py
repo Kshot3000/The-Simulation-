@@ -2,6 +2,7 @@
 Run: python3 papers/arguments-for-a-creator/tests.py   (needs numpy; under a minute)"""
 import json, pathlib
 import numpy as np
+from keep import save
 HERE = pathlib.Path(__file__).resolve().parent
 G, RUNS, GENS, KIDS = 16, 200, 20000, 4
 A, B, C = 0b11110000, 0b11001100, 0b10101010           # truth tables of the three signals
@@ -62,5 +63,5 @@ if __name__ == "__main__":
         if best and (not show or best > show[-1]["best"]):
             table = next(v for v in run_one(h[pick]) if CREDIT[v] == best); c = smallest(h[pick], table)
             show.append(dict(t=int(t), best=best, table=int(table), gates=[[j, int(h[pick][j - 3, 0]), int(h[pick][j - 3, 1])] for j in c]))
-    (HERE / "results.json").write_text(json.dumps(out, indent=1)); (HERE / "data.js").write_text("window.PARTS=" + json.dumps(show) + ";")
+    (HERE / "results.json").write_text(json.dumps(out, indent=1)); save("PARTS", show)
     print(json.dumps(out, indent=1)); print(show)

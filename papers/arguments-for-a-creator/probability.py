@@ -1,6 +1,7 @@
 """How likely is creation, given stated judgements? Inputs are in inputs.json, fixed first. Needs numpy."""
 import json, pathlib
 import numpy as np
+from keep import save
 HERE = pathlib.Path(__file__).resolve().parent
 I = json.loads((HERE / "inputs.json").read_text()); H = list(I["explanations"]); E = I["evidence"]; N = 100000
 rng = np.random.default_rng(29); lo = np.log([[E[e][h][0] for h in H] for e in E]); hi = np.log([[E[e][h][1] for h in H] for e in E])
@@ -22,4 +23,4 @@ for k, e in enumerate(E):                              # move creation's own cha
     swing[e] = r
 out["undecided"]["swing"] = swing
 hist = {n: np.histogram(post(draws, np.array([s[h] for h in H]))[:, c], 40, (0, 1))[0].tolist() for n, s in I["starts"].items()}
-(HERE / "probability.json").write_text(json.dumps(out, indent=1)); (HERE / "odds.js").write_text("window.ODDS=" + json.dumps(dict(inputs=I, hist=hist)) + ";"); print(json.dumps(out, indent=1))
+(HERE / "probability.json").write_text(json.dumps(out, indent=1)); save("ODDS", dict(inputs=I, hist=hist)); print(json.dumps(out, indent=1))
