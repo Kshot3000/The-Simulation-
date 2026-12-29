@@ -1,6 +1,6 @@
 ## Abstract {.unnumbered}
 
-Nobody experiences reality directly. Each of us lives inside a model that a brain builds from a thin stream of data, and physics increasingly suggests that space and time may themselves be a surface layer over something deeper. This paper joins the two observations into one framework, the *inner simulation*. It makes five claims: (1) every observer lives in a rendering, not in the source; (2) the source is real and constrains every rendering, so what survives a change of observer is our best guide to it; (3) space and time belong to the rendered layer; (4) a complete source can still be "written" partly by the choices inside it; and (5) whether something beyond the brain does the experiencing is an open question. The claims are not equally supported, and each is graded. The first has strong evidence. The second is supported and testable. The third is a serious research program without confirmation. The fourth is a philosophical position compatible with the evidence. The fifth is a conjecture that current evidence does not favor. A small computation shows a two-dimensional space being recovered from quantum entanglement alone (shape correlation 0.977), and forty distorted observers agreeing on its structure while disagreeing about its appearance. Thirteen exact results are derived, including that in a timeless quantum model the average change seen from inside equals a measure of entanglement. Twenty-one tests with pass rules fixed in advance gave six passes, thirteen failures and two unresolved results, and the theory was revised to fit. No observer inside a finite world can experience all of it, but our renderings still carry a great deal of truth. Time is a fourth dimension joined to space, and there is no fourth large dimension of space. The proposal that space and time both end where entanglement ends failed twice: entanglement freezes instead of running out toward the center of a black hole, and in a heated field space and time outlast it. Good rendering turned out not to be the same thing as a unified mind, and the mark of a single choice survives only in the whole. The framework as a whole is not proven, and the paper says what would refute it.
+Nobody experiences reality directly. Each of us lives inside a model that a brain builds from a thin stream of data, and physics increasingly suggests that space and time may themselves be a surface layer over something deeper. This paper joins the two observations into one framework, the *inner simulation*. It makes five claims: (1) every observer lives in a rendering, not in the source; (2) the source is real and constrains every rendering, so what survives a change of observer is our best guide to it; (3) space and time belong to the rendered layer; (4) a complete source can still be "written" partly by the choices inside it; and (5) whether something beyond the brain does the experiencing is an open question. The claims are not equally supported, and each is graded. The first has strong evidence. The second is supported and testable. The third is a serious research program without confirmation. The fourth is a philosophical position compatible with the evidence. The fifth is a conjecture that current evidence does not favor. A small computation shows a two-dimensional space being recovered from quantum entanglement alone (shape correlation 0.977), and forty distorted observers agreeing on its structure while disagreeing about its appearance. Fourteen exact results are derived, including that in a timeless quantum model the average change seen from inside equals a measure of entanglement. Forty tests with pass rules fixed in advance gave sixteen passes, twenty-two failures and two unresolved results, and the theory was revised to fit. Nineteen of them pushed the first six passes into harder settings. No observer inside a finite world can experience all of it, but our renderings still carry a great deal of truth. Time is a fourth dimension joined to space, and there is no fourth large dimension of space. The proposal that space and time both end where entanglement ends failed twice: entanglement freezes instead of running out toward the center of a black hole, and in a heated field space and time outlast it. Good rendering turned out not to be the same thing as a unified mind, and the mark of a single choice survives only in the whole, or, where chance is at work, only while something keeps repairing the record. The framework as a whole is not proven, and the paper says what would refute it.
 
 ## What this paper claims, and what it does not
 
@@ -439,8 +439,74 @@ The exact ratio should not be trusted, because it depends on arbitrary choices. 
 
 **The verdict.** Time is a fourth dimension: established, about as firmly as anything in physics. A fourth large dimension of space: ruled out. A tiny one: open. That the fourth dimension is *made* of quantum relations: possible in models, and not shown for our universe.
 
+### Round five: pushing the passed tests further {.unnumbered}
+
+Six of the twenty-one tests above passed. A pass says that an idea worked where it was tried, so each one was taken somewhere harder: 14 tests, with rules posted before the first run. Six passed and eight failed. The reasons for the failures then gave five new predictions, which were posted and tested on fresh cases. Four passed and one failed. The original verdicts stand. What changed is how far each can be trusted.
+
+| Harder question | Result | What was found |
+|:---|:---|:----------|
+| **Space: parts scattered at random, with 20% noise** | **Failed** | Right in 100%, 87.5%, 97.5% and 100% of 1-, 2-, 3- and 4-dimensional worlds. The rule asked for 90% in each. |
+| **Space: does the reader raise false alarms?** | **Failed** | A branching tree is no space of any dimension, and it was read as one 40 times out of 40. |
+| **Space: parts that push on each other** | **Failed** | A chain was read as 1-dimensional 20 times out of 20, but its map was stretched (0.83, where 0.9 was needed). A sheet was read correctly 17 times out of 20. |
+| **Space: worlds with no edge** | **Passed** | Ring, doughnut, sphere and a closed 3-dimensional world: right 80 times out of 80, by looking only at neighborhoods. |
+| **Choices: a story 100 times longer** | **Passed** | 97.8% of single changes still altered row 10,000. |
+| **Choices: all 88 laws of this kind** | **Passed** | In 85% of the laws, most single changes reach the last row. |
+| **Choices: a world with chance** | **Failed** | With 1% accidents, the mark of a choice fell to 0.0008 by row 96. |
+| **Hidden reality: three lights at once** | **Failed** | 62% of real surfaces could still have a hidden twin. The rule asked for 95%. |
+| **Hidden reality: twins that already exist** | **Failed** | 6% of 3,965 measured surfaces have a real one in the same collection. The rule asked for 10%. |
+| **Time: more kinds of evidence** | **Passed** | Six experiments fit one value of $Kc^2$ ($p=0.87$). |
+| **Time from correlations: 30% noise** | **Failed** | Right in 87.5% of runs. The rule asked for 90%. |
+| **Time from correlations: number of dimensions not given** | **Passed** | 80 out of 80: it found two directions of space in a world that has two, and three in a world that has three. |
+| **Time from correlations: an expanding universe** | **Passed** | 40 out of 40, while space doubled in size. |
+| **Time from correlations: heavy matter** | **Failed** | Right in 55% of runs. The rest saw a *second* time direction that is not there. |
+
+#### A choice lasts where the world repairs itself {.unnumbered}
+
+This is the most useful thing the round turned up, and it changes claim 4. In a world with fixed laws and no accidents, a single choice nearly always reaches the end of the page, however long the page is. Add a little chance and the choice is forgotten. Its mark falls below half in about 17 rows when 1% of cells go wrong at each step.
+
+**Result 14. In a finite world with chance, every choice is forgotten in the end.** Suppose the world has $N$ states, and from any state every state can come next with probability at least $d>0$. Then whatever two pasts you compare, the odds they give for the future differ after $t$ steps by at most
+
+$$(1-Nd)^t,$$
+
+which shrinks to zero. The reason is that any two sets of odds overlap by at least $Nd$ at every step, and the part that overlaps has lost its past. This is known mathematics, and forgetting has been proven for many infinite worlds of this kind too [@72]. It does not conflict with Figure 22, where the mark on the whole never fades: there nothing leaks out and nothing is random.
+
+*A bigger world does not help.* The mark of one choice fell by half after 29 rows in a world 8 cells wide and after 27 rows in one 16 cells wide, with accidents at 0.5%. That was one of the five new predictions, and it held.
+
+*Laws that repair do help.* Of the 88 laws, the four that kept a mark longest in a first look were the four in which each cell follows, or defies, a majority vote of its neighborhood. The prediction that these would be the top four in a fresh setting **failed**: two of them were first and second, and another law came third. The reason behind it held up. When cells merely copy themselves, one accident is enough to lose something, so the loss grows in step with the accident rate (measured power 1.00). When neighbors vote, a lone mistake is outvoted, and it takes about two together to do harm (measured power 2.04). At 1% accidents, voting loses its past 53 times more slowly.
+
+::: {.fig data-fig="fade" data-cap="**Figure 19b. What makes a choice last.** In each world, one history starts all dark and the other all light, and 1% of cells go wrong at every row. Where cells only copy themselves, the two histories dissolve into the same noise. Where neighbors vote, they stay apart. The histories are one simulated run. The curves are exact, and measure how well the two starts can be told apart."}
+:::
+
+Voting to correct errors is an old idea; von Neumann used it in 1956 to show how reliable machines could be built from unreliable parts [@73]. What it adds here is a condition on claim 4. That your choices are part of the story is true in every one of these worlds. That they are *still legible* at the end is true only where something keeps repairing the record. Living things do repair their records: cells proofread DNA, and people retell stories and copy books. To say that this is why such things last is an interpretation, not a result.
+
+#### Reality runs out of places to hide {.unnumbered}
+
+A surface that looks identical in daylight can be exposed by one change of lamp. Could it hide from several lights at once? Often, but less each time. With smoother and more realistic twins than in round three, 90% of surfaces could have one under a single light, 65% under three and 27% under ten.
+
+::: {.fig data-fig="looks" data-cap="**Figure 19c. Every new light removes hiding places.** Computed for 200 real surfaces. A twin must be possible in physics, no more jagged than real materials tend to be, clearly different in what it reflects, and invisible to a typical eye under every light used."}
+:::
+
+The earlier twins were computed, so it was fair to ask whether nature makes any. It does. Among 3,965 measured surfaces there were 529 pairs that look the same in daylight, and in 135 of those, about one in four, the two are clearly different materials to an instrument. One ordinary lamp exposes 73% of the 135. Results 5 and 6 still say that nobody can have the whole of reality. This adds that the missing part is not walled off. Each new way of looking takes some of it back.
+
+#### A second time that was not there {.unnumbered}
+
+When the field was given mass, the reader reported two directions of time in almost half of its runs. The fault was in the reader, which assumed a weightless field. The correlations of a heavy field swing back and forth in time, and it took the swings for an extra direction. So the reader was allowed to try several masses and keep the one that left the least unexplained. On ten fresh fields it then found three directions of space and one of time in 92.5% of runs, against 85% for the old reader on the same data. It also *weighed* the field, with a typical error of 0.01 on a scale where the masses ran up to 0.12. Shape and mass came out of the same table of correlations. It has a limit: exploration showed it breaking down by a mass of 0.15, and two of its three failures here were for the heaviest two fields.
+
+Noise turned out to be a matter of patience. With 50% noise, 60 events never gave the right answer, and 500 events gave it 40 times out of 40.
+
+#### The map can be fooled {.unnumbered}
+
+The reader that recovers space from entanglement always gives an answer, even when there is no space to find. It was not fooled by 100 parts all linked at random, but a tree and, in 43% of runs, a random network of three links each passed for spaces of four dimensions or fewer. Three attempts to find a warning sign, based on how well the map fits, how it looks close up and how fast neighborhoods grow, did not separate the two reliably. **So a dimension read from entanglement is trustworthy only when there is separate reason to think there is a space at all.** Claim 3 needs that reason, and does not have it yet.
+
+#### More witnesses for time {.unnumbered}
+
+The value of $Kc^2$ now rests on six experiments of five kinds. The new ones are light sent out by particles moving at 0.99975 of light speed, which still travels at light speed ($1.0001\pm0.0003$) [@74]; muons falling through the air ($1.003\pm0.008$) [@75]; and pions in flight ($0.9998\pm0.0006$) [@76]. This was expected to pass. One group reports a disagreement: spinning-rotor experiments by Kholmetskii and colleagues correspond to values from about 1.2 to 1.4 [@77]. Others blame details of the apparatus, the group rejects those explanations, and the question is not settled in print. The ion result, which agrees with 1 to within a few parts in a hundred million, is hard to square with theirs. They were left out of the test by a rule stated in advance, and if they are right this test is wrong.
+
 ### What changed because of the tests {.unnumbered}
 
+- Claim 4 now has a condition. A choice is always part of the story, but in a world with chance it stays legible only where something repairs the record.
+- Claim 3 has a new weakness: the method that finds space in entanglement also finds it where there is none.
+- What is hidden from us shrinks with every new way of looking.
 - The black hole hypothesis no longer says that fast time causes the end of time. It pointed to entanglement next, and round two counted against that too. Loss of contact was the next candidate, and two worked examples rule it out.
 - Claim 2 now requires independent errors, not just agreement.
 - Claim 1 now says that a rendering is incomplete and personal, not cut off from reality. The stronger reading failed.
@@ -528,7 +594,7 @@ A reader who believes that meaning comes from God or a higher plane is not contr
 | **2. Constraint** | Independent, well-functioning observers whose *everyday* records cannot be reconciled even in principle. | Larger "Wigner's friend" tests |
 | **3. Interface** | A confirmed theory of quantum gravity in which spacetime is basic; or gravity shown to be unable to entangle two masses, which would undercut the idea that geometry is quantum at heart. | Tabletop gravity-entanglement proposals [@35; @36] |
 | **Black holes** | Clocks held near a horizon shown not to slow as relativity says; or signs of a surface or barrier at the horizon that stops anything falling through; or a confirmed theory in which spacetime continues past the center. | Observations of stars and gas near black holes, gravitational waves, quantum gravity |
-| **4. Self-writing** | Not directly testable. It fails if the reasoning fails, for instance if deliberation could be shown to play no causal role in action. | Philosophy, neuroscience of decision |
+| **4. Self-writing** | Not directly testable as a whole. The part about lasting marks is: it would fail if repair did not slow forgetting (Section 10). The rest fails if the reasoning fails, for instance if deliberation could be shown to play no causal role in action. | Philosophy, neuroscience of decision |
 | **5. Experiencer** | It has no agreed test, which is its main weakness. A useful version would have to name a mental ability that persists when the brain activity known to support it is absent, under controlled conditions; or name the outside signal and record it (Result 12). | Consciousness research |
 | **Consciousness as rendering** | A creature with rich, reportable experience and no inner model of the world or itself. Rendering alone is already known to be too little (Section 11). | Neurology, consciousness research |
 | **Meaning is made** | A purpose derived from physical facts alone, with no goal or value assumed. Result 13 shows, in a model, why this should fail. | Philosophy |
@@ -552,6 +618,8 @@ The computation uses free fermions at half filling on a lattice with nearest-nei
 Round two is in `code/black_hole_entanglement.py`, whose pass rules were committed before the first run. It uses a real scalar field on the fixed interior of a Schwarzschild black hole, in the Hartle-Hawking state, with modes evolved by a fourth-order Magnus method. The interior test uses a ring of 128 sites spaced half a horizon radius apart, two neighboring blocks of 32, and $l\le 8$. The sphere test uses 32 rings of latitude, $|m|\le16$ and 32 momenta. Both run from $r=0.999$ to $10^{-12}$ horizon radii, and both were repeated with half and double the spacing, a massive field, no initial heat, and five times the heat. Percentages depend on the grid: over all the grids tried, the sphere kept 60% to 68% and the interior 18% to 31% at Hawking's temperature. That both level off does not depend on it. The tools were checked first against a two-mode squeezed state, an independent equation solver, and the known entropy of a massless chain. Later checks are in `code/black_hole_follow_up.py`.
 
 For Section 11, `code/mind_tests.py` holds the rules, committed before the first run, and `code/mind_followups.py` holds the checks added afterwards. *Integration* is the smallest information lost, averaged over all network states, when the influence of one group of parts on the rest is replaced by noise; it is a simplified relative of the quantity used in integrated information theory, not the full measure. *Rendering* is the mutual information between the network's state and two hidden bits that flip with probability 0.1 per step and are seen through 20% noise. The networks were tuned by 400 steps of random search with weights limited to ±3. The quantum chain is the mixed-field Ising model with fields 0.9045 and 0.8090, started from random unentangled states; the mark is the trace distance, with late times running from 20 to 40.
+
+Round five is in `code/harder_tests.py` and its five follow-up predictions in `code/harder_followups.py`, each committed with its rules before its first run. The runs made in between, to look for reasons, are in `code/harder_exploration.py` and carry no verdicts. In exploration the scattered 2-dimensional worlds were read correctly in 92.5% to 97.5% of runs, so the 87.5% that failed the rule was somewhat unlucky, and adding more parts did not help. The interacting systems are XXZ magnets of 16 spins solved exactly. The mark of a choice in a world with chance is the total variation distance between the two exact distributions over all pages. The twins may change by at most 0.02 per 5 nm, or by as much as the surface itself does if that is more, which is stricter than round three, so 90% here and 99.9% there are not in conflict. Muons in the air were given a speed of $0.992\pm0.004$ of light speed, the range between mountain and sea.
 
 ## References {.unnumbered}
 
@@ -627,4 +695,10 @@ For Section 11, `code/mind_tests.py` holds the rules, committed before the first
 69. Costin, V., & Vignoles, V. L. (2020). Meaning is about mattering: Evaluating coherence, purpose, and existential mattering as precursors of meaning in life judgments. *Journal of Personality and Social Psychology*, 118(4), 864–884.
 70. Cohen, R., Bavishi, C., & Rozanski, A. (2016). Purpose in life and its relationship to all-cause mortality and cardiovascular events: A meta-analysis. *Psychosomatic Medicine*, 78(2), 122–133. [doi:10.1097/PSY.0000000000000274](https://doi.org/10.1097/PSY.0000000000000274)
 71. Lim, W. C., Uggla, C., & Wainwright, J. (2006). Asymptotic silence-breaking singularities. *Classical and Quantum Gravity*, 23, 2607. [arXiv:gr-qc/0511139](https://arxiv.org/abs/gr-qc/0511139)
+72. Marcovici, I., Sablik, M., & Taati, S. (2019). Ergodicity of some classes of cellular automata subject to noise. *Electronic Journal of Probability*. [arXiv:1712.05500](https://arxiv.org/abs/1712.05500)
+73. von Neumann, J. (1956). Probabilistic logics and the synthesis of reliable organisms from unreliable components. In *Automata Studies*, 43–98. Princeton University Press.
+74. Alväger, T., Farley, F. J. M., Kjellman, J., & Wallin, L. (1964). Test of the second postulate of special relativity in the GeV region. *Physics Letters*, 12, 260–262.
+75. Frisch, D. H., & Smith, J. H. (1963). Measurement of the relativistic time dilation using μ-mesons. *American Journal of Physics*, 31, 342–355.
+76. Ayres, D. S., et al. (1971). Measurements of the lifetimes of positive and negative pions. *Physical Review D*, 3, 1051–1063. [doi:10.1103/PhysRevD.3.1051](https://doi.org/10.1103/PhysRevD.3.1051)
+77. Kholmetskii, A. L., Yarman, T., Yarman, O., & Arik, M. (2018). Elaborations on Mössbauer rotor experiments with synchrotron radiation and with usual resonant sources. *Journal of Synchrotron Radiation*, 25, 1703–1710. [doi:10.1107/S1600577518011815](https://doi.org/10.1107/S1600577518011815)
 :::
