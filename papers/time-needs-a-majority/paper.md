@@ -195,7 +195,7 @@ What this paper adds is the count of moments for each group, with the exact form
 
 - **It is a toy model.** Gravity is replaced by a random matrix. No one knows whether our universe is closed, or whether the counting argument behind the model is right.
 - **The records carry no dates.** Their odds are the same in every moment. Ordinary clocks and diaries work in another way, as Section 6 explains.
-- **There is a rival rule.** Abdalla, Antonini, Iliesiu and Levine include the observer in a different way [@2]. The counts could be different there.
+- **There is a rival rule.** Abdalla, Antonini, Iliesiu and Levine include the observer in a different way [@2]. [An Observer's Time](../an-observers-time/index.html) compares the two. Under the other rule the universe's own space counts as one more holder of records, and a very large one.
 - **"Moment" has a narrow meaning:** a state that can be told apart from others. It says nothing about how time feels.
 - **It has not been peer reviewed.**
 

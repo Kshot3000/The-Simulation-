@@ -10,5 +10,8 @@ for d in (1, 2, 4, 8, 16, 32, 64):
 P = []
 for d in (8, 16, 32, 64):
     P.append([d, [[m, round(float(np.mean([best(rng.normal(size=(d, m)))[0] for _ in range(20 if m < 200 else 3)])), 2)] for m in (2, 4, 8, 16, 32, 64, 128, 256, 512, 1024)]])
-pathlib.Path(__file__).with_name("data.js").write_text("window.GUESS=" + json.dumps(G) + ";\nwindow.GROW=" + json.dumps(P) + ";\n")
+H = []   # share of the smaller size that is reached, for sizes that differ by a factor 2^k (rule one)
+for k in range(11):
+    D = 1024 >> k; H.append(round(float(np.mean([np.linalg.svd(rng.normal(size=(1024, D)), compute_uv=False).sum() for _ in range(2 if k < 3 else 20)]) ** 2 / 1024 / D / D), 4))
+pathlib.Path(__file__).with_name("data.js").write_text("window.GUESS=" + json.dumps(G) + ";\nwindow.GROW=" + json.dumps(P) + ";\nwindow.SHARE=" + json.dumps(H) + ";\n")
 print([round(sum(g[i][i] for i in range(M)), 2) for g in G]); print(P)
