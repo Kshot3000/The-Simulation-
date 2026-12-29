@@ -42,7 +42,7 @@ page = f"""<!DOCTYPE html>
 <link rel="stylesheet" href="assets/site.css"><script src="assets/data/sheet.js" defer></script><script src="assets/data/tests.js" defer></script><script src="assets/data/private.js" defer></script><script src="assets/data/fourth.js" defer></script><script src="assets/data/hole.js" defer></script><script src="assets/data/mind.js" defer></script><script src="assets/data/harder.js" defer></script><script src="assets/anim.js" defer></script></head>
 <body><a class="skip" href="#main">Skip to the paper</a><div class="wrap">{NAV}</div>
 <main class="paper" id="main"><header><h1>{TITLE}</h1><p class="sub">{SUB}</p>
-<p class="by">Kyle Cox<br>Version 2.7, 29 December 2026. Not peer reviewed.</p>
+<p class="by">Kyle Cox<br>Version 2.8, 29 December 2026. Not peer reviewed.</p>
 <p class="noprint"><a class="btn" href="paper/the-inner-simulation.pdf">Download PDF</a></p></header>
 {tochtml}
 {body}

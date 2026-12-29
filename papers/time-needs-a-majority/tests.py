@@ -39,7 +39,7 @@ def rec(kind, d, s=None):
 
 def alone(x, p):
     """x: M x d_G x d_R, each of unit length. Returns (low, high) for a measurement on G only."""
-    M, d, _ = x.shape; k = np.sqrt(p) / np.sqrt(p).sum(); y = x / np.sqrt(k)[None, :, None]   # test operator K = c diag(k)
+    M, d, _ = x.shape; k = np.sqrt(p) / np.sqrt(p).sum(); y = x / np.sqrt(k)[None, :, None].astype(x.dtype)   # test operator K = c diag(k)
     if d <= y.shape[2]: w, v = np.linalg.eigh(y @ y.transpose(0, 2, 1)); top = v[:, :, -1]
     else:
         w, v = np.linalg.eigh(y.transpose(0, 2, 1) @ y); top = np.einsum('mij,mj->mi', y, v[:, :, -1]) / np.sqrt(w[:, -1:])

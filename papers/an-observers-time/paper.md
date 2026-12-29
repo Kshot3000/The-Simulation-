@@ -70,7 +70,7 @@ So the same record is described by two numbers. $S_2$ says how long the history 
 
 ## What it means
 
-**Time belongs to the observer, in this model.** The universe is the same for everyone. The number of moments that can be told apart in it is not. It is fixed by the entanglement between the observer's own record and what surrounds it.
+**Time belongs to the observer, in this model.** The universe is the same for everyone. The number of moments that can be told apart in it is not. It is fixed by the entanglement between the observer's own record and what surrounds it. This is for one observer, with everything else treated as matter. A follow-up, [Time Needs a Majority](../time-needs-a-majority/index.html), finds that when several observers share a universe, time belongs to the group that holds most of the records.
 
 **No entanglement, no time.** If $E=0$ the record can only read one thing, and $A=1$. An observer that leaves no trace has no time, and neither does a universe with nobody in it.
 
