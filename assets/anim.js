@@ -794,6 +794,27 @@
     }
   };
 
+  /* Messages before the end of time (exact) */
+  FIGS.messages = {
+    label: "Two collapsing universes side by side. Light bounces between two people. On the left it stops arriving. On the right it bounces forever.",
+    height: W => Math.min(W * .85, 430),
+    init(f) { f.max = 14; f.u = STILL ? f.max : 0; f.button("Replay", () => { f.u = 0; }); },
+    live: f => f.u < f.max,
+    draw(f, dt) {
+      f.u = Math.min(f.max, f.u + dt * 1.6);
+      const g = f.g, T = 46, B = f.H - 26, D = 1.2, Y = u => lerp(T, B, u / f.max), pw = Math.min(170, f.W * .3), n = [];
+      [[f.W * .24, u => 3 * (1 - Math.exp(-u / 3)), "ordinary matter"], [f.W * .77, u => u, "the matter described"]].forEach(([cx, eta, name]) => {
+        const L = cx - pw / 2, R = cx + pw / 2, X = e => { const k = Math.floor(e / D), r = e / D - k; return k % 2 ? lerp(R, L, r) : lerp(L, R, r); };
+        f.text(name, cx, 16, { align: "center", color: C.ink, bold: true });
+        line(g, L, T, L, B, C.blue, 3); line(g, R, T, R, B, C.blue, 3);
+        g.beginPath(); for (let u = 0; u <= f.u + 1e-9; u += .02) g.lineTo(X(eta(u)), Y(u)); g.strokeStyle = C.gold; g.lineWidth = 2; g.stroke();
+        dot(g, X(eta(f.u)), Y(f.u), 5, C.gold); n.push(Math.floor(eta(f.u) / D + 1e-9));
+      });
+      f.text("time left: 1", f.W * .505, T + 4, { align: "center" }); f.text("a millionth", f.W * .505, B + 4, { align: "center" });
+      f.say("Messages received: " + n[0] + " on the left, " + n[1] + " on the right" + (f.u >= f.max ? ". The left will never get another. The right has no last one." : "."));
+    }
+  };
+
   function boot() {
     readColors(); document.querySelectorAll("[data-fig]").forEach(mount); kick();
     let to; addEventListener("resize", () => { clearTimeout(to); to = setTimeout(() => { all.forEach(f => { if (f.host.clientWidth !== f.W) size(f); }); kick(); }, 120); });
