@@ -232,8 +232,6 @@ The right-hand side is a standard measure of how entangled the clock and the sys
 ::: {.fig data-fig="flow" data-cap="**Figure 11. No entanglement, no time.** Exact for a two-level system. The dot is the system's state as the inside clock advances. Reduce the entanglement and its path shrinks to a point: the clock still ticks through its readings, and nothing happens. Seen from outside, the whole never changes at any setting."}
 :::
 
-A companion paper, [What Time Costs](papers/what-time-costs/index.html), sharpens this from an average to a count: in the same model, telling $M$ moments apart with certainty takes at least $\log_2 M$ units of entanglement. It also found a limit. If the clock's reading has been copied elsewhere, time survives without entanglement between the clock and the system, so what matters is the entanglement with everything that records the time.
-
 This is a statement about a model. Whether our universe is built this way is unknown.
 
 **Result 3. The law of distance depends on the kind of quantum matter.** For a one-dimensional chain, how the correlations die away with separation $r$ fixes the entanglement distance used in this paper. At large $r$,

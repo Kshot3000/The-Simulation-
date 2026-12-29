@@ -1,6 +1,6 @@
 ## Abstract {.unnumbered}
 
-A universe can stand completely still as a whole and still have time inside it, if a clock in one part is entangled with the rest. How much time does a given amount of entanglement buy? This paper gives an exact answer for the standard model of such a universe. Let an observer inside look at everything except the clock and guess what the clock says. If the clock runs steadily and nothing has leaked away, the observer beats a blind guess by a factor of exactly $2^{E_N}$, where $E_N$ is the logarithmic negativity, a standard measure of entanglement. It follows that $M$ perfectly distinct moments need at least $\log_2 M$ units of entanglement, and that with none there is only one moment. When part of the universe has leaked away, the same number is still a ceiling. When the history is unsteady but nothing has leaked, it is a floor. Of two tests whose results were not known beforehand, one passed and one failed. The paper also gives a counterexample that limits the wider theory: if the clock's reading has been copied elsewhere, time survives with no entanglement between clock and system at all. The mathematical ingredients are known. What is offered here is their combination into a count of moments.
+A universe can stand completely still as a whole and still have time inside it, if a clock in one part is entangled with the rest. How much time does a given amount of entanglement buy? This paper gives an exact answer for the standard model of such a universe. Let an observer inside look at everything except the clock and guess what the clock says. If the clock runs steadily and nothing has leaked away, the observer beats a blind guess by a factor of exactly $2^{E_N}$, where $E_N$ is the logarithmic negativity, a standard measure of entanglement. It follows that $M$ perfectly distinct moments need at least $\log_2 M$ units of entanglement, and that with none there is only one moment. When part of the universe has leaked away, the same number is still a ceiling. When the history is unsteady but nothing has leaked, it is a floor. The same law covers space: add a ruler, and places and moments are paid for from one budget of entanglement, so without any, space and time end together. Entanglement between two particular parts is not required, however. If the clock's reading has been copied elsewhere, time survives with none between clock and system. What can never run out while space or time remains is the system's entanglement with *everything else*. Of five tests whose results were not known beforehand, three passed and two failed. The mathematical ingredients are known. What is offered here is their combination into a count of moments and places.
 
 ## The question
 
@@ -75,9 +75,28 @@ The last row is arithmetic, not cosmology. Nobody knows whether our universe is 
 
 **The usual measure does not count moments.** Entanglement entropy is the more familiar quantity, and it fails here. With probabilities $0.9$ and $0.1$ and a clock with two readings, $A=1.6$ and $2^{E_N}=1.6$, while two raised to the entropy gives only $1.38$. The observer beats what the entropy would allow.
 
+## Space from the same budget
+
+Now give the universe a ruler as well as a clock. The readings are pairs $(t,x)$, and each level of the system has an energy $E$ and a momentum $k$, whole numbers on the grid, with no two levels sharing both. Moving the clock multiplies level $(E,k)$ by a phase set by $E$, and moving the ruler multiplies it by a phase set by $k$. Three guesses are possible: when *and* where ($A_{tx}$), when if the place is known ($A_t$), and where if the time is known ($A_x$).
+
+**Theorem 4 (one budget).** *If nothing has leaked,*
+
+$$A_{tx}=\Big(\sum_{E,k}\sqrt{p_{Ek}}\Big)^2=2^{E_N},\qquad A_t=\Big(\sum_E\sqrt{p_E}\Big)^2,\qquad A_x=\Big(\sum_k\sqrt{p_k}\Big)^2,$$
+
+*where $p_E$ and $p_k$ are the total weights at each energy and each momentum, and $E_N$ is between the system and the clock and ruler together. Neither $A_t$ nor $A_x$ can exceed $A_{tx}$.*
+
+*Proof.* The proofs of Theorems 1 and 2 use only two facts: the states of the clock that go with different levels are orthogonal, and each level just picks up a phase. Both remain true for pairs $(t,x)$. For $A_t$, group the levels that share an energy into one. The last statement follows from $\sqrt{a+b}\le\sqrt a+\sqrt b$. $\blacksquare$
+
+**With no entanglement, space and time end together.** If $E_N=0$ then $A_{tx}=1$, so $A_t=A_x=1$. In this model that is a proof of the theory's claim, in one direction.
+
+**Either can also end alone.** Two momenta that share an energy give a universe with places and no moments ($A_x=2$, $A_t=1$). Two energies that share a momentum give moments and no places.
+
+::: {.fig data-fig="events" data-cap="**Figure 2. When and where.** Exact, for eight moments and eight places. Darker squares are likelier answers when an observer inside guesses the true event, ringed in gold. Take away the spread in energy and the answer smears along time. Take away the spread in momentum and it smears along space."}
+:::
+
 ## Tests
 
-The pass rules were committed to the repository before the first run. The theorems were already derived, so the first two tests check the algebra and the code. The last two could have gone either way.
+The pass rules were committed to the repository before the first run. The theorems were already derived, so the first two tests check the algebra and the code. The other five could have gone either way.
 
 | Test | Result | What happened |
 |:---|:---|:----------|
@@ -85,13 +104,18 @@ The pass rules were committed to the repository before the first run. The theore
 | **Floor**, 200 random unsteady histories | **Passed** | None fell below $2^{E_N}$. The largest advantage was 14% above it. |
 | **Slice:** does the law hold on an unbroken stretch of the cycle, within 5% in at least 90% of cases? | **Passed** | It did in 94.7% of 300 cases. The worst was 18% above. |
 | **Leak:** does the exact law survive when part of the universe is lost, within 5% in at least 90% of cases? | **Failed** | It did in only 47% of 300 cases. The worst was 23% below. |
+| **Budget:** is $A_{tx}\le A_tA_x$ in at least 95% of 20,000 random universes with a clock and ruler? | **Passed** | In 99.3%. The largest excess was 4%. |
+| **Budget for a field:** the same rule for 5,000 random states of up to three relativistic particles on a ring | **Passed** | In every case. Typically $A_{tx}$ was a quarter of $A_tA_x$. |
+| **Space first:** is $A_x\ge A_t$ in at least 95% of those field states? | **Failed** | In 46%. Neither space nor time comes first. |
 
-::: {.fig data-fig="scatter" data-cap="**Figure 2. Where the law bends.** Computed data, 300 random universes in each view. On the line, entanglement counts moments exactly. Slices sit on it or just above, as Theorem 3 requires. Leaky universes fall below, as Theorem 1 requires, and often by too much to pass."}
+::: {.fig data-fig="scatter" data-cap="**Figure 3. Where the law bends.** Computed data, 300 random universes in each view. On the line, entanglement counts moments exactly. Slices sit on it or just above, as Theorem 3 requires. Leaky universes fall below, as Theorem 1 requires, and often by too much to pass."}
 :::
 
 The failure has a clear reading. In a leaky universe with three or more levels, entanglement still limits how much time there can be, but some of it buys nothing. The quantity that stays exact there is the *robustness of coherence*, which is known to equal the advantage in guessing games of this kind [@5; @6] and never exceeds the entanglement figure.
 
 The slice result is a numerical finding for randomly chosen universes with two to six levels. It is not a theorem, and the 5% margin was a choice.
+
+The two budget results mean that guessing when and where together is usually *harder* than the separate scores suggest, because places and moments draw on the same entanglement. It is not a law. With 99% of the weight on one level and the rest spread evenly over a 100 by 100 grid, $A_t$ and $A_x$ are each 3.9 and $A_{tx}$ is 121. An optimizer that was not told the formulas matched all three of them to two parts in $10^8$ in 60 random universes.
 
 ## Where the rule breaks
 
@@ -101,17 +125,30 @@ Take a steady universe with eight perfectly distinct moments, so $A=8$ and $E_N=
 
 So **time can survive without any entanglement between the clock and the system.** An ordinary shared record is enough. The theorems do not apply here because the leak is on the clock's side.
 
-The claim can be repaired, at a cost. Someone holding the clock *and* every copy of its reading would find that whole package just as entangled with the system as before, by Theorem 2. The entanglement has not gone. It has spread out of reach. The statement that survives is:
+The claim can be repaired by counting everything.
 
-> **In a still universe with a steady clock, time ends where the entanglement between the system and *everything that records the time* ends.**
+**Theorem 5 (the whole budget).** *Let the clock and ruler be steady and let any part of the universe be lost or copied, on either side. Let $E^*$ be the logarithmic negativity between the system and everything else that exists, taking the whole universe to be in a pure state. Then every advantage satisfies $A\le2^{E^*}$.*
 
-This makes the black hole conjecture harder to test. Showing that entanglement between two nearby regions runs out would not be enough. One would have to show that no record of the time remains anywhere.
+*Proof.* What the observer can guess depends only on the states $\rho_g$ of the system at each reading $g$, whatever has happened to the clock. By the argument of Theorem 1, $A\le\sum_{kl}|\rho_{kl}|$. Since $\rho$ is a quantum state, $|\rho_{kl}|\le\sqrt{p_kp_l}$, so $A\le(\sum_k\sqrt{p_k})^2$. Averaged over the readings, the system's state is diagonal with entries $p_k$, and for a pure whole that makes $2^{E^*}=(\sum_k\sqrt{p_k})^2$. $\blacksquare$
+
+In the copied clock $E^*$ is still 3, which allows exactly the 8 moments found. So the statement that survives is:
+
+> **In a still universe with a steady clock and ruler, neither space nor time can outlast the system's entanglement with everything else.**
+
+It runs one way only. Entanglement with everything else is necessary and not sufficient: if all of it is with things that carry no trace of the time or place, space and time end anyway.
+
+### How this fits two results that went against the claim {.unnumbered}
+
+Other work in this project tested the original wording, "space and time both end where entanglement ends", and it failed twice.
+
+- **A heated field.** Space and time could still be read after all entanglement *between the field's parts* was gone. Theorem 5 allows this. A hot field is entangled with whatever heated it, and that is not counted when only the parts are compared. The theorem's clock and ruler are also idealized, so this is consistency and not an explanation.
+- **Inside a black hole.** Entanglement between neighboring regions levels off toward the center and does not run out. Theorem 5 gives no rescue here. It says what must happen *if* entanglement with everything else reaches zero, and nothing suggests that it does. As a cause for the end of time in a black hole, vanishing entanglement remains unsupported.
 
 ## What is new and what is not
 
 The parts are not new. Boette and colleagues defined entanglement between a system and time, showed that it is greatest when every step reaches a new distinct state, and bounded it by the spread in energy [@7]. Coles and colleagues treated guessing the time as a game and derived uncertainty relations from it [@8]. The robustness of coherence was already known to give the advantage in guessing a phase, with the pure-state and two-level values used here [@5; @6], and the link between coherence and negativity has been worked out in general [@9].
 
-This paper puts those pieces together inside a still universe and reads the result as a count of moments. A search of the literature did not turn up the statement that $2^{E_N}$ is the exact advantage in telling the time there, or the floor in Theorem 3 used in this way. A short search can miss things, and an expert may recognize either.
+This paper puts those pieces together inside a still universe and reads the result as a count of moments. A search of the literature did not turn up the statement that $2^{E_N}$ is the exact advantage in telling the time there, the floor in Theorem 3 used in this way, or the shared budget of Theorem 4. Others have described space and time together emerging from a still quantum universe [@10]. A short search can miss things, and an expert may recognize either.
 
 ## Limits
 
@@ -122,11 +159,13 @@ This paper puts those pieces together inside a still universe and reads the resu
 
 ## Conclusion
 
-In the simplest still universe with a steady clock, time can be counted and its price is entanglement. Each extra unit doubles the number of moments that can be told apart, and with none there is a single moment. That supports the theory's claim about the end of time, inside a model and in a sharper form than before. The copied clock then weakens the claim, because entanglement can vanish between any two parts while time carries on, as long as a record survives somewhere. A test of the idea in a black hole now has to follow the records as well as the entanglement.
+In the simplest still universe, moments and places can be counted, and both are paid for with entanglement. Each extra unit doubles the number of events that can be told apart. With none, there is one moment and one place. That much is proven, inside the model.
+
+The original claim needed two corrections. The entanglement that matters is with everything else, not between chosen parts. And its loss is enough to end space and time, but it is not the only way they can end. Whether any place in our universe reaches that point is unknown, and the evidence so far says that the center of a black hole does not get there in this way.
 
 ## Methods {.unnumbered}
 
-The best guess was found by semidefinite programming. Each answer was bracketed between a valid measurement and a valid upper bound, which had to agree to one part in $10^4$. The solver was not told the theorems. Steady universes had two to five levels and 12 readings; slices had two to six levels and 4 to 32 consecutive readings out of 64; leaky universes had three to six levels, 8 readings and random mixed states of random rank. Energies were chosen at random without repeats. The first attempts to run the tests stopped on a numerical accuracy check before giving any verdict. The solver was made more careful, and the pass rules were not touched. Everything can be reproduced with [`tests.py`](tests.py) and [`checks.py`](checks.py).
+The best guess was found by semidefinite programming. Each answer was bracketed between a valid measurement and a valid upper bound, which had to agree to one part in $10^4$. The solver was not told the theorems. Steady universes had two to five levels and 12 readings; slices had two to six levels and 4 to 32 consecutive readings out of 64; leaky universes had three to six levels, 8 readings and random mixed states of random rank. Energies were chosen at random without repeats. The first attempts to run the tests stopped on a numerical accuracy check before giving any verdict. The solver was made more careful, and the pass rules were not touched. Everything can be reproduced with [`tests.py`](tests.py), [`space_and_time.py`](space_and_time.py) and [`checks.py`](checks.py).
 
 ## References {.unnumbered}
 
@@ -140,4 +179,5 @@ The best guess was found by semidefinite programming. Each answer was bracketed 
 7. Boette, A., Rossignoli, R., Gigena, N., & Cerezo, M. (2016). System-time entanglement in a discrete-time model. *Physical Review A*, 93, 062127. [arXiv:1512.07313](https://arxiv.org/abs/1512.07313)
 8. Coles, P. J., Katariya, V., Lloyd, S., Marvian, I., & Wilde, M. M. (2019). Entropic energy-time uncertainty relation. *Physical Review Letters*, 122, 100401. [arXiv:1805.07772](https://arxiv.org/abs/1805.07772)
 9. Zhu, H., Hayashi, M., & Chen, L. (2018). Axiomatic and operational connections between the $l_1$-norm of coherence and negativity. *Physical Review A*, 97, 022342. [arXiv:1704.02896](https://arxiv.org/abs/1704.02896)
+10. Favalli, T., & Smerzi, A. (2022). A model of quantum spacetime. [arXiv:2207.01005](https://arxiv.org/abs/2207.01005)
 :::

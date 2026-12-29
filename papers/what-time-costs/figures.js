@@ -47,6 +47,33 @@
     }
   };
 
+  FIGS.events = {
+    label: "An eight by eight grid of moments and places. Shading shows how likely each is to be guessed. It gathers on the true event as the spreads in energy and momentum grow.",
+    height: W => Math.min(W * .86, 430),
+    init(f) {
+      const n = 8, top = 3; f.n = n;
+      const prof = e => { let a = 0, b = 1 / n; for (let i = 0; i < 50; i++) { const q = (a + b) / 2, s = Math.sqrt(1 - (n - 1) * q) + (n - 1) * Math.sqrt(q); if (2 * Math.log2(s) < e) a = q; else b = q; }
+        const p = e <= 0 ? [1, 0, 0, 0, 0, 0, 0, 0] : e >= top ? Array(n).fill(1 / n) : [1 - (n - 1) * a].concat(Array(n - 1).fill(a));
+        return p.map((_, j) => { let x = 0, y = 0; p.forEach((v, k) => { x += Math.sqrt(v) * Math.cos(TAU * k * j / n); y += Math.sqrt(v) * Math.sin(TAU * k * j / n); }); return (x * x + y * y) / n; }); };
+      f.e = 2.2; f.k = 2.2; const set = () => { f.pt = prof(f.e); f.px = prof(f.k); };
+      f.slider("Entanglement through energy", 0, top, .05, f.e, v => { f.e = v; set(); }, v => v.toFixed(1) + " units");
+      f.slider("Entanglement through momentum", 0, top, .05, f.k, v => { f.k = v; set(); }, v => v.toFixed(1) + " units");
+      set();
+    },
+    draw(f) {
+      const g = f.g, n = f.n, top = 8, S = f.H - top - 26, s = S / n, L = (f.W - S) / 2, step = STILL ? 2 : Math.floor(f.t / 1.2), T = step % n, X = (step * 3 + 1) % n;
+      for (let t = 0; t < n; t++) for (let x = 0; x < n; x++) {
+        const px = L + x * s, py = top + (n - 1 - t) * s, p = f.pt[(t - T + n) % n] * f.px[(x - X + n) % n];
+        g.fillStyle = C.panel; g.fillRect(px + 1, py + 1, s - 2, s - 2); g.globalAlpha = Math.sqrt(p); g.fillStyle = C.blue; g.fillRect(px + 1, py + 1, s - 2, s - 2); g.globalAlpha = 1;
+      }
+      g.strokeStyle = C.gold; g.lineWidth = 3; g.strokeRect(L + X * s + 1, top + (n - 1 - T) * s + 1, s - 2, s - 2);
+      f.text("place", L + S / 2, f.H - 6, { align: "center" }); g.save(); g.translate(L - 10, top + S / 2); g.rotate(-Math.PI / 2); f.text("moment", 0, 0, { align: "center" }); g.restore();
+      const m = n * f.pt[0], q = n * f.px[0];
+      f.say(m < 1.01 && q < 1.01 ? "No entanglement: one moment, one place. Space and time have ended together." : m < 1.01 ? "Space without time: where can be told, and when cannot." : q < 1.01 ? "Time without space: when can be told, and where cannot." :
+        "The right event is guessed " + (m * q).toFixed(1) + " times more often than by chance, out of a possible 64.");
+    }
+  };
+
   FIGS.scatter = {
     label: "Advantage in telling the time against two to the power of the entanglement. Slices of time lie on or just above the diagonal. Leaky universes lie on or below it.",
     height: W => Math.min(W * .9, 470),

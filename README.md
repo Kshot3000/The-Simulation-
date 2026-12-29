@@ -33,7 +33,7 @@ python3 code/tests.py                     # the six tests
 python3 code/null_comparison.py           # baseline for unrelated sources
 python3 code/build_paper.py --pdf         # rebuild the paper; needs pandoc, Playwright and Chrome
 python3 code/build_papers.py --pdf        # rebuild the shorter papers
-python3 papers/what-time-costs/tests.py   # its four tests; also needs cvxpy, about 2.5 minutes
+python3 papers/what-time-costs/tests.py   # its first tests; also needs cvxpy, about 2.5 minutes
 ```
 
 Edit the paper in `paper/paper.md`, then rebuild.

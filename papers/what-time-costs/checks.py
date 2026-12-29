@@ -17,3 +17,13 @@ copied = J * np.kron(np.eye(n), np.ones((n, n)))
 S = [np.outer(v, v.conj()) for v in psis]
 print("clock not copied: A =", round(n * best_guess(S), 4), " 2^EN =", round(two_to_EN(J, n, n), 4))
 print("clock copied:     A =", round(n * best_guess(S), 4), " 2^EN =", round(two_to_EN(copied, n, n), 4))
+
+# 3. Theorem 5. Lose parts of the system's surroundings at random (mixed starts):
+#    the advantage never beats the entanglement with everything else.
+from tests import mixed, rng
+worst = 0
+for _ in range(60):
+    d = int(rng.integers(2, 6)); r0 = mixed(d)
+    _, S = steady(r0, rng.choice(8, d, replace=False), 8, range(8))
+    worst = max(worst, 8 * best_guess(S) / np.sqrt(np.diag(r0).real).sum() ** 2)
+print("largest advantage / 2^(entanglement with everything else):", round(worst, 4))
