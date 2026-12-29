@@ -235,6 +235,62 @@
     }
   };
 
+  // One disc in two colors, with no seam when the colors are equal.
+  function halves(g, x, y, R, a, b) {
+    dot(g, x, y, R, a); if (a === b) return;
+    g.beginPath(); g.arc(x, y, R, -Math.PI / 2, Math.PI / 2); g.closePath(); g.fillStyle = b; g.fill();
+  }
+
+  /* Two surfaces, one color (computed from measured surfaces) */
+  FIGS.twins = {
+    label: "Six pairs of different surfaces. In daylight each pair is one color. As the light changes to a lamp, a seam appears in every disc.",
+    height: W => Math.min(W * .92, 520),
+    init(f) {
+      f.k = 0; f.go = null; f.sel = 0;
+      f.sl = f.slider("Daylight to lamp", 0, 100, 1, STILL ? 100 : 0, (v, u) => { f.k = v / 10; if (u) f.go = null; }, v => v + "%");
+      f.k = f.sl.get() / 10; f.button("Next pair", () => { f.sel = (f.sel + 1) % 6; }); f.button("Replay", () => { f.go = 0; });
+    },
+    enter(f) { f.go = -1.2; }, live: f => f.go !== null,
+    draw(f, dt) {
+      if (f.go !== null) { f.go += dt; const p = clamp(f.go / 5, 0, 1); f.sl.set(Math.round(ease(p) * 100)); if (p >= 1) f.go = null; }
+      const D = window.PRIVATE.twins, g = f.g, i = Math.min(9, Math.floor(f.k)), u = f.k - i, cw = f.W / 6, R = Math.min(cw / 2 - 5, 46), y = R + 8;
+      D.forEach((d, n) => {
+        const x = (n + .5) * cw, c = j => mix(d.s[i][j], d.s[i + 1][j], u);
+        halves(g, x, y, R, c(0), c(1));
+        if (n === f.sel) { g.beginPath(); g.arc(x, y, R + 4, 0, TAU); g.strokeStyle = C.ink; g.lineWidth = 2; g.stroke(); }
+      });
+      const L = 40, Rr = f.W - 12, T = 2 * R + 48, B = f.H - 38, d = D[f.sel], X = j => lerp(L, Rr, j / 64), Y = v => lerp(B, T, v);
+      f.text("Light reflected by the circled pair", L, T - 12);
+      [0, .5, 1].forEach(v => { line(g, L, Y(v), Rr, Y(v), C.line, 1); f.text(v * 100 + "%", L - 6, Y(v) + 4, { align: "right", size: 12 }); });
+      [[2, "400 nm"], [32, "550"], [62, "700"]].forEach(([j, t]) => f.text(t, X(j), B + 17, { align: "center" }));
+      f.text("wavelength of light", (L + Rr) / 2, B + 34, { align: "center" });
+      [["a", C.blue], ["b", C.gold]].forEach(([k, c]) => { g.beginPath(); d[k].forEach((v, j) => g.lineTo(X(j), Y(v))); g.strokeStyle = c; g.lineWidth = 2.5; g.stroke(); });
+      const e = lerp(d.s[i][2], d.s[i + 1][2], u);
+      f.say(e < .05 ? "Two different surfaces, one experience. The eye has no way to tell." : "Color difference in the circled pair: " + e.toFixed(1) + ". About 1 is just noticeable.");
+    }
+  };
+
+  /* One screen, six people (computed) */
+  FIGS.people = {
+    label: "Four surfaces seen by six people. Each disc is half real surface, half screen match made by person 1. For the others the halves differ.",
+    height: W => Math.min(W * .8, 460), live: false,
+    init(f) {
+      f.kind = "narrow";
+      f.button("Try an ordinary screen", b => { f.kind = f.kind === "narrow" ? "ordinary" : "narrow"; b.textContent = f.kind === "narrow" ? "Try an ordinary screen" : "Back to the narrow-band screen"; });
+    },
+    draw(f) {
+      const D = window.PRIVATE.people[f.kind], g = f.g, cw = f.W / 6, ch = (f.H - 24) / 4, R = Math.min(cw / 2 - 5, (ch - 24) / 2);
+      for (let p = 0; p < 6; p++) f.text((f.W < 480 ? "" : "Person ") + (p + 1), (p + .5) * cw, 15, { align: "center", color: C.ink, bold: 1 });
+      let n = 0;
+      D.forEach((row, r) => row.forEach((q, p) => {
+        const x = (p + .5) * cw, y = 24 + r * ch + R + 2;
+        halves(g, x, y, R, q[0], q[1]);
+        f.text(q[2].toFixed(1), x, y + R + 15, { align: "center", color: q[2] > 1 ? C.ink : C.muted, bold: q[2] > 1 }); if (p && q[2] > 1) n++;
+      }));
+      f.say((f.kind === "narrow" ? "Narrow-band screen. " : "Ordinary screen. ") + "The match is noticeably off (above 1) in " + n + " of the other people's 20 views.");
+    }
+  };
+
   /* 6. River model of a black hole */
   FIGS.river = {
     label: "Space drawn as a river flowing into a black hole, faster than light inside the horizon.",
@@ -383,6 +439,108 @@
     }
   };
 
+  /* Boost: motion trades time for space (exact) */
+  FIGS.boost = {
+    label: "Events on a map of space and time. As the observer's speed changes, the events slide along curves. The time and distance between two of them change and the interval stays the same.",
+    height: W => Math.min(W * .9, 470),
+    init(f) {
+      f.v = STILL ? -.4 : 0; f.auto = !STILL;
+      f.sl = f.slider("Observer's speed", -80, 80, 1, f.v * 100, (q, u) => { f.v = q / 100; if (u) f.auto = false; }, q => Math.abs(q) + "% of light speed" + (q < 0 ? ", left" : q > 0 ? ", right" : ""));
+      f.button("Let it run", () => { f.auto = true; f.t = Math.asin(f.v / .8) / .7; });
+      f.E = []; for (let i = -2; i <= 2; i++) for (let j = -2; j <= 2; j++) f.E.push([i * .9, j * .9]);
+      f.A = [-.45, -1.3]; f.B = [.75, .9];
+    },
+    live: f => f.auto,
+    draw(f, dt) {
+      if (dt) f.sl.set(Math.round(80 * Math.sin(f.t * .7)));
+      const g = f.g, cx = f.W / 2, cy = f.H / 2, U = f.H / 2 / 3.1, v = f.v, k = 1 / Math.sqrt(1 - v * v);
+      const M = p => [k * (p[0] - v * p[1]), k * (p[1] - v * p[0])], S = q => [cx + q[0] * U, cy - q[1] * U];
+      g.save(); g.beginPath(); g.rect(0, 0, f.W, f.H); g.clip();
+      const seg = (p, q, c, w) => { const a = S(M(p)), b = S(M(q)); line(g, a[0], a[1], b[0], b[1], c, w); };
+      for (let i = -2; i <= 2; i++) { seg([i * .9, -1.8], [i * .9, 1.8], C.line, 1.2); seg([-1.8, i * .9], [1.8, i * .9], C.line, 1.2); }
+      g.setLineDash([5, 5]); line(g, cx - 3.1 * U, cy + 3.1 * U, cx + 3.1 * U, cy - 3.1 * U, C.muted, 1.2); line(g, cx - 3.1 * U, cy - 3.1 * U, cx + 3.1 * U, cy + 3.1 * U, C.muted, 1.2); g.setLineDash([]);
+      f.E.forEach(p => { const q = S(M(p)); dot(g, q[0], q[1], 4, C.blue); });
+      const a = M(f.A), b = M(f.B), p = S(a), q = S(b);
+      line(g, p[0], p[1], q[0], p[1], C.ink, 2); line(g, q[0], p[1], q[0], q[1], C.ink, 2); line(g, p[0], p[1], q[0], q[1], C.gold, 3);
+      dot(g, p[0], p[1], 7, C.gold); dot(g, q[0], q[1], 7, C.gold); g.restore();
+      f.text("time \u2191", 12, 20, { color: C.ink, bold: 1 }); f.text("space \u2192", f.W - 12, f.H - 12, { color: C.ink, bold: 1, align: "right" });
+      const X = Math.abs(b[0] - a[0]), T = b[1] - a[1];
+      f.say("Between the gold events: time " + T.toFixed(2) + ", distance " + X.toFixed(2) + ". Interval, the same for everyone: " + Math.sqrt(T * T - X * X).toFixed(2) + ".");
+    }
+  };
+
+  /* Heating spacetime (computed data) */
+  FIGS.heat = {
+    label: "A square grid of events in space and time, recovered from quantum correlations, shrinks and warps as the field is heated. A chart shows the space reading fading before the time reading.",
+    height: W => W < 450 ? 470 : 540,
+    init(f) {
+      const n = window.FOURTH.frames.length - 1; f.k = 0; f.go = null; f.n = n;
+      const T = q => { const u = q / 100 * n, i = Math.min(n - 1, Math.floor(u)); return lerp(window.FOURTH.frames[i].T, window.FOURTH.frames[i + 1].T, u - i); };
+      f.T = T; f.sl = f.slider("Temperature", 0, 100, 1, STILL ? 50 : 0, (q, u) => { f.k = q; if (u) f.go = null; }, q => T(q).toFixed(2)); f.k = f.sl.get();
+      f.button("Replay", () => { f.go = 0; });
+    },
+    enter(f) { f.go = -1; }, live: f => f.go !== null,
+    draw(f, dt) {
+      if (f.go !== null) { f.go += dt; const p = clamp(f.go / 8, 0, 1); f.k = Math.round(p * 100); f.sl.set(f.k); if (p >= 1) f.go = null; }
+      const D = window.FOURTH, g = f.g, u = f.k / 100 * f.n, i = Math.min(f.n - 1, Math.floor(u)), w = u - i, T = f.T(f.k);
+      const mh = f.H - 190, s = Math.min(f.W - 40, mh - 20) / 18, cx = f.W / 2, cy = mh / 2 + 4;
+      const P = D.frames[i].x.map((p, j) => { const q = D.frames[i + 1].x[j]; return [cx + s * lerp(p[0], q[0], w), cy - s * lerp(p[1], q[1], w)]; });
+      for (let t = 0; t < 9; t++) for (let x = 0; x < 9; x++) {
+        const a = P[t * 9 + x]; if (x < 8) { const b = P[t * 9 + x + 1]; line(g, a[0], a[1], b[0], b[1], C.line, 1.2); }
+        if (t < 8) { const b = P[t * 9 + 9 + x]; line(g, a[0], a[1], b[0], b[1], C.line, 1.2); }
+      }
+      P.forEach((p, j) => dot(g, p[0], p[1], clamp(f.W / 130, 3, 5), mix(C.blue, C.gold, Math.floor(j / 9) / 8)));
+      f.text("time \u2191", 4, 16, { color: C.ink, bold: 1 }); f.text("space \u2192", f.W - 4, mh, { color: C.ink, bold: 1, align: "right" });
+      const L = 40, R = f.W - 12, Y0 = f.H - 40, Y1 = mh + 34, R1 = D.rows.slice(1), lo = Math.log(.1), hi = Math.log(5);
+      const X = t => lerp(L, R, clamp((Math.log(Math.max(t, .1)) - lo) / (hi - lo), 0, 1)), Y = v => lerp(Y0, Y1, v);
+      [0, .5, 1].forEach(v => { line(g, L, Y(v), R, Y(v), C.line, 1); f.text("" + v, L - 8, Y(v) + 4, { align: "right" }); });
+      [.1, .5, 1, 5].forEach(t => f.text("" + t, X(t), Y0 + 17, { align: t === .1 ? "left" : t === 5 ? "right" : "center" })); f.text("temperature", (L + R) / 2, Y0 + 34, { align: "center" });
+      g.setLineDash([5, 5]); line(g, X(D.T0), Y1 - 8, X(D.T0), Y0, C.ink, 1.5); g.setLineDash([]); f.text("no entanglement past here", X(D.T0) + 4, Y1 - 12, { align: f.W < 560 ? "center" : "left" });
+      const at = k => { const r = D.rows; let j = 0; while (j < r.length - 2 && r[j + 1][0] < T) j++; return lerp(r[j][k], r[j + 1][k], clamp((T - r[j][0]) / (r[j + 1][0] - r[j][0]), 0, 1)); };
+      [[1, C.blue], [2, C.gold]].forEach(([k, c]) => { g.beginPath(); g.moveTo(X(.1), Y((R1.find(q => q[0] > .09) || R1[0])[k])); R1.forEach(q => { if (q[0] >= .1) g.lineTo(X(q[0]), Y(q[k])); }); g.strokeStyle = c; g.lineWidth = 2.5; g.stroke(); dot(g, X(T), Y(at(k)), 7, C.paper); dot(g, X(T), Y(at(k)), 5, c); });
+      dot(g, L + 14, Y(.3), 5, C.blue); f.text("space", L + 25, Y(.3) + 4, { color: C.ink }); dot(g, L + 14, Y(.12), 5, C.gold); f.text("time", L + 25, Y(.12) + 4, { color: C.ink });
+      f.say("Space can be read with a score of " + at(1).toFixed(2) + " and time with " + at(2).toFixed(2) + ". 1 is perfect." + (T > D.T0 ? " No entanglement is left between the parts." : ""));
+    }
+  };
+
+  /* Inside a black hole: entanglement freezes, contact ends (computed) */
+  FIGS.frozen = {
+    label: "On the way to the center of a black hole, entanglement levels off at 63 and 23 percent of its peak while the distance a signal can still travel falls to zero.",
+    height: W => W < 560 ? W * 1.45 : Math.min(W * .56, 400),
+    init(f) {
+      f.k = 0; f.go = null; const D = window.HOLE;
+      f.at = (A, q) => { const x = D.r.map(r => -Math.log10(r)); if (q <= x[0]) return A[0]; for (let i = 1; i < x.length; i++) if (q <= x[i]) return lerp(A[i - 1], A[i], (q - x[i - 1]) / (x[i] - x[i - 1])); return A[A.length - 1]; };
+      f.reach = q => 2 * Math.asin(Math.sqrt(Math.min(1, Math.pow(10, -q))));
+      const name = q => { const n = Math.round(Math.pow(10, q)); return q < .005 ? "at the horizon" : n < 10 ? Math.pow(10, -q).toFixed(2) + " × horizon" : "horizon ÷ " + (q < 6 ? (+n.toPrecision(2)).toLocaleString("en-US") : Math.pow(10, q - 3 * Math.floor(q / 3)).toFixed(0) + " " + ["", "", "million", "billion", "trillion"][Math.floor(q / 3)]); };
+      f.sl = f.slider("Fall toward the center", 0, 120, 1, STILL ? 12 : 0, (v, u) => { f.k = v / 10; if (u) f.go = null; }, v => name(v / 10));
+      f.k = f.sl.get() / 10; f.button("Replay", () => { f.go = 0; });
+    },
+    enter(f) { f.go = -.8; }, live: f => f.go !== null,
+    draw(f, dt) {
+      if (f.go !== null) { f.go += dt; const p = clamp(f.go / 8, 0, 1); f.sl.set(Math.round(p * 120)); if (p >= 1) f.go = null; }
+      const D = window.HOLE, g = f.g, tall = f.W < 560, a = f.reach(f.k), link = f.at(D.sphere, f.k), n = 24;
+      const cw = tall ? f.W : f.W * .42, chH = tall ? f.H * .5 : f.H, R = Math.min(cw / 2 - 16, chH / 2 - 44), cx = cw / 2, cy = 34 + R;
+      f.text("A ring around the shrinking sphere", cx, 16, { align: "center", color: C.ink, bold: 1 });
+      g.beginPath(); g.moveTo(cx, cy); g.arc(cx, cy, R, -Math.PI / 2 - a, -Math.PI / 2 + a); g.closePath(); g.fillStyle = C.panel; g.fill();
+      const P = [...Array(n)].map((_, i) => { const t = i / n * TAU - Math.PI / 2; return [cx + R * Math.cos(t), cy + R * Math.sin(t)]; });
+      P.forEach((p, i) => { const q = P[(i + 1) % n]; line(g, p[0], p[1], q[0], q[1], C.gold, .8 + 5 * link); });
+      P.forEach((p, i) => { const d = Math.min(i, n - i) / n * TAU, on = d <= a + 1e-6; dot(g, p[0], p[1], i ? 6 : 9, C.paper); dot(g, p[0], p[1], i ? 4.5 : 7, on ? C.ink : C.line); });
+      f.text("gold: entanglement", cx, cy + R + 24, { align: "center" }); f.text("wedge: all the top dot can still reach", cx, cy + R + 41, { align: "center" });
+      const L = (tall ? 0 : cw + 18) + 42, Rr = f.W - 14, T = (tall ? chH + 34 : 34), B = f.H - 42, X = q => lerp(L, Rr, q / 12), Y = v => lerp(B, T, v);
+      f.text("Share of largest value", L - 34, T - 18, { color: C.ink, bold: 1 });
+      [0, .5, 1].forEach(v => { line(g, L, Y(v), Rr, Y(v), C.line, 1); f.text(v * 100 + "%", L - 6, Y(v) + 4, { align: "right" }); });
+      [[0, "horizon", "left"], [6, "÷ million", "center"], [12, "÷ trillion", "right"]].forEach(([q, s, al]) => f.text(s, X(q), B + 17, { align: al }));
+      f.text("distance from the center", (L + Rr) / 2, B + 34, { align: "center" });
+      const S = [[q => f.at(D.tunnel, q), C.blue, "entanglement, along"], [q => f.at(D.sphere, q), C.gold, "entanglement, around"], [q => f.reach(q) / Math.PI, C.ink, "contact"]];
+      S.forEach(([h, c]) => { g.globalAlpha = .28; g.beginPath(); for (let q = 0; q <= 12.001; q += .05) g.lineTo(X(q), Y(h(q))); g.strokeStyle = c; g.lineWidth = 2; g.stroke();
+        g.globalAlpha = 1; g.beginPath(); for (let q = 0; q <= f.k + .001; q += .05) g.lineTo(X(q), Y(h(q))); g.stroke(); });
+      S.forEach(([h, c]) => { dot(g, X(f.k), Y(h(f.k)), 7, C.paper); dot(g, X(f.k), Y(h(f.k)), 5, c); });
+      f.text(S[1][2], Rr, Y(.63) - 9, { align: "right", color: C.ink }); f.text(S[0][2], Rr, Y(.23) - 9, { align: "right", color: C.ink }); f.text(S[2][2], Rr, Y(0) - 8, { align: "right", color: C.ink });
+      const deg = a * 180 / Math.PI, m = v => (v * 100).toFixed(0) + "%";
+      f.say("Entanglement left: " + m(link) + " around, " + m(f.at(D.tunnel, f.k)) + " along. A signal can still travel " + (deg >= 10 ? deg.toFixed(0) : deg >= .1 ? deg.toFixed(1) : "under 0.1") + "° around the sphere.");
+    }
+  };
+
   /* 7. Moving clocks */
   FIGS.clocks = {
     label: "Two clocks. The traveler's clock runs slower as its speed approaches the speed of light.",
@@ -461,6 +619,178 @@
       if (f.flip >= 0) { g.strokeStyle = C.ink; g.lineWidth = 2; g.strokeRect(f.flip * w - 3, 0, w + 6, h + 5); }
       f.say(f.flip < 0 ? "The rule never changes and nothing is random, yet the only general way to see row 96 is to live through rows 1 to 95." :
         "One changed choice (boxed) altered " + (tot ? (diff / tot * 100).toFixed(0) : 0) + "% of the cells so far, shown in the second color.");
+    }
+  };
+
+  /* 15. A looped machine and a loop-free one with identical behavior */
+  FIGS.loop = {
+    label: "Two machines get the same input. One feeds its output back into itself and the other does not. Their outputs are always identical.",
+    height: W => W < 450 ? 330 : 360,
+    init(f) {
+      f.reset = () => { f.u = []; f.o = []; f.x = [0, 0, 0]; f.line = Array(12).fill(0); f.w = 0; };
+      f.step = u => {
+        const x = f.x; f.x = [u ^ x[2], x[0], x[1]]; f.line = [u, ...f.line.slice(0, 11)];
+        const b = f.line[2] ^ f.line[5] ^ f.line[8] ^ f.line[11];
+        f.u.push(u); f.o.push([f.x[2], b]);
+      };
+      f.reset(); f.button("New random input", () => { f.reset(); if (STILL) f.fill(); });
+      f.fill = () => { while (f.u.length < 12) f.step(Math.random() < .5 ? 1 : 0); };
+      if (STILL) f.fill();
+    },
+    draw(f, dt) {
+      f.w += dt; if (dt && f.w > .55) { if (f.u.length >= 12) { if (f.w > 3) f.reset(); } else { f.w = 0; f.step(Math.random() < .5 ? 1 : 0); } }
+      const g = f.g, h = f.W / 2, r = f.W < 450 ? 11 : 15, y = 105;
+      const node = (x, y, on, c, q) => { dot(g, x, y, q || r, on ? c : C.panel); g.beginPath(); g.arc(x, y, q || r, 0, TAU); g.strokeStyle = C.ink; g.lineWidth = 1.5; g.stroke(); };
+      f.text("With a loop", h / 2, 20, { align: "center", bold: 1, color: C.ink, size: 14 });
+      f.text("No loop", h * 1.5, 20, { align: "center", bold: 1, color: C.ink, size: 14 });
+      const X = [h * .2, h * .5, h * .8];
+      line(g, X[0], y, X[2], y, C.muted, 2);
+      g.beginPath(); g.moveTo(X[2], y); g.bezierCurveTo(X[2], y - 85, X[0], y - 85, X[0], y); g.strokeStyle = C.gold; g.lineWidth = 3; g.stroke();
+      X.forEach((x, i) => node(x, y, f.x[i], C.blue));
+      const rr = Math.min(9, h / 34), L = i => h * 1.08 + i * h * .84 / 11, oy = y + 38;
+      line(g, L(0), y - 30, L(11), y - 30, C.muted, 2);
+      [2, 5, 8, 11].forEach(i => line(g, L(i), y - 30, h * 1.5, oy, C.muted, 1.5));
+      f.line.forEach((v, i) => node(L(i), y - 30, v, C.blue, rr)); node(h * 1.5, oy, f.o.length ? f.o[f.o.length - 1][1] : 0, C.blue);
+      line(g, h, 8, h, 160, C.line, 1);
+      const lx = f.W < 450 ? 74 : 110, cw = (f.W - lx - 8) / 12, top = 190, ch = (f.H - top - 8) / 3;
+      ["Input", "Loop", "No loop"].forEach((n, k) => {
+        f.text(n, 4, top + ch * (k + .5), { color: C.ink, base: "middle" });
+        for (let i = 0; i < 12; i++) {
+          const on = i < f.u.length ? (k ? f.o[i][k - 1] : f.u[i]) : 0;
+          g.fillStyle = on ? (k ? C.blue : C.gold) : C.panel; g.fillRect(lx + i * cw + 1.5, top + k * ch + 4, cw - 3, ch - 8);
+        }
+      });
+      const same = f.o.every(q => q[0] === q[1]);
+      f.say(f.u.length < 1 ? "Feeding both machines the same input." : "Steps so far: " + f.u.length + ". Outputs " + (same ? "identical." : "differ."));
+    }
+  };
+
+  /* 16. Rendering against integration (computed data) */
+  FIGS.nets = {
+    label: "Three hundred random networks plotted by how well they render a hidden world and how integrated they are. The two do not rise together.",
+    height: W => Math.min(W * .7, 400),
+    init(f) { f.go = STILL ? 1 : 0; f.button("Replay", () => { f.go = STILL ? 1 : 0; }); },
+    live: f => f.go < 1,
+    draw(f, dt) {
+      f.go = Math.min(1, f.go + dt / 4);
+      const g = f.g, D = window.MIND.nets, L = 46, T = 30, B = f.H - 44, Rr = f.W - 12, X = v => lerp(L, Rr, v / .5), Y = v => lerp(B, T, Math.sqrt(v / .56));
+      [0, .05, .2, .5].forEach(v => { line(g, L, Y(v), Rr, Y(v), C.line, 1); f.text("" + v, L - 8, Y(v) + 4, { align: "right" }); });
+      [0, .25, .5].forEach(v => f.text("" + v, X(v), B + 17, { align: v === .5 ? "right" : "center" }));
+      f.text("Integration (bits, stretched scale)", 4, 16); f.text("Rendering: information about the world (bits)", (L + Rr) / 2, B + 35, { align: "center" });
+      const n = Math.round(D.length * f.go); g.globalAlpha = .75;
+      for (let i = 0; i < n; i++) dot(g, X(D[i][0]), Y(D[i][1]), clamp(f.W / 150, 3, 4.5), C.blue); g.globalAlpha = 1;
+      f.say(n < D.length ? "Networks measured: " + n + "." : "300 networks. Rank correlation −0.43. The rule needed at least +0.5.");
+    }
+  };
+
+  /* 17. The mark of one choice (computed data) */
+  FIGS.mark = {
+    label: "The effect of changing one part spreads along a chain of twelve and fades from each part, while the whole chain keeps it completely.",
+    height: W => W < 450 ? 430 : 470,
+    init(f) {
+      f.k = STILL ? 39 : 0; f.go = null;
+      f.sl = f.slider("Time", 0, 39, 1, f.k, (v, u) => { f.k = v; if (u) f.go = null; }, v => (v / 2).toFixed(1));
+      f.button("Replay", () => { f.go = 0; });
+    },
+    enter(f) { f.go = -.8; }, live: f => f.go !== null,
+    draw(f, dt) {
+      if (f.go !== null) { f.go += dt; const k = clamp(Math.floor(f.go * 5), 0, 39); f.sl.set(k); if (f.go > 8) f.go = null; }
+      const g = f.g, D = window.MIND, n = 12, L = 4, w = (f.W - 8) / n, T = 28, mapH = f.H * .5 - T, h = mapH / 40;
+      f.text("Twelve parts, side by side. Time runs down.", L, 16);
+      for (let i = 0; i <= f.k; i++) for (let j = 0; j < n; j++) { g.fillStyle = mix(C.panel, C.gold, Math.sqrt(D.heat[i][j])); g.fillRect(L + j * w + 1, T + i * h, w - 2, h + .5); }
+      const top = f.H * .5 + 34, B = f.H - 40;
+      f.text(f.W < 450 ? "Mark shown by a piece of each size, late on" : "How much of the mark a piece of each size shows, at late times", L, top - 14);
+      const done = f.k >= 39;
+      line(g, L, B, f.W - 4, B, C.line, 1);
+      D.size.forEach((v, i) => { g.globalAlpha = done ? 1 : .25; g.fillStyle = i === n - 1 ? C.gold : C.blue; g.fillRect(L + i * w + 3, lerp(B, top, v), w - 6, (B - top) * v); g.globalAlpha = 1; f.text("" + (i + 1), L + (i + .5) * w, B + 16, { align: "center" }); });
+      f.text("parts you can look at", f.W / 2, B + 34, { align: "center" });
+      f.say("Largest mark on any one part now: " + Math.max(...D.heat[f.k]).toFixed(2) + ". Mark on the whole chain: 1.00.");
+    }
+  };
+
+  /* A looped machine and a loop-free one with identical behavior */
+  FIGS.loop = {
+    label: "Two machines get the same input. One feeds its output back into itself and the other does not. Their outputs are always identical.",
+    height: W => W < 450 ? 330 : 360,
+    init(f) {
+      f.reset = () => { f.u = []; f.o = []; f.x = [0, 0, 0]; f.line = Array(12).fill(0); f.w = 0; };
+      f.step = u => {
+        const x = f.x; f.x = [u ^ x[2], x[0], x[1]]; f.line = [u, ...f.line.slice(0, 11)];
+        const b = f.line[2] ^ f.line[5] ^ f.line[8] ^ f.line[11];
+        f.u.push(u); f.o.push([f.x[2], b]);
+      };
+      f.reset(); f.button("New random input", () => { f.reset(); if (STILL) f.fill(); });
+      f.fill = () => { while (f.u.length < 12) f.step(Math.random() < .5 ? 1 : 0); };
+      if (STILL) f.fill();
+    },
+    draw(f, dt) {
+      f.w += dt; if (dt && f.w > .55) { if (f.u.length >= 12) { if (f.w > 3) f.reset(); } else { f.w = 0; f.step(Math.random() < .5 ? 1 : 0); } }
+      const g = f.g, h = f.W / 2, r = f.W < 450 ? 11 : 15, y = 105;
+      const node = (x, y, on, c, q) => { dot(g, x, y, q || r, on ? c : C.panel); g.beginPath(); g.arc(x, y, q || r, 0, TAU); g.strokeStyle = C.ink; g.lineWidth = 1.5; g.stroke(); };
+      f.text("With a loop", h / 2, 20, { align: "center", bold: 1, color: C.ink, size: 14 });
+      f.text("No loop", h * 1.5, 20, { align: "center", bold: 1, color: C.ink, size: 14 });
+      const X = [h * .2, h * .5, h * .8];
+      line(g, X[0], y, X[2], y, C.muted, 2);
+      g.beginPath(); g.moveTo(X[2], y); g.bezierCurveTo(X[2], y - 85, X[0], y - 85, X[0], y); g.strokeStyle = C.gold; g.lineWidth = 3; g.stroke();
+      X.forEach((x, i) => node(x, y, f.x[i], C.blue));
+      const rr = Math.min(9, h / 34), L = i => h * 1.08 + i * h * .84 / 11, oy = y + 38;
+      line(g, L(0), y - 30, L(11), y - 30, C.muted, 2);
+      [2, 5, 8, 11].forEach(i => line(g, L(i), y - 30, h * 1.5, oy, C.muted, 1.5));
+      f.line.forEach((v, i) => node(L(i), y - 30, v, C.blue, rr)); node(h * 1.5, oy, f.o.length ? f.o[f.o.length - 1][1] : 0, C.blue);
+      line(g, h, 8, h, 160, C.line, 1);
+      const lx = f.W < 450 ? 74 : 110, cw = (f.W - lx - 8) / 12, top = 190, ch = (f.H - top - 8) / 3;
+      ["Input", "Loop", "No loop"].forEach((n, k) => {
+        f.text(n, 4, top + ch * (k + .5), { color: C.ink, base: "middle" });
+        for (let i = 0; i < 12; i++) {
+          const on = i < f.u.length ? (k ? f.o[i][k - 1] : f.u[i]) : 0;
+          g.fillStyle = on ? (k ? C.blue : C.gold) : C.panel; g.fillRect(lx + i * cw + 1.5, top + k * ch + 4, cw - 3, ch - 8);
+        }
+      });
+      const same = f.o.every(q => q[0] === q[1]);
+      f.say(f.u.length < 1 ? "Feeding both machines the same input." : "Steps so far: " + f.u.length + ". Outputs " + (same ? "identical." : "differ."));
+    }
+  };
+
+  /* Rendering against integration (computed data) */
+  FIGS.nets = {
+    label: "Three hundred random networks plotted by how well they render a hidden world and how integrated they are. The two do not rise together.",
+    height: W => Math.min(W * .7, 400),
+    init(f) { f.go = STILL ? 1 : 0; f.button("Replay", () => { f.go = STILL ? 1 : 0; }); },
+    live: f => f.go < 1,
+    draw(f, dt) {
+      f.go = Math.min(1, f.go + dt / 4);
+      const g = f.g, D = window.MIND.nets, L = 46, T = 30, B = f.H - 44, Rr = f.W - 12, X = v => lerp(L, Rr, v / .5), Y = v => lerp(B, T, Math.sqrt(v / .56));
+      [0, .05, .2, .5].forEach(v => { line(g, L, Y(v), Rr, Y(v), C.line, 1); f.text("" + v, L - 8, Y(v) + 4, { align: "right" }); });
+      [0, .25, .5].forEach(v => f.text("" + v, X(v), B + 17, { align: v === .5 ? "right" : "center" }));
+      f.text("Integration (bits, stretched scale)", 4, 16); f.text("Rendering: information about the world (bits)", (L + Rr) / 2, B + 35, { align: "center" });
+      const n = Math.round(D.length * f.go); g.globalAlpha = .75;
+      for (let i = 0; i < n; i++) dot(g, X(D[i][0]), Y(D[i][1]), clamp(f.W / 150, 3, 4.5), C.blue); g.globalAlpha = 1;
+      f.say(n < D.length ? "Networks measured: " + n + "." : "300 networks. Rank correlation −0.43. The rule needed at least +0.5.");
+    }
+  };
+
+  /* The mark of one choice (computed data) */
+  FIGS.mark = {
+    label: "The effect of changing one part spreads along a chain of twelve and fades from each part, while the whole chain keeps it completely.",
+    height: W => W < 450 ? 430 : 470,
+    init(f) {
+      f.k = STILL ? 39 : 0; f.go = null;
+      f.sl = f.slider("Time", 0, 39, 1, f.k, (v, u) => { f.k = v; if (u) f.go = null; }, v => (v / 2).toFixed(1));
+      f.button("Replay", () => { f.go = 0; });
+    },
+    enter(f) { f.go = -.8; }, live: f => f.go !== null,
+    draw(f, dt) {
+      if (f.go !== null) { f.go += dt; const k = clamp(Math.floor(f.go * 5), 0, 39); f.sl.set(k); if (f.go > 8) f.go = null; }
+      const g = f.g, D = window.MIND, n = 12, L = 4, w = (f.W - 8) / n, T = 28, mapH = f.H * .5 - T, h = mapH / 40;
+      f.text("Twelve parts, side by side. Time runs down.", L, 16);
+      for (let i = 0; i <= f.k; i++) for (let j = 0; j < n; j++) { g.fillStyle = mix(C.panel, C.gold, Math.sqrt(D.heat[i][j])); g.fillRect(L + j * w + 1, T + i * h, w - 2, h + .5); }
+      const top = f.H * .5 + 34, B = f.H - 40;
+      f.text(f.W < 450 ? "Mark shown by a piece of each size, late on" : "How much of the mark a piece of each size shows, at late times", L, top - 14);
+      const done = f.k >= 39;
+      line(g, L, B, f.W - 4, B, C.line, 1);
+      D.size.forEach((v, i) => { g.globalAlpha = done ? 1 : .25; g.fillStyle = i === n - 1 ? C.gold : C.blue; g.fillRect(L + i * w + 3, lerp(B, top, v), w - 6, (B - top) * v); g.globalAlpha = 1; f.text("" + (i + 1), L + (i + .5) * w, B + 16, { align: "center" }); });
+      f.text("parts you can look at", f.W / 2, B + 34, { align: "center" });
+      f.say("Largest mark on any one part now: " + Math.max(...D.heat[f.k]).toFixed(2) + ". Mark on the whole chain: 1.00.");
     }
   };
 
