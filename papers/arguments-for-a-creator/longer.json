@@ -1,0 +1,13 @@
+{
+ "steps_help": {
+  "reached": 88,
+  "of": 200,
+  "irreducible": 67
+ },
+ "test3": "time is the obstacle",
+ "no_steps": {
+  "reached": 25,
+  "of": 200,
+  "irreducible": 23
+ }
+}

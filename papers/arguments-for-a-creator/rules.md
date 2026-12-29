@@ -24,3 +24,7 @@ Written and pushed on 29 December 2026, before `tests.py` was run. Lenski and co
 The first run gave "argument stands" by the rule above: only 9 of 200 runs reached the target with steps, and 2 of 200 without. Yet 8 of those 9 circuits were irreducible, which is what the argument says cannot happen. That suggests the obstacle is time, not possibility. If the chance per generation stays constant, ten times as many generations should lift 4.5% to about 37%.
 
 **Test 3.** The same model with new random numbers and 200,000 generations. *Time is the obstacle* if at least 25% of "steps help" runs reach the target and at least half of those are irreducible. Otherwise that explanation fails. The verdict of Test 1 is not changed by this.
+
+## The probability estimate, fixed before the first run
+
+`inputs.json` holds every judgement. Evidence is grouped into seven bundles so that related examples count once. Biology that evolution explains counts as neutral and is left out. For each starting point, 100,000 sets of inputs are drawn, each spread evenly on a log scale between its two limits. Reported for each: the middle answer, the span holding 90% of answers, and the two extremes (every input at its least and most favorable to creation). Also reported: chance against creation with nothing else allowed. The inputs will not be changed after the first run. The full range must be reported next to any single number.

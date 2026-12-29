@@ -1,0 +1,19 @@
+{
+ "note": "Judgements, fixed before the first run. Each pair is the lowest and highest chance of seeing the evidence if that explanation is true.",
+ "explanations": {"chance": "one universe, settings at random", "law": "one universe, settings fixed by an undiscovered law, no mind", "worlds": "many universes with different settings", "creation": "a mind intended the universe"},
+ "evidence": {
+  "laws that allow life": {"chance": [1e-6, 0.05], "law": [0.01, 0.5], "worlds": [0.5, 1], "creation": [0.1, 0.9]},
+  "laws that are orderly and mathematical": {"chance": [0.05, 0.5], "law": [0.3, 1], "worlds": [0.1, 0.7], "creation": [0.3, 0.95]},
+  "a beginning in a highly ordered state": {"chance": [0.01, 0.5], "law": [0.05, 0.7], "worlds": [0.01, 0.5], "creation": [0.1, 0.9]},
+  "life got started": {"chance": [0.1, 1], "law": [0.2, 1], "worlds": [0.5, 1], "creation": [0.5, 1]},
+  "conscious, reasoning, moral minds": {"chance": [0.05, 0.7], "law": [0.05, 0.7], "worlds": [0.05, 0.7], "creation": [0.3, 0.95]},
+  "extras: perfect eclipses, little dark energy": {"chance": [0.025, 0.5], "law": [0.025, 0.5], "worlds": [0.005, 0.3], "creation": [0.05, 0.9]},
+  "suffering, waste, a hidden creator": {"chance": [0.3, 1], "law": [0.3, 1], "worlds": [0.3, 1], "creation": [0.01, 0.5]}
+ },
+ "starts": {
+  "believer": {"chance": 0.166667, "law": 0.166667, "worlds": 0.166666, "creation": 0.5},
+  "undecided": {"chance": 0.25, "law": 0.25, "worlds": 0.25, "creation": 0.25},
+  "doubter": {"chance": 0.3, "law": 0.35, "worlds": 0.3, "creation": 0.05},
+  "strong doubter": {"chance": 0.333, "law": 0.333, "worlds": 0.333, "creation": 0.001}
+ }
+}
