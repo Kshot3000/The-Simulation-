@@ -24,6 +24,25 @@
     }
   };
 
+  FIGS.leak = {
+    label: "The number of moments a record of 20 units can tell apart, against the number of faint copies that have escaped. It halves with each copy, from about a million, until it levels off at 38.",
+    height: W => Math.min(W * .9, 440),
+    init(f) { f.n = 4; f.shown = 4; f.slider("Faint copies out of reach", 0, 24, 1, 4, v => { f.n = Math.round(v); }, v => String(Math.round(v))); },
+    draw(f, dt) {
+      f.shown = STILL ? f.n : f.shown + (f.n - f.shown) * Math.min(1, (dt || 0) * 7);
+      const g = f.g, L = 66, R = f.W - 14, FL = 38.4, val = n => Math.max(Math.pow(2, 20 - n), FL), cy = 38;
+      for (let i = 0; i < f.n; i++) { const u = STILL ? (i + 1) / 25 : (f.t * .12 + i / Math.max(1, f.n)) % 1, a = i * 2.4; g.globalAlpha = 1 - u * .8; dot(g, f.W / 2 + Math.cos(a) * (20 + u * f.W * .42), cy + Math.sin(a) * (8 + u * 26), 3.5, C.gold); } g.globalAlpha = 1;
+      dot(g, f.W / 2, cy, 14, C.blue);
+      const T = 112, B = f.H - 46, X = n => L + (R - L) * n / 24, Y = a => B - (B - T) * Math.log10(a) / 6.1;
+      f.text("Moments that can be told apart", 0, 92); f.text("faint copies out of reach", (L + R) / 2, B + 40, { align: "center" });
+      [[1, "1"], [100, "100"], [1e4, "10,000"], [1e6, "1 million"]].forEach(([v, s]) => { line(g, L, Y(v), R, Y(v), C.line, 1); f.text(s, L - 8, Y(v) + 4, { align: "right" }); });
+      [0, 4, 8, 12, 16, 20, 24].forEach(n => f.text(String(n), X(n), B + 19, { align: "center" }));
+      g.beginPath(); for (let n = 0; n <= 24.001; n += .1) n ? g.lineTo(X(n), Y(val(n))) : g.moveTo(X(n), Y(val(n))); g.strokeStyle = C.blue; g.lineWidth = 2.5; g.stroke();
+      const s = f.shown; line(g, X(s), B, X(s), Y(val(s)), C.gold, 2); dot(g, X(s), Y(val(s)), 7, C.gold);
+      f.say(f.n === 0 ? "No copy has escaped. The record can tell about a million moments apart." : Math.pow(2, 20 - f.n) > FL ? "With " + f.n + (f.n === 1 ? " copy" : " copies") + " out of reach, at least " + Math.round(val(f.n)).toLocaleString("en-US") + " moments can be told apart." : "The pattern is lost. About 38 is all that is left, for a record of any size.");
+    }
+  };
+
   FIGS.talk = {
     label: "Two equal observers. Alone each can tell apart about 4 moments. By talking they reach between 32 and 55. With one joint measurement they reach 252.",
     height: W => Math.min(Math.max(W * .62, 300), 360),

@@ -114,6 +114,7 @@ A first idea did not work out. We hoped that combining the law of [Entanglement,
 ## Limits
 
 - **It is a toy model.** Gravity is replaced by a random matrix. No one knows whether our universe is closed, or whether the counting argument behind the model is right.
+- **All copies count.** The result is for whoever can measure every copy of the record together. If one copy is out of reach, the count falls to at most $2\ln M+2$, as [Time Needs a Majority](../time-needs-a-majority/index.html) shows. Records with dates in them are not covered by either result.
 - **There is a rival rule.** Abdalla, Antonini, Iliesiu and Levine include the observer in a different way [@2], and Akers and colleagues find that the number of states then also grows with the size of the observer's surroundings [@7]. With that rule the observer's entanglement would not be the only limit.
 - **"Moment" has a narrow meaning:** a state that can be told apart from others. It says nothing about how time feels.
 - **It has not been peer reviewed.**

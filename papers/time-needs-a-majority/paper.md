@@ -4,7 +4,7 @@
 
 $$A\;\to\;\Big(1+\sqrt{d_G/d_R}\Big)^2$$
 
-moments. With much less than half of the total entanglement that is 1, which means no time at all. With more than half, it grows very fast. Two equal observers can each tell apart only about four moments, however large they are. If they talk, the number can grow to about the size of one observer's record, and it can never pass four times that size. With one joint measurement it is the square of that size. So in this model time belongs to the whole group and not to any one member. The proofs are short. They rest on a toy model, not on an accepted theory of quantum gravity. Of seven tests with rules fixed in advance, six passed and one failed as written. The step at one half follows from known results about random states. We found no earlier statement of the counts, or of what they say about time.
+moments. With much less than half of the total entanglement that is 1, which means no time at all. With more than half, it grows very fast. Two equal observers can each tell apart only about four moments, however large they are. If they talk, the number can grow to about the size of one observer's record, and it can never pass four times that size. With one joint measurement it is the square of that size. Records can also be shared, as most real ones are. Then the shared part drops out of the count. Someone who holds one copy of a record while another copy is out of reach can tell apart at most $2\ln M+2$ of $M$ moments, however rich the record is. If every holder takes part, talking brings the full count back. So in this model time belongs to the whole group and not to any one member. The proofs are short. They rest on a toy model, not on an accepted theory of quantum gravity. Of eleven tests with rules fixed in advance, nine passed and two failed as written. The step at one half follows from known results about random states. We found no earlier statement of the counts, or of what they say about time.
 
 ## The question
 
@@ -100,15 +100,52 @@ The simple message is this. One observer reads its record and says what it found
 ::: {.fig data-fig="talk" data-cap="**Figure 2. Alone, talking, together.** Computed for two equal observers with 16 records each and a history of 4,096 moments."}
 :::
 
+## Shared records
+
+So far no two observers hold the same fact. Real records are not like that. Light, air and memory make many copies of one event. Now let an entry $c$, with weight $r_c$, be held both by the group and by someone outside it:
+
+$$x_m=\sum_{c,i,j}\sqrt{r_cp_iq_j}\;w_{cijm}\,|c,i\rangle|c,j\rangle .$$
+
+**Theorem 5 (what is shared drops out).** *Let no single shared weight $r_c$ matter. What the group can tell alone is then the same as if the shared part of the record did not exist. If the whole record is shared, the group can tell apart*
+
+$$A\;\to\;g(M)\le2\ln M+2$$
+
+*moments, where $g(M)$ is the average of the largest of $M$ squared normal numbers.*
+
+*Proof.* The outside copy marks every $c$, so the group sees no interference between different values of $c$. Its state $\rho_m$ falls apart into separate blocks. The best measurement can then be chosen block by block, and the counts add up. Block $c$ is a fresh copy of the case with no shared part, multiplied by $r_c$. The weights $r_c$ add up to one. The total weight of $x_m$ is close to one when no $r_c$ matters. If nothing is private, block $c$ is the single number $r_cw_{cm}^2$, and the best guess is the moment for which it is largest. The chance that a squared normal number exceeds $t$ is at most $e^{-t/2}$, which gives $2\ln M+2$. $\blacksquare$
+
+The size of the record does not appear. A diary and a planet's worth of diaries give the same count. With two moments, the best guess is right 82% of the time. With a million, the group can tell apart about 25. With every Planck time since the Big Bang, about $8\times10^{60}$ of them, it is about 276.
+
+Two people who each hold a copy of the same record always read the same entry, so they always make the same guess. They agree perfectly, and they are nearly always wrong.
+
+**Theorem 6 (everyone together, by talking).** *If a record is shared by any number of holders and all of them take part, local measurements and messages give the full joint count.*
+
+*Proof.* Let every holder but one measure in the Fourier basis, whose vectors spread evenly over all $c$. Each result $k$ is equally likely and only multiplies the part $c$ of the state by a known phase $e^{-2\pi ikc/d}$. The holders say their results. The last one undoes the phases and is left with $\sum_c\sqrt{r_c}\,w_{cm}|c\rangle$, which is the state of a single unshared record. $\blacksquare$
+
+This recovery is a known effect. Phases that leak into the surroundings can be restored from a suitable measurement there [@9]. What counts here is that *every* copy is needed. One holder who stays away is enough to undo it.
+
+**Theorem 7 (a faint copy).** *Let one outside copy be faint, so that its states for any two entries overlap by $s$. With $0\le s\le1$ and $E$ the entanglement of the record, for a long history,*
+
+$$\max\big(s\,2^E,\;g(M)\big)\;\le\;A\;\le\;s\,2^E+(1-s)\,g(M).$$
+
+*Proof.* The group's state is $s$ times the state with no outside copy plus $1-s$ times the state with a perfect one. The best chance of a mixture is at most the mixture of the best chances, which gives the right side. Using the measurement that is best for the first part gives $s\,2^E$. Reading the entry gives $g(M)$, since a copy of any strength leaves the odds of each entry unchanged. $\blacksquare$
+
+Several faint copies multiply their overlaps. So each one lowers the count from $2^E$ to $2^{E-\log_2(1/s)}$, which costs $\log_2(1/s)$ units of entanglement. A speck of light whose states for two entries overlap by one half costs exactly one unit. That goes on until only $g(M)$ is left.
+
+::: {.fig data-fig="leak" data-cap="**Figure 3. Time leaks away.** A record of 20 units and a history of a billion moments. Each escaping copy has overlap one half. The curve is $s\,2^E$ until it meets the floor $g(M)\approx38$. The true value is never more than twice the curve."}
+:::
+
 ## What it means
 
 **Time is shared, in this model.** One observer in a universe otherwise made of matter has a time of its own. Put a second, larger observer beside it, whose records it cannot read, and that time is gone. It has not been destroyed. It is held by the two of them together.
 
-**This corrects a reading of the earlier paper.** *An Observer's Time* said that time belongs to the observer. That holds when there is one. With several, time belongs to the group that holds the majority of the records.
+**This corrects a reading of the earlier paper.** *An Observer's Time* said that time belongs to the observer. That holds when there is one. With several, time belongs to the group that holds the majority of the records, counting only what nobody else has a copy of.
 
-**What it says about the theory.** The model does not support a fully private world for each of us. An observer cut off from all other records would have no time, unless it held most of them. It does support the other half of the idea, that a common reality comes from comparing records. Here comparing is what makes time readable at all.
+**What it says about the theory.** The model does not support a fully private world for each of us. An observer cut off from all other records would have no time, unless it held most of them and no copies were out of its reach. It does support the other half of the idea, that a common reality comes from comparing records. Here comparing is what makes time readable at all.
 
-**Why we would not notice.** Everyday records are public. Light, air and memory spread the same facts widely, so each of us can read a great many records besides our own. In the model, reading a record puts it on your side of the split. We have not modelled how records overlap in the real world.
+**A mistake in the first version.** The first version of this paper said that we would not notice any of this, because everyday records are public and reading one puts it on your side. Theorem 5 shows that this is wrong. Reading a public record gives you a copy. Others still hold theirs, so the record counts for almost nothing.
+
+**Why we do notice time.** In this model every entry of the record has the same odds in every moment. Only the hidden pattern of the numbers $w$ changes. Real records are not like that. They have dates in them. If each moment writes its own entry, anyone with a copy can read the date, all copies agree, and no entanglement has to be kept together. So there are two kinds of time here. One is written down, public and easy to share. The other lies only in the pattern as a whole, and it is lost as soon as one copy goes missing. The theorems are about the second kind.
 
 ## Tests
 
@@ -135,29 +172,40 @@ The proof of Theorem 2 needs a large group, and the ceiling depends on the large
 
 At $d_G=2048$ the measurements reach only 94% of the formula. That is expected, because the history was then only four times longer than the record.
 
+**Round three, on shared records. Three passed and one failed as written.**
+
+| Test | Result | What happened |
+|:---|:---|:----------|
+| **Fully shared:** is the count within 5% of $g(M)$ for three kinds of record with 1,024 entries, and for smaller even ones? | **Failed** | Within 1.3% at 1,024 entries and 2.2% at 256. At 64 entries it was 7.7% too low, because there single entries still matter. |
+| **Partly shared:** does a shared part of 16 entries change the values by less than 5%? | **Passed** | 0.1% for the low value and 3.7% for the high one. |
+| **Talking:** do two holders of one record get the full joint count? | **Passed** | 63.0543 both ways. |
+| **A faint copy:** do the counts respect Theorem 7 for $s=0.5$, $0.1$ and $0.02$? | **Passed** | 33.3, 11.5 and 11.3, all between the two bounds. |
+
 ## What is new and what is not
 
 The model is due to Harlow, Usatyuk and Zhao [@1]. They also discuss two observers of different size, and argue that a large one may treat a small one as matter with only tiny errors.
 
 The step at one half is not new as mathematics. Page showed that the smaller part of a random state carries almost no information about the whole [@5]. Blume-Kohout and Zurek showed that when an environment is in a random state, an observer learns almost nothing until about half of it is captured [@6]. The size of the largest singular value is also standard [@3].
 
-What this paper adds is the count of moments for each group, with the exact form of the step, the value four for two equal observers, the rule for uneven records, the ceiling on talking, and the application to time in a closed universe. We found no earlier statement of these in several searches. Other recent papers treat more than one observer or clock in a closed universe [@7; @8], but as far as we could read them they do not count what each can tell. We could read some of them only in part.
+That a copy in the surroundings destroys interference is the core of the theory of decoherence, and that many copies make a fact public is Zurek's quantum Darwinism [@6].
+
+What this paper adds is the count of moments for each group, with the exact form of the step, the value four for two equal observers, the rule for uneven records, the ceiling on talking, the rules for shared records and faint copies, and the application to time in a closed universe. We found no earlier statement of these in several searches. Other recent papers treat more than one observer or clock in a closed universe [@7; @8], but as far as we could read them they do not count what each can tell. We could read some of them only in part.
 
 ## Limits
 
 - **It is a toy model.** Gravity is replaced by a random matrix. No one knows whether our universe is closed, or whether the counting argument behind the model is right.
-- **The records are independent.** Real observers share many facts. Partly shared records are the natural next step, and could change the picture for small groups.
+- **The records carry no dates.** Their odds are the same in every moment. Ordinary clocks and diaries work in another way, as Section 6 explains.
 - **There is a rival rule.** Abdalla, Antonini, Iliesiu and Levine include the observer in a different way [@2]. The counts could be different there.
 - **"Moment" has a narrow meaning:** a state that can be told apart from others. It says nothing about how time feels.
 - **It has not been peer reviewed.**
 
 ## Conclusion
 
-In a simple model of a closed universe, no observer has time alone unless it holds most of the records. Two equals can each tell about four moments apart, and together they can tell apart as many as they could ever need. The universe keeps its time in what its observers know together.
+In a simple model of a closed universe, no observer has time alone unless it holds most of the records, with no copies elsewhere. Two equals can each tell about four moments apart, and together they can tell apart as many as they could ever need. The universe keeps its time in what its observers know together.
 
 ## Methods {.unnumbered}
 
-The low value uses the measurement built from the top eigenvectors, made complete. The high value uses the smallest of 60 operators that lie above every state. "Linear" weights are proportional to the entry number and "thermal" weights fall exponentially. In the uneven tests the rest has 8 records. Each value comes from one random history of 4,096 or 8,192 moments, except the two-moment test, which averages 200. The second round first stopped for lack of memory before giving any result. Its largest case was then run in single precision, with the rules unchanged. Everything can be reproduced with [`tests.py`](tests.py) (about a minute) and [`round_two.py`](round_two.py) (about seven minutes).
+The low value uses the measurement built from the top eigenvectors, made complete. The high value uses the smallest of 60 operators that lie above every state. "Linear" weights are proportional to the entry number and "thermal" weights fall exponentially. In the uneven tests the rest has 8 records. Each value comes from one random history of 4,096 or 8,192 moments, except the two-moment test, which averages 200. The second round first stopped for lack of memory before giving any result. Its largest case was then run in single precision, with the rules unchanged. Everything can be reproduced with [`tests.py`](tests.py) (about a minute), [`round_two.py`](round_two.py) (about seven minutes) and [`shared.py`](shared.py) (half a minute).
 
 ## References {.unnumbered}
 
@@ -170,4 +218,5 @@ The low value uses the measurement built from the top eigenvectors, made complet
 6. Blume-Kohout, R., & Zurek, W. H. (2006). Quantum Darwinism: Entanglement, branches, and the emergent classicality of redundantly stored quantum information. *Physical Review A*, 73, 062310. [arXiv:quant-ph/0505031](https://arxiv.org/abs/quant-ph/0505031)
 7. Wei, Z. (2025). Observers and timekeepers: From the Page-Wootters mechanism to the gravitational path integral. [arXiv:2506.21489](https://arxiv.org/abs/2506.21489)
 8. Higginbotham, K. (2025). Helping observers in closed universes reach their full potential. [arXiv:2512.17993](https://arxiv.org/abs/2512.17993)
+9. Gregoratti, M., & Werner, R. F. (2003). Quantum lost and found. *Journal of Modern Optics*, 50, 915–933. [arXiv:quant-ph/0209025](https://arxiv.org/abs/quant-ph/0209025)
 :::

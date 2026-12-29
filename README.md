@@ -43,7 +43,7 @@ python3 code/null_comparison.py           # baseline for unrelated sources
 python3 code/build_paper.py --pdf         # rebuild the paper; needs pandoc, Playwright and Chrome
 python3 code/build_papers.py --pdf        # rebuild the shorter papers
 python3 papers/what-time-costs/tests.py   # its first tests; also needs cvxpy, about 2.5 minutes
-python3 papers/time-needs-a-majority/tests.py      # what several observers can tell alone and together, about 1 minute; round_two.py takes 7
+python3 papers/time-needs-a-majority/tests.py      # what several observers can tell alone and together, about 1 minute; round_two.py takes 7, shared.py half a minute
 python3 papers/an-observers-time/tests.py          # moments an observer can tell apart in a closed universe, seconds; round_two.py takes 1.5 minutes
 python3 papers/entanglement-energy-time/tests.py  # search for cheaper histories; also needs jax, about 2 minutes
 python3 papers/entanglement-energy-time/check.py  # checks of the proof, about 1 minute
