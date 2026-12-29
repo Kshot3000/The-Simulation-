@@ -21,7 +21,7 @@ You live in a simulation, and you are running it. Not on an alien computer: in y
 | 4. A complete universe can still be written partly by the choices inside it | Philosophical position |
 | 5. Something beyond the brain may do the experiencing | Open; not favored by current evidence |
 
-Twenty-one tests with pass rules fixed in advance gave six passes, thirteen failures and two unresolved results. The theory was revised to fit. The proposal that space and time both end where entanglement ends went against the evidence twice and is no longer held as stated. A corrected version, that neither can outlast a system's entanglement with everything else, is proven inside a simple model in [What Time Costs](papers/what-time-costs/what-time-costs.pdf). The theory is not proven. The paper lists what would refute each claim. It has not been peer reviewed.
+Forty tests with pass rules fixed in advance gave sixteen passes, twenty-two failures and two unresolved results. Nineteen of them pushed the first six passes into harder settings. The theory was revised to fit. The proposal that space and time both end where entanglement ends went against the evidence twice and is no longer held as stated. A corrected version, that neither can outlast a system's entanglement with everything else, is proven inside a simple model in [What Time Costs](papers/what-time-costs/what-time-costs.pdf). The theory is not proven. The paper lists what would refute each claim. It has not been peer reviewed.
 
 ## Run it yourself
 
@@ -36,6 +36,9 @@ python3 code/black_hole_entanglement.py   # entanglement inside a black hole (ab
 python3 code/black_hole_follow_up.py      # checks made after seeing that result
 python3 code/mind_tests.py                # consciousness and meaning: exact results and tests
 python3 code/mind_followups.py            # why those tests failed; takes a few minutes
+python3 code/harder_tests.py              # the six passed tests, made harder; needs luxpy, a few minutes
+python3 code/harder_followups.py          # five predictions drawn from the failures
+python3 code/harder_exploration.py        # the runs that suggested them
 python3 code/null_comparison.py           # baseline for unrelated sources
 python3 code/build_paper.py --pdf         # rebuild the paper; needs pandoc, Playwright and Chrome
 python3 code/build_papers.py --pdf        # rebuild the shorter papers
@@ -46,7 +49,7 @@ Edit the paper in `paper/paper.md`, then rebuild.
 
 ## Reference check
 
-References 3, 4, 8, 11, 12, 14, 17, 18, 19, 22, 23, 29 to 34, 41 to 46, 49 to 56, 58, 59, 61 to 64 and 67 to 70 were matched against online records while the paper was being written. The others were cited from memory, and their details should be checked before the paper is submitted anywhere.
+References 3, 4, 8, 11, 12, 14, 17, 18, 19, 22, 23, 29 to 34, 41 to 46, 49 to 56, 58, 59, 61 to 64 67 to 70, 72, 74, 76 and 77 were matched against online records while the paper was being written. The others were cited from memory, and their details should be checked before the paper is submitted anywhere.
 
 ## Credits
 

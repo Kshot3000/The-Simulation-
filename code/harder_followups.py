@@ -110,4 +110,4 @@ def n5(n=40):
 if __name__ == "__main__":
     for k in sys.argv[1:] or ("n1", "n2", "n3", "n4", "n5"):
         d, ok = globals()[k](); d = dict(verdict="PASS" if ok else "FAIL", **d); print(k.upper(), json.dumps(d), flush=True)
-        (H.OUT / f"harder_{k}.json").write_text(json.dumps(d, indent=1))
+        p = H.OUT / "harder.json"; o = json.loads(p.read_text()); o.setdefault("followups", {})[k.upper()] = d; p.write_text(json.dumps(o, indent=1))

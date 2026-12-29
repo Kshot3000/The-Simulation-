@@ -815,6 +815,66 @@
     }
   };
 
+  /* Does a choice last in a world with chance? (curves exact, histories simulated) */
+  FIGS.fade = {
+    label: "Two worlds with accidents. In each, one history starts all dark and one all light. Where cells only copy themselves the two histories dissolve into the same noise. Where neighbors vote, they stay apart.",
+    height: W => W < 450 ? 470 : 500,
+    init(f) {
+      f.k = STILL ? 400 : 0; f.go = null;
+      let x = 7; const rnd = () => (x = (x * 1103515245 + 12345) % 2147483648) / 2147483648;
+      f.h = [0, 1].map(v => [0, 1].map(s => {
+        let a = Array(10).fill(s); const rows = [a];
+        for (let t = 1; t <= 400; t++) { a = a.map((q, i) => { const n = v ? +(a[(i + 9) % 10] + q + a[(i + 1) % 10] > 1) : q; return rnd() < .01 ? 1 - n : n; }); rows.push(a); }
+        return rows;
+      }));
+      f.sl = f.slider("Rows", 0, 400, 4, f.k, (v, u) => { f.k = v; if (u) f.go = null; });
+      f.button("Replay", () => { f.go = 0; });
+    },
+    enter(f) { f.go = -.6; }, live: f => f.go !== null,
+    draw(f, dt) {
+      if (f.go !== null) { f.go += dt; const p = clamp(f.go / 8, 0, 1); f.sl.set(Math.round(p * 100) * 4); if (p >= 1) f.go = null; }
+      const g = f.g, D = window.HARDER, gap = 22, pw = (f.W - gap) / 2, T = 26, ph = f.H * .52 - T, rh = ph / 101, cw = (pw - 10) / 20;
+      ["Each cell copies itself", "Neighbors vote"].forEach((n, v) => {
+        const x0 = v * (pw + gap); f.text(n, x0, 16, { color: C.ink, bold: true });
+        for (let s = 0; s < 2; s++) for (let r = 0; r <= f.k / 4; r++) f.h[v][s][r * 4].forEach((q, i) => {
+          g.fillStyle = q ? C.gold : C.blue; g.fillRect(x0 + s * (10 * cw + 10) + i * cw, T + r * rh, cw + .3, rh + .3); });
+      });
+      const L = 34, R = f.W - 10, top = f.H * .52 + 40, B = f.H - 40, X = r => lerp(L, R, r / 400), Y = m => lerp(B, top, m);
+      f.text("Can you still tell which start it had?", 0, top - 16, { color: C.ink });
+      [0, 1].forEach(v => { line(g, L, Y(v), R, Y(v), C.line, 1); f.text(v ? "yes" : "no", L - 6, Y(v) + 4, { align: "right" }); });
+      [0, 200, 400].forEach(r => f.text("" + r, X(r), B + 17, { align: r === 400 ? "right" : r ? "center" : "left" })); f.text("rows", (L + R) / 2, B + 34, { align: "center" });
+      const at = q => { const i = Math.min(39, Math.floor(f.k / 10)); return lerp(q[i], q[i + 1], f.k / 10 - i); };
+      [[D.copy, C.muted], [D.vote, C.gold]].forEach(([q, c]) => {
+        g.beginPath(); q.forEach((m, i) => { if (i * 10 <= f.k) g.lineTo(X(i * 10), Y(m)); }); g.lineTo(X(f.k), Y(at(q))); g.strokeStyle = c; g.lineWidth = 2.5; g.stroke(); dot(g, X(f.k), Y(at(q)), 5, c); });
+      if (f.k > 150) { f.text("voting", X(110), Y(.97) + 22, { color: C.ink }); f.text("copying", X(125), Y(.34), { color: C.ink }); }
+      f.say("Row " + f.k + ". Mark of the start: " + at(D.copy).toFixed(2) + " with copying, " + at(D.vote).toFixed(2) + " with voting.");
+    }
+  };
+
+  /* Fewer places to hide with every new light (computed data) */
+  FIGS.looks = {
+    label: "The share of real surfaces that could have a hidden twin falls from 90 percent under one light to 27 percent under ten.",
+    height: W => Math.min(W * .7, 360),
+    init(f) {
+      f.k = STILL ? 10 : 1; f.go = null;
+      f.sl = f.slider("Lights used", 1, 10, 1, f.k, (v, u) => { f.k = v; if (u) f.go = null; });
+      f.button("Replay", () => { f.go = 0; });
+    },
+    enter(f) { f.go = -.6; }, live: f => f.go !== null,
+    draw(f, dt) {
+      if (f.go !== null) { f.go += dt; f.sl.set(clamp(1 + Math.floor(f.go / .6), 1, 10)); if (f.go > 6) f.go = null; }
+      const g = f.g, D = window.HARDER.looks, L = 44, R = f.W - 4, T = 22, B = f.H - 42, w = (R - L) / 10, Y = v => lerp(B, T, v);
+      [0, .5, 1].forEach(v => { line(g, L, Y(v), R, Y(v), C.line, 1); f.text(v * 100 + "%", L - 8, Y(v) + 4, { align: "right" }); });
+      D.forEach(([n, v], i) => {
+        const on = n <= f.k; g.fillStyle = on ? (n === f.k ? C.gold : C.blue) : C.panel; g.fillRect(L + i * w + 3, Y(v), w - 6, B - Y(v));
+        if (n === f.k) f.text(Math.round(v * 100) + "%", L + (i + .5) * w, Y(v) - 7, { align: "center", color: C.ink, bold: true });
+        f.text("" + n, L + (i + .5) * w, B + 17, { align: "center" });
+      });
+      f.text("different lights the surface is seen under", (L + R) / 2, B + 35, { align: "center" });
+      f.say("Under " + f.k + (f.k > 1 ? " lights" : " light") + ", " + Math.round(D[f.k - 1][1] * 100) + "% of surfaces could still have a twin nobody could tell apart.");
+    }
+  };
+
   function boot() {
     readColors(); document.querySelectorAll("[data-fig]").forEach(mount); kick();
     let to; addEventListener("resize", () => { clearTimeout(to); to = setTimeout(() => { all.forEach(f => { if (f.host.clientWidth !== f.W) size(f); }); kick(); }, 120); });
