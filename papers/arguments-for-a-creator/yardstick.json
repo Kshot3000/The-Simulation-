@@ -1,0 +1,49 @@
+{
+ "scores": {
+  "laws that allow life": "XAPAP",
+  "laws that are orderly and mathematical": "APAAP",
+  "a beginning in a highly ordered state": "XASAA",
+  "life got started": "AAPAP",
+  "conscious, reasoning, moral minds": "AAAAP",
+  "extras: perfect eclipses, little dark energy": "AASAA",
+  "suffering, waste, a hidden creator": "PPPAS"
+ },
+ "results": {
+  "creator, nothing more": {
+   "creation_middle": 0.0793,
+   "span90": [
+    0.0063,
+    0.5266
+   ],
+   "average": {
+    "chance": 0.0,
+    "law": 0.7543,
+    "worlds": 0.0993,
+    "creator": 0.1464
+   },
+   "against_chance_only": [
+    0.99946,
+    0.999999,
+    1.0
+   ]
+  },
+  "creator who cares": {
+   "creation_middle": 0.5518,
+   "span90": [
+    0.1056,
+    0.9231
+   ],
+   "average": {
+    "chance": 0.0,
+    "law": 0.4174,
+    "worlds": 0.0462,
+    "caring creator": 0.5364
+   },
+   "against_chance_only": [
+    0.999966,
+    1.0,
+    1.0
+   ]
+  }
+ }
+}
