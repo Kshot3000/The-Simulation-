@@ -20,7 +20,7 @@ You live in a simulation, and you are running it. Not on an alien computer: in y
 | 4. A complete universe can still be written partly by the choices inside it | Philosophical position |
 | 5. Something beyond the brain may do the experiencing | Open; not favored by current evidence |
 
-Six tests with pass rules fixed in advance gave three passes and three failures, and one of the passes was later judged unresolved. The theory was revised to fit. A second round of five tests on private worlds gave one pass and four failures: nobody can experience all of reality, but what we experience is still about something real. The theory is not proven. The paper lists what would refute each claim. It has not been peer reviewed.
+Six tests with pass rules fixed in advance gave three passes and three failures, and one of the passes was later judged unresolved. The theory was revised to fit. A second round of five tests on private worlds gave one pass and four failures: nobody can experience all of reality, but what we experience is still about something real. A third round of five tests on the fourth dimension gave three passes and two failures: time is a fourth dimension, there is no fourth large dimension of space, and space and time did not end together where entanglement ends. The theory is not proven. The paper lists what would refute each claim. It has not been peer reviewed.
 
 ## Run it yourself
 
@@ -30,6 +30,7 @@ python3 code/black_hole_clocks.py         # what hovering and falling observers 
 python3 code/exact_results.py             # exact results 1 to 4
 python3 code/tests.py                     # the six tests
 python3 code/private_worlds.py            # is each of us in a private world? needs luxpy, numpy below 2.4
+python3 code/fourth_dimension.py          # is there a fourth dimension? takes a few minutes
 python3 code/null_comparison.py           # baseline for unrelated sources
 python3 code/build_paper.py --pdf         # rebuild the paper; needs pandoc, Playwright and Chrome
 ```
@@ -38,7 +39,7 @@ Edit the paper in `paper/paper.md`, then rebuild.
 
 ## Reference check
 
-References 3, 4, 8, 11, 12, 14, 17, 18, 19, 22, 23, 29 to 34 and 41 to 46 were matched against online records while the paper was being written. The others were cited from memory, and their details should be checked before the paper is submitted anywhere.
+References 3, 4, 8, 11, 12, 14, 17, 18, 19, 22, 23, 29 to 34, 41 to 46, 49 to 56 and 58 were matched against online records while the paper was being written. The others were cited from memory, and their details should be checked before the paper is submitted anywhere.
 
 ## Credits
 

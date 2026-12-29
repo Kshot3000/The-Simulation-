@@ -44,6 +44,12 @@ best-tested theories in physics, so D1 was expected to pass and D5 to fail. The
 continuum formula behind D3 is a known result (Saravani, Aslanbeigi & Kempf
 2016; Kempf 2021), so D3 tests whether it survives a lattice, noise and
 shuffling. D2 and D4 were not known in advance.
+
+Changes after the first run (the rules above and all verdicts are untouched):
+ * The check of exact result A used the wrong invariant (K t^2 - x^2, which
+   fails at K = 0). The right one is t^2 - K x^2. Fixed.
+ * follow_up_d4 was added after seeing D4 fail, to ask whether the failure
+   depends on arbitrary choices, and whether entanglement was really gone.
 """
 import json, pathlib
 import numpy as np
@@ -59,14 +65,14 @@ L, EPS, BOX, EVENTS = 128, 2.0, 16, 60
 def exact():
     rng = np.random.default_rng(41); out = {}
     # A. Boosts with constant K close into a group and compose with
-    #    w = (u+v)/(1+Kuv); they preserve K t^2 - x^2 and nothing simpler.
+    #    w = (u+v)/(1+Kuv); they preserve t^2 - K x^2 (at K = 0, time alone).
     B = lambda v, K: np.array([[1, -v], [-K * v, 1]]) / np.sqrt(1 - K * v * v)      # acts on (x, t)
     err = 0
     for K in (0, .3, 1.):
         for _ in range(200):
             u, v = rng.uniform(-.9, .9, 2); w = (u + v) / (1 + K * u * v)
             err = max(err, np.abs(B(u, K) @ B(v, K) - B(w, K)).max())
-            g = np.diag([-1., K]); err = max(err, np.abs(B(v, K).T @ g @ B(v, K) - g).max())
+            g = np.diag([-K, 1.]); err = max(err, np.abs(B(v, K).T @ g @ B(v, K) - g).max())
     out["A_group_and_interval_error"] = float(err)
     # B. The table of intervals alone fixes the number of space and time directions.
     ok, frame = 0, 0
@@ -213,6 +219,45 @@ def d4(n=20):
         bool(s and t and .5 <= s / t <= 2)
 
 
+def follow_up_d4(rows, n=20):
+    global EPS, EVENTS
+    out = {}
+    def end(rs, k, c=.5):
+        for a, b in zip(rs, rs[1:]):
+            if a[k] >= c > b[k]: return round(float(np.exp(np.interp(a[k] - c, [0, a[k] - b[k]], np.log([a[0], b[0]])))), 3)
+    # 1. other cut-offs for "ended"
+    out["ends_by_cutoff"] = {str(c): dict(space=end(rows[1:], 1, c), time=end(rows[1:], 2, c)) for c in (.3, .4, .5, .6, .7)}
+    # 2. other clock sharpness and number of events
+    keep, var = (EPS, EVENTS), {}
+    for e, m in ((1.5, 60), (3., 60), (2., 120)):
+        EPS, EVENTS = e, m; rs = []
+        for T in np.geomspace(.2, 5, 11):
+            W = correlations(T); g = np.random.default_rng(45)
+            rs.append([T, *np.array([scores(*events(g, W)) for _ in range(n)]).mean(0)])
+        var[f"sharpness {e}, {m} events"] = dict(space=end(rs, 1), time=end(rs, 2))
+    EPS, EVENTS = keep; out["ends_by_setup"] = var
+    # 3. Above this temperature the whole field provably has no entanglement between any of its
+    #    sites: its covariance is at least that of a product of equally squeezed single sites,
+    #    which needs coth(w/2T) >= w/2T for every mode, w <= sqrt(12).
+    x = 1.1996786402577338                               # coth x = x
+    T0 = np.sqrt(12) / (2 * x); w = np.linspace(1e-6, np.sqrt(12), 100001); c = 1 / np.tanh(w / (2 * T0 * (1 + 1e-9))); s = 2 * T0
+    assert (w * c >= s * (1 - 1e-6)).all() and (c / w >= (1 - 1e-6) / s).all()
+    W = correlations(T0 * 1.001); g = np.random.default_rng(46)
+    q = np.array([scores(*events(g, W)) for _ in range(100)])
+    # 4. A reader who allows for heat (equal-time W ~ T/(4 pi r)) and looks at one moment
+    a = []
+    for _ in range(100):
+        X, S = events(g, W, flat=True); a.append(np.mean([r2(X[:, i], gram(S * S)[1][:, -3:]) for i in (1, 2, 3)]))
+    # 5. chance level: right numbers, wrong pairs
+    z = []
+    for _ in range(100):
+        X, S = events(g, W); iu = np.triu_indices(len(S), 1); R = np.zeros_like(S); R[iu] = g.permutation(S[iu]); z.append(scores(X, R + R.T))
+    out["no_entanglement_above"] = float(T0)
+    out["there"] = dict(space=float(q[:, 0].mean()), time=float(q[:, 1].mean()), space_if_heat_allowed_for=float(np.mean(a)),
+                        chance_space=float(np.mean(z, 0)[0]), chance_time=float(np.mean(z, 0)[1]))
+    return out
+
+
 # ---------- D5 ----------
 def orbit(n, nudge=.01, orbits=100):
     """Circular orbit at r = 1 under force 1/r^(n-1), pushed 1% sideways-slow."""
@@ -243,4 +288,13 @@ if __name__ == "__main__":
     W0 = correlations()
     for k, f in dict(D1=d1, D2=d2, D3=lambda: d3(W0), D4=d4, D5=d5).items():
         d, ok = f(); res[k] = dict(verdict="PASS" if ok else "FAIL", **d); print(k, json.dumps(res[k]), flush=True)
+    res["D4"]["follow_up"] = follow_up_d4(res["D4"]["rows"]); print(json.dumps(res["D4"]["follow_up"], indent=1))
+    # frames for the web figure: one set of events in one space direction and time, read at each temperature
+    rng = np.random.default_rng(47); X = np.array([(t, x, 0, 0) for t in range(0, 17, 2) for x in range(0, 17, 2)]); fr = []
+    for T in (0., .1, .2, .35, .5, .8, 1.2, 1.44, 2., 3., 5.):
+        W = correlations(T); d = np.abs(X[:, None] - X[None]); S = np.real(1 / (4 * np.pi ** 2 * W[d[..., 0], d[..., 1], 0, 0])); np.fill_diagonal(S, 0)
+        w, v = gram(S); P = np.c_[v[:, -1] * np.sqrt(max(w[-1], 0)), v[:, 0] * np.sqrt(max(-w[0], 0))]
+        for j, y in ((0, X[:, 1]), (1, X[:, 0])): P[:, j] *= np.sign(P[:, j] @ (y - y.mean())) or 1
+        fr.append(dict(T=T, x=np.round(P, 2).tolist()))
+    (OUT / "fourth.js").write_text("window.FOURTH=" + json.dumps(dict(frames=fr, rows=[[round(z, 4) for z in r] for r in res["D4"]["rows"]], T0=round(res["D4"]["follow_up"]["no_entanglement_above"], 3)), separators=(",", ":")) + ";\n")
     (OUT / "fourth.json").write_text(json.dumps(res, indent=1))

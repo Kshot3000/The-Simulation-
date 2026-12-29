@@ -439,6 +439,70 @@
     }
   };
 
+  /* Boost: motion trades time for space (exact) */
+  FIGS.boost = {
+    label: "Events on a map of space and time. As the observer's speed changes, the events slide along curves. The time and distance between two of them change and the interval stays the same.",
+    height: W => Math.min(W * .9, 470),
+    init(f) {
+      f.v = STILL ? -.4 : 0; f.auto = !STILL;
+      f.sl = f.slider("Observer's speed", -80, 80, 1, f.v * 100, (q, u) => { f.v = q / 100; if (u) f.auto = false; }, q => Math.abs(q) + "% of light speed" + (q < 0 ? ", left" : q > 0 ? ", right" : ""));
+      f.button("Let it run", () => { f.auto = true; f.t = Math.asin(f.v / .8) / .7; });
+      f.E = []; for (let i = -2; i <= 2; i++) for (let j = -2; j <= 2; j++) f.E.push([i * .9, j * .9]);
+      f.A = [-.45, -1.3]; f.B = [.75, .9];
+    },
+    live: f => f.auto,
+    draw(f, dt) {
+      if (dt) f.sl.set(Math.round(80 * Math.sin(f.t * .7)));
+      const g = f.g, cx = f.W / 2, cy = f.H / 2, U = f.H / 2 / 3.1, v = f.v, k = 1 / Math.sqrt(1 - v * v);
+      const M = p => [k * (p[0] - v * p[1]), k * (p[1] - v * p[0])], S = q => [cx + q[0] * U, cy - q[1] * U];
+      g.save(); g.beginPath(); g.rect(0, 0, f.W, f.H); g.clip();
+      const seg = (p, q, c, w) => { const a = S(M(p)), b = S(M(q)); line(g, a[0], a[1], b[0], b[1], c, w); };
+      for (let i = -2; i <= 2; i++) { seg([i * .9, -1.8], [i * .9, 1.8], C.line, 1.2); seg([-1.8, i * .9], [1.8, i * .9], C.line, 1.2); }
+      g.setLineDash([5, 5]); line(g, cx - 3.1 * U, cy + 3.1 * U, cx + 3.1 * U, cy - 3.1 * U, C.muted, 1.2); line(g, cx - 3.1 * U, cy - 3.1 * U, cx + 3.1 * U, cy + 3.1 * U, C.muted, 1.2); g.setLineDash([]);
+      f.E.forEach(p => { const q = S(M(p)); dot(g, q[0], q[1], 4, C.blue); });
+      const a = M(f.A), b = M(f.B), p = S(a), q = S(b);
+      line(g, p[0], p[1], q[0], p[1], C.ink, 2); line(g, q[0], p[1], q[0], q[1], C.ink, 2); line(g, p[0], p[1], q[0], q[1], C.gold, 3);
+      dot(g, p[0], p[1], 7, C.gold); dot(g, q[0], q[1], 7, C.gold); g.restore();
+      f.text("time \u2191", 12, 20, { color: C.ink, bold: 1 }); f.text("space \u2192", f.W - 12, f.H - 12, { color: C.ink, bold: 1, align: "right" });
+      const X = Math.abs(b[0] - a[0]), T = b[1] - a[1];
+      f.say("Between the gold events: time " + T.toFixed(2) + ", distance " + X.toFixed(2) + ". Interval, the same for everyone: " + Math.sqrt(T * T - X * X).toFixed(2) + ".");
+    }
+  };
+
+  /* Heating spacetime (computed data) */
+  FIGS.heat = {
+    label: "A square grid of events in space and time, recovered from quantum correlations, shrinks and warps as the field is heated. A chart shows the space reading fading before the time reading.",
+    height: W => W < 450 ? 470 : 540,
+    init(f) {
+      const n = window.FOURTH.frames.length - 1; f.k = 0; f.go = null; f.n = n;
+      const T = q => { const u = q / 100 * n, i = Math.min(n - 1, Math.floor(u)); return lerp(window.FOURTH.frames[i].T, window.FOURTH.frames[i + 1].T, u - i); };
+      f.T = T; f.sl = f.slider("Temperature", 0, 100, 1, STILL ? 50 : 0, (q, u) => { f.k = q; if (u) f.go = null; }, q => T(q).toFixed(2)); f.k = f.sl.get();
+      f.button("Replay", () => { f.go = 0; });
+    },
+    enter(f) { f.go = -1; }, live: f => f.go !== null,
+    draw(f, dt) {
+      if (f.go !== null) { f.go += dt; const p = clamp(f.go / 8, 0, 1); f.k = Math.round(p * 100); f.sl.set(f.k); if (p >= 1) f.go = null; }
+      const D = window.FOURTH, g = f.g, u = f.k / 100 * f.n, i = Math.min(f.n - 1, Math.floor(u)), w = u - i, T = f.T(f.k);
+      const mh = f.H - 190, s = Math.min(f.W - 40, mh - 20) / 18, cx = f.W / 2, cy = mh / 2 + 4;
+      const P = D.frames[i].x.map((p, j) => { const q = D.frames[i + 1].x[j]; return [cx + s * lerp(p[0], q[0], w), cy - s * lerp(p[1], q[1], w)]; });
+      for (let t = 0; t < 9; t++) for (let x = 0; x < 9; x++) {
+        const a = P[t * 9 + x]; if (x < 8) { const b = P[t * 9 + x + 1]; line(g, a[0], a[1], b[0], b[1], C.line, 1.2); }
+        if (t < 8) { const b = P[t * 9 + 9 + x]; line(g, a[0], a[1], b[0], b[1], C.line, 1.2); }
+      }
+      P.forEach((p, j) => dot(g, p[0], p[1], clamp(f.W / 130, 3, 5), mix(C.blue, C.gold, Math.floor(j / 9) / 8)));
+      f.text("time \u2191", 4, 16, { color: C.ink, bold: 1 }); f.text("space \u2192", f.W - 4, mh, { color: C.ink, bold: 1, align: "right" });
+      const L = 40, R = f.W - 12, Y0 = f.H - 40, Y1 = mh + 34, R1 = D.rows.slice(1), lo = Math.log(.1), hi = Math.log(5);
+      const X = t => lerp(L, R, clamp((Math.log(Math.max(t, .1)) - lo) / (hi - lo), 0, 1)), Y = v => lerp(Y0, Y1, v);
+      [0, .5, 1].forEach(v => { line(g, L, Y(v), R, Y(v), C.line, 1); f.text("" + v, L - 8, Y(v) + 4, { align: "right" }); });
+      [.1, .5, 1, 5].forEach(t => f.text("" + t, X(t), Y0 + 17, { align: t === .1 ? "left" : t === 5 ? "right" : "center" })); f.text("temperature", (L + R) / 2, Y0 + 34, { align: "center" });
+      g.setLineDash([5, 5]); line(g, X(D.T0), Y1 - 8, X(D.T0), Y0, C.ink, 1.5); g.setLineDash([]); f.text("no entanglement past here", X(D.T0) + 4, Y1 - 12, { align: f.W < 560 ? "center" : "left" });
+      const at = k => { const r = D.rows; let j = 0; while (j < r.length - 2 && r[j + 1][0] < T) j++; return lerp(r[j][k], r[j + 1][k], clamp((T - r[j][0]) / (r[j + 1][0] - r[j][0]), 0, 1)); };
+      [[1, C.blue], [2, C.gold]].forEach(([k, c]) => { g.beginPath(); g.moveTo(X(.1), Y((R1.find(q => q[0] > .09) || R1[0])[k])); R1.forEach(q => { if (q[0] >= .1) g.lineTo(X(q[0]), Y(q[k])); }); g.strokeStyle = c; g.lineWidth = 2.5; g.stroke(); dot(g, X(T), Y(at(k)), 7, C.paper); dot(g, X(T), Y(at(k)), 5, c); });
+      dot(g, L + 14, Y(.3), 5, C.blue); f.text("space", L + 25, Y(.3) + 4, { color: C.ink }); dot(g, L + 14, Y(.12), 5, C.gold); f.text("time", L + 25, Y(.12) + 4, { color: C.ink });
+      f.say("Space can be read with a score of " + at(1).toFixed(2) + " and time with " + at(2).toFixed(2) + ". 1 is perfect." + (T > D.T0 ? " No entanglement is left between the parts." : ""));
+    }
+  };
+
   /* 7. Moving clocks */
   FIGS.clocks = {
     label: "Two clocks. The traveler's clock runs slower as its speed approaches the speed of light.",
