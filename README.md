@@ -20,15 +20,21 @@ You live in a simulation, and you are running it. Not on an alien computer: in y
 | 4. A complete universe can still be written partly by the choices inside it | Philosophical position |
 | 5. Something beyond the brain may do the experiencing | Open; not favored by current evidence |
 
-Six tests with pass rules fixed in advance gave three passes and three failures, and one of the passes was later judged unresolved. The theory was revised to fit. It is not proven. The paper lists what would refute each claim. It has not been peer reviewed.
+Twenty-one tests with pass rules fixed in advance gave six passes, thirteen failures and two unresolved results. The theory was revised to fit. The proposal that space and time both end where entanglement ends went against the evidence twice and is no longer held as stated. The theory is not proven. The paper lists what would refute each claim. It has not been peer reviewed.
 
 ## Run it yourself
 
 ```sh
 python3 code/space_from_entanglement.py   # the experiment; needs numpy and scipy
 python3 code/black_hole_clocks.py         # what hovering and falling observers see
-python3 code/exact_results.py             # the four exact results
-python3 code/tests.py                     # the six tests
+python3 code/exact_results.py             # exact results 1 to 4
+python3 code/tests.py                     # the first six tests
+python3 code/private_worlds.py            # is each of us in a private world? needs luxpy, numpy below 2.4
+python3 code/fourth_dimension.py          # is there a fourth dimension? takes a few minutes
+python3 code/black_hole_entanglement.py   # entanglement inside a black hole (about 3 minutes)
+python3 code/black_hole_follow_up.py      # checks made after seeing that result
+python3 code/mind_tests.py                # consciousness and meaning: exact results and tests
+python3 code/mind_followups.py            # why those tests failed; takes a few minutes
 python3 code/null_comparison.py           # baseline for unrelated sources
 python3 code/build_paper.py --pdf         # rebuild the paper; needs pandoc, Playwright and Chrome
 ```
@@ -37,7 +43,7 @@ Edit the paper in `paper/paper.md`, then rebuild.
 
 ## Reference check
 
-References 3, 4, 8, 11, 12, 14, 17, 18, 19, 22, 23 and 29 to 34 were matched against online records while the paper was being written. The others were cited from memory, and their details should be checked before the paper is submitted anywhere.
+References 3, 4, 8, 11, 12, 14, 17, 18, 19, 22, 23, 29 to 34, 41 to 46, 49 to 56, 58, 59, 61 to 64 and 67 to 70 were matched against online records while the paper was being written. The others were cited from memory, and their details should be checked before the paper is submitted anywhere.
 
 ## Credits
 
