@@ -26,6 +26,27 @@
     }
   };
 
+  FIGS.many = {
+    label: "A resting state in the middle with moments around it. A gold dot visits each in turn. A bar compares the proven least price with the price of this history.",
+    height: W => Math.min(W * .86, 430),
+    init(f) { f.k = 5; f.slider("Distinct moments", 2, 12, 1, 5, v => { f.k = v; f.t = 0; }, v => String(v)); },
+    draw(f) {
+      const g = f.g, k = f.k, cy = (f.H - 62) / 2, cx = f.W / 2, R = Math.min(cy - 16, f.W * .4), lo = COST.floor[k - 2], hi = COST.star[k - 2];
+      const at = i => { const a = -Math.PI / 2 + i * 2 * Math.PI / k; return [cx + R * Math.cos(a), cy + R * Math.sin(a)]; };
+      const move = .7, rest = 1.1, per = 2 * move + rest, legs = 2 * move + (k - 2) * per + rest, t = STILL ? move + rest * .5 : f.t % (legs + 1);
+      let i = 0, u = 1;                                                  // u = 1 at a moment, 0 at rest in the middle
+      if (t < move) u = 1 - t / move;
+      else { const v = t - move, j = Math.min(k - 2, Math.floor(v / per)), w = v - j * per; i = j + 1; u = w < rest ? 0 : w < rest + move ? (w - rest) / move : i === k - 1 ? 1 : 1 - (w - rest - move) / move; }
+      for (let j = 0; j < k; j++) line(g, cx, cy, ...at(j), C.line, 2);
+      dot(g, cx, cy, 20, C.panel); for (let j = 0; j < k; j++) dot(g, ...at(j), 8, C.blue);
+      const p = at(i); dot(g, cx + (p[0] - cx) * u, cy + (p[1] - cy) * u, 7, C.gold);
+      const y = f.H - 22, m = COST.star[10], fmt = v => v < 10 ? v.toFixed(1) : v.toFixed(0);
+      f.text("price: entanglement squared × energy spread × time", 0, y - 8, { color: C.ink });
+      g.fillStyle = C.panel; g.fillRect(0, y, f.W, 14); g.globalAlpha = .4; g.fillStyle = C.blue; g.fillRect(0, y, f.W * hi / m, 14); g.globalAlpha = 1; g.fillRect(0, y, f.W * lo / m, 14);
+      f.say(k === 2 ? "Two moments: price 1.1, exactly." : k + " moments: no history costs less than " + fmt(lo) + ", and this one costs " + fmt(hi) + ". Two moments cost 1.1.");
+    }
+  };
+
   FIGS.price = {
     label: "Least entanglement against energy spread times time. The curve falls steadily. Dots from a numerical search lie on or just above it, and nothing lies below.",
     height: W => Math.min(W * .74, 400),
