@@ -1,0 +1,367 @@
+/* Figures for "The Inner Simulation". No libraries. Each <div data-fig="name">
+   becomes a canvas with controls. Figures run only while on screen, and hold
+   still for readers who ask for reduced motion or who print the page. */
+(function () {
+  "use strict";
+  const STILL = /[?&]still/.test(location.search) ||
+    (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches);
+  const TAU = Math.PI * 2;
+  const clamp = (x, a, b) => Math.min(b, Math.max(a, x));
+  const lerp = (a, b, t) => a + (b - a) * t;
+  const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+  const all = [];
+  let C = {};
+  function readColors() {
+    const s = getComputedStyle(document.documentElement);
+    for (const k of ["paper", "panel", "ink", "muted", "line", "blue", "gold"])
+      C[k] = s.getPropertyValue("--" + k).trim();
+  }
+  function rgb(h) { h = h.replace("#", ""); return [0, 2, 4].map(i => parseInt(h.substr(i, 2), 16)); }
+  function mix(a, b, t) { a = rgb(a); b = rgb(b); return "rgb(" + a.map((v, i) => Math.round(lerp(v, b[i], t))).join(",") + ")"; }
+  function el(tag, props, kids) {
+    const e = Object.assign(document.createElement(tag), props || {});
+    (kids || []).forEach(k => e.append(k)); return e;
+  }
+
+  const FIGS = {};
+  function mount(host) {
+    const def = FIGS[host.dataset.fig]; if (!def) return;
+    host.textContent = "";
+    const cv = el("canvas"); cv.setAttribute("role", "img"); cv.setAttribute("aria-label", def.label);
+    const bar = el("div", { className: "controls" });
+    const out = el("p", { className: "readout" }); out.setAttribute("aria-live", "off");
+    host.append(cv, out, bar);
+    const f = { host, cv, g: cv.getContext("2d"), bar, out, s: {}, W: 0, H: 0, t: 0, seen: false, on: false, dirty: true,
+      say(x) {  if (x !== this._m) { this._m = x; out.textContent = x; } },
+      slider(label, min, max, step, val, fn, fmt) {
+        const inp = el("input", { type: "range", min, max, step, value: val });
+        const v = el("output"); const show = () => v.textContent = fmt ? fmt(+inp.value) : inp.value;
+        inp.addEventListener("input", () => { show(); fn(+inp.value, true); f.dirty = true; kick(); });
+        show(); bar.append(el("label", {}, [el("span", { textContent: label }), inp, v]));
+        return { set(x) { inp.value = x; show(); fn(+inp.value, false); f.dirty = true; }, get: () => +inp.value };
+      },
+      button(text, fn) {
+        const b = el("button", { type: "button", textContent: text });
+        b.addEventListener("click", () => { fn(b); f.dirty = true; kick(); }); bar.append(b); return b;
+      },
+      text(s, x, y, o) {
+        o = o || {}; const g = this.g;
+        g.font = (o.bold ? "700 " : "400 ") + (o.size || 13) + "px 'Instrument Sans', sans-serif";
+        g.fillStyle = o.color || C.muted; g.textAlign = o.align || "left"; g.textBaseline = o.base || "alphabetic";
+        g.fillText(s, x, y);
+      } };
+    f.def = def; def.init(f); all.push(f); size(f);
+    if (window.IntersectionObserver) new IntersectionObserver(es => es.forEach(e => {
+      f.on = e.isIntersecting;
+      if (f.on && !f.seen) { f.seen = true; if (def.enter && !STILL) def.enter(f); }
+      f.dirty = true; kick();
+    }), { rootMargin: "0px" }).observe(cv); else f.on = f.seen = true;
+  }
+  function size(f) {
+    const W = f.host.clientWidth; if (!W) return;
+    const H = Math.round(f.def.height(W)), d = Math.min(3, window.devicePixelRatio || 1);
+    f.W = W; f.H = H; f.cv.width = W * d; f.cv.height = H * d; f.cv.style.height = H + "px";
+    f.g.setTransform(d, 0, 0, d, 0, 0); f.dirty = true;
+  }
+  let running = false, last = 0;
+  function kick() { if (!running) { running = true; last = performance.now(); requestAnimationFrame(loop); } }
+  function loop(now) {
+    const dt = Math.min(.05, (now - last) / 1000); last = now; let live = false;
+    for (const f of all) {
+      if (!f.on) continue;
+      const moving = !STILL && f.def.live !== false && (typeof f.def.live !== "function" || f.def.live(f));
+      if (moving) { f.t += dt; live = true; }
+      if (moving || f.dirty) { f.dirty = false; f.g.clearRect(0, 0, f.W, f.H); f.def.draw(f, moving ? dt : 0); }
+    }
+    if (live || all.some(f => f.on && f.dirty)) requestAnimationFrame(loop); else running = false;
+  }
+  function drawAll() { for (const f of all) { f.g.clearRect(0, 0, f.W, f.H); f.def.draw(f, 0); } }
+
+  function dot(g, x, y, r, c) { g.beginPath(); g.arc(x, y, r, 0, TAU); g.fillStyle = c; g.fill(); }
+  function line(g, x1, y1, x2, y2, c, w) { g.beginPath(); g.moveTo(x1, y1); g.lineTo(x2, y2); g.strokeStyle = c; g.lineWidth = w || 1; g.stroke(); }
+
+  /* 1. Space from entanglement (computed data) */
+  FIGS.emerge = {
+    label: "One hundred quantum parts, first placed at random around a circle, then moved to the positions implied by their entanglement. A flat square sheet appears.",
+    height: W => Math.min(W * .92, 560),
+    init(f) {
+      f.k = 0; f.go = null;
+      f.sl = f.slider("Entanglement used", 0, 100, 1, STILL ? 100 : 0, (v, user) => { f.k = v / 100; if (user) f.go = null; }, v => v + "%");
+      f.k = f.sl.get() / 100;
+      f.button("Replay", () => { f.go = 0; });
+    },
+    enter(f) { f.go = -.6; },
+    live: f => f.go !== null,
+    draw(f, dt) {
+      if (f.go !== null) { f.go += dt; const p = clamp(f.go / 4.5, 0, 1); f.sl.set(Math.round(ease(p) * 100)); f.k = ease(p); if (p >= 1) f.go = null; }
+      const g = f.g, D = window.SHEET, n = D.emerged.length, R = Math.min(f.W, f.H) / 2 - 14, cx = f.W / 2, cy = f.H / 2;
+      const P = D.emerged.map((q, i) => {
+        const a = i / n * TAU, k = f.k;
+        return [cx + R * lerp(Math.cos(a), q[0] * .98, k), cy + R * lerp(Math.sin(a), q[1] * .98, k)];
+      });
+      g.globalAlpha = lerp(.35, .8, f.k);
+      for (const [i, j] of D.links) line(g, P[i][0], P[i][1], P[j][0], P[j][1], C.line, 1.2);
+      g.globalAlpha = 1;
+      P.forEach((p, i) => dot(g, p[0], p[1], clamp(f.W / 95, 4, 7), mix(C.blue, C.gold, D.hue[i])));
+      f.say(f.k < .05 ? "No positions exist here. The circle is only a way to list the parts." :
+        f.k > .97 ? "A two-dimensional sheet. No positions were supplied, only how strongly parts are entangled." : "Moving each part to where its entanglement says it belongs.");
+    }
+  };
+
+  /* 2. Tearing space (computed data) */
+  FIGS.tear = {
+    label: "A sheet of space recovered from entanglement separates into two pieces as the entanglement across its middle is reduced.",
+    height: W => Math.min(W * .72, 440),
+    init(f) {
+      f.k = 0; f.go = null; const n = window.SHEET.tear.length - 1;
+      f.sl = f.slider("Weaken the middle", 0, 100, 1, STILL ? 70 : 0, (v, u) => { f.k = v / 100 * n; if (u) f.go = null; }, v => v + "%");
+      f.k = f.sl.get() / 100 * n;
+      f.button("Replay", () => f.go = 0);
+    },
+    enter(f) { f.go = -.8; }, live: f => f.go !== null,
+    draw(f, dt) {
+      if (f.go !== null) { f.go += dt; const p = clamp(f.go / 6, 0, 1); f.sl.set(Math.round(ease(p) * 100)); if (p >= 1) f.go = null; }
+      const T = window.SHEET.tear, i = Math.min(T.length - 2, Math.floor(f.k)), u = f.k - i, g = f.g;
+      if (!f.ext) { let a = 0, b = 0; T.forEach(q => q.x.forEach(p => { a = Math.max(a, Math.abs(p[0])); b = Math.max(b, Math.abs(p[1])); })); f.ext = [a, b]; }
+      const s = Math.min((f.W / 2 - 14) / f.ext[0], (f.H / 2 - 14) / f.ext[1]);
+      const P = T[i].x.map((p, j) => [f.W / 2 + s * lerp(p[0], T[i + 1].x[j][0], u), f.H / 2 + s * lerp(p[1], T[i + 1].x[j][1], u)]);
+      const t = lerp(T[i].t, T[i + 1].t, u), mi = Math.exp(lerp(Math.log(T[i].mi), Math.log(T[i + 1].mi), u));
+      for (const [a, b] of window.SHEET.gridLinks) {
+        const cross = (a < 50) !== (b < 50); g.globalAlpha = cross ? clamp(t, .04, .8) : .8;
+        line(g, P[a][0], P[a][1], P[b][0], P[b][1], cross ? C.ink : C.line, 1.2);
+      }
+      g.globalAlpha = 1; P.forEach((p, j) => dot(g, p[0], p[1], clamp(f.W / 130, 3, 5.5), j < 50 ? C.blue : C.gold));
+      const pc = mi / T[0].mi * 100;
+      f.say("Shared information between the halves: " + (pc >= 10 ? pc.toFixed(0) : pc >= 1 ? pc.toFixed(1) : pc.toFixed(2)) + "% of the original.");
+    }
+  };
+
+  /* 3. Many observers, one source (computed data) */
+  FIGS.observers = {
+    label: "Six observers' private maps of the same source look different, then match once each is turned, flipped and resized.",
+    height: W => W < 450 ? W * 1.36 : W * .62,
+    init(f) {
+      f.k = STILL ? 1 : 0; f.to = f.k;
+      f.b = f.button(f.k ? "Show private views" : "Line them up", b => { f.to = f.to ? 0 : 1; b.textContent = f.to ? "Show private views" : "Line them up"; if (STILL) f.k = f.to; });
+      const S = window.SHEET;
+      f.o = S.observers.map(o => {
+        const Q = o.k.map(i => S.emerged[i]), n = Q.length, m = [0, 0], q = [0, 0];
+        o.x.forEach((p, i) => { m[0] += p[0] / n; m[1] += p[1] / n; q[0] += Q[i][0] / n; q[1] += Q[i][1] / n; });
+        const fit = fl => { let a = 0, b = 0, d = 0;
+          o.x.forEach((p, i) => { const x = (p[0] - m[0]) * fl, y = p[1] - m[1], u = Q[i][0] - q[0], v = Q[i][1] - q[1]; a += x * u + y * v; b += x * v - y * u; d += x * x + y * y; });
+          return { fl, th: Math.atan2(b, a), s: Math.hypot(a, b) / d, r: Math.hypot(a, b) }; };
+        const A = fit(1), B = fit(-1); return { o, m, q, f: A.r > B.r ? A : B };
+      });
+    },
+    live: f => Math.abs(f.k - f.to) > .001,
+    draw(f, dt) {
+      if (dt) f.k = f.to > f.k ? Math.min(f.to, f.k + dt / 1.6) : Math.max(f.to, f.k - dt / 1.6);
+      const g = f.g, cols = f.W < 450 ? 2 : 3, rows = 6 / cols, cw = f.W / cols, ch = f.H / rows, k = ease(f.k);
+      f.o.forEach((z, n) => {
+        const cx = (n % cols + .5) * cw, top = Math.floor(n / cols) * ch, R = Math.min(cw, ch - 26) / 2 - 8, cy = top + 24 + (ch - 26) / 2;
+        f.text("Observer " + (n + 1), cx, top + 15, { align: "center" });
+        const th = z.f.th * k, s = lerp(1, z.f.s, k), fl = lerp(1, z.f.fl, k);
+        z.o.x.forEach((p, i) => {
+          const x = (p[0] - z.m[0]) * fl, y = p[1] - z.m[1];
+          const X = (x * Math.cos(th) - y * Math.sin(th)) * s + z.q[0] * k, Y = (x * Math.sin(th) + y * Math.cos(th)) * s + z.q[1] * k;
+          dot(g, cx + X * R, cy + Y * R, clamp(R / 26, 2.4, 4.5), mix(C.blue, C.gold, window.SHEET.hue[z.o.k[i]]));
+        });
+      });
+      f.say(f.k < .5 ? "Six private views. Each observer sees 70 of the 100 parts through its own distortion." : "Turned, flipped and resized, the views agree. What survives is the pattern of relations.");
+    }
+  };
+
+  /* 4. Bell test */
+  FIGS.bell = {
+    label: "Pairs fly to two detectors. A plot compares the agreement quantum theory predicts with the most that shared instructions of this type give.",
+    height: W => W < 560 ? 430 : 440,
+    init(f) {
+      f.a = 45; f.reset = () => { f.n = 0; f.q = 0; f.l = 0; f.p = []; f.em = 0; };
+      f.reset();
+      f.slider("Angle between detectors", 0, 180, 1, 45, v => { f.a = v; f.reset(); if (STILL) f.fill(); }, v => v + "°");
+      f.fill = () => { for (let i = 0; i < 3000; i++) f.sample(); };
+      f.sample = () => {
+        const th = f.a * Math.PI / 180; const same = Math.random() < (1 - Math.cos(th)) / 2;
+        const A = Math.random() < .5 ? 1 : -1, B = same ? A : -A; f.q += A * B;
+        const lam = Math.random() * TAU; f.l += Math.sign(Math.cos(lam)) * -Math.sign(Math.cos(lam - th)); f.n++;
+        return [A, B];
+      };
+      if (STILL) f.fill();
+    },
+    draw(f, dt) {
+      const g = f.g, W = f.W, y = 58, x0 = 34, x1 = W - 34, mid = W / 2;
+      if (dt) {
+        for (let i = 0; i < 12 && f.n < 60000; i++) f.sample();
+        f.em -= dt; if (f.em <= 0) { f.em = .55; const r = f.sample(); f.p.push({ t: 0, r }); }
+        f.p.forEach(p => p.t += dt / 1.1); f.p = f.p.filter(p => p.t < 1.5);
+      }
+      line(g, x0, y, x1, y, C.line, 1); dot(g, mid, y, 5, C.ink); f.text("source of pairs", mid, y + 24, { align: "center" });
+      const det = (x, ang) => { g.save(); g.translate(x, y); g.rotate(ang); g.strokeStyle = C.ink; g.lineWidth = 2.5; g.beginPath(); g.moveTo(0, -24); g.lineTo(0, 24); g.stroke(); g.restore(); };
+      det(x0, 0); det(x1, f.a * Math.PI / 180);
+      for (const p of f.p) {
+        const u = Math.min(1, p.t), fade = p.t > 1 ? 1 - (p.t - 1) * 2 : 1; g.globalAlpha = clamp(fade, 0, 1);
+        if (p.t < 1) { dot(g, lerp(mid, x0, u), y, 5, C.blue); dot(g, lerp(mid, x1, u), y, 5, C.blue); }
+        else { f.text(p.r[0] > 0 ? "up" : "down", x0 - 20, 20, { bold: 1, color: C.ink }); f.text(p.r[1] > 0 ? "up" : "down", x1 + 20, 20, { bold: 1, color: C.ink, align: "right" }); }
+        g.globalAlpha = 1;
+      }
+      const L = 44, Rr = W - 12, T = 132, B = f.H - 42, X = a => lerp(L, Rr, a / 180), Y = c => lerp(B, T, (c + 1) / 2);
+      f.text("Correlation of the two results", L, T - 14);
+      [-1, 0, 1].forEach(v => { line(g, L, Y(v), Rr, Y(v), C.line, 1); f.text(v > 0 ? "+1" : v < 0 ? "−1" : "0", L - 8, Y(v) + 4, { align: "right" }); });
+      [0, 90, 180].forEach(v => f.text(v + "°", X(v), B + 18, { align: v === 0 ? "left" : v === 180 ? "right" : "center" }));
+      f.text("angle between detectors", X(90), B + 35, { align: "center" });
+      line(g, X(0), Y(-1), X(180), Y(1), C.gold, 2);
+      g.beginPath(); for (let a = 0; a <= 180; a += 2) g.lineTo(X(a), Y(-Math.cos(a * Math.PI / 180))); g.strokeStyle = C.blue; g.lineWidth = 2; g.stroke();
+      line(g, X(f.a), T, X(f.a), B, C.muted, 1);
+      if (f.n > 30) { const r = (v, c) => { dot(g, X(f.a), Y(v / f.n), 7, C.paper); dot(g, X(f.a), Y(v / f.n), 5, c); }; r(f.l, C.gold); r(f.q, C.blue); }
+      const kx = W < 480 ? X(98) : X(112);
+      dot(g, kx, Y(-.52), 5, C.blue); f.text("quantum", kx + 11, Y(-.52) + 4, { color: C.ink });
+      dot(g, kx, Y(-.72), 5, C.gold); f.text("preset answers", kx + 11, Y(-.72) + 4, { color: C.ink });
+      f.say(f.n > 200 ? "Simulated pairs so far: " + (f.n >= 60000 ? "60,000" : f.n.toLocaleString("en-US")) + ". Quantum " + (f.q / f.n).toFixed(2).replace("-", "−") + ", preset answers " + (f.l / f.n).toFixed(2).replace("-", "−") + "." : "Simulating pairs…");
+    }
+  };
+
+  /* 5. Blind spot */
+  FIGS.blind = {
+    label: "A cross on the left and a dot on the right over stripes, for finding your blind spot.",
+    height: W => Math.min(W * .5, 260), live: false,
+    init(f) { f.sw = false; f.button("Test the other eye", b => { f.sw = !f.sw; }); },
+    draw(f) {
+      const g = f.g, W = f.W, H = f.H; g.globalAlpha = .55;
+      for (let y = 8; y < H; y += 16) line(g, 0, y, W, y, C.line, 4); g.globalAlpha = 1;
+      const gap = Math.min(W - 60, 460), a = W / 2 - gap / 2, b = W / 2 + gap / 2, cx = f.sw ? b : a, dx = f.sw ? a : b, y = H / 2;
+      dot(g, cx, y, 18, C.paper); line(g, cx - 10, y, cx + 10, y, C.ink, 3); line(g, cx, y - 10, cx, y + 10, C.ink, 3);
+      dot(g, dx, y, 11, C.gold);
+      f.say(f.sw ? "Close your right eye. Stare at the cross. Move the screen slowly closer or farther until the dot vanishes." : "Close your left eye. Stare at the cross. Move the screen slowly closer or farther until the dot vanishes.");
+    }
+  };
+
+  /* 6. River model of a black hole */
+  FIGS.river = {
+    label: "Space drawn as a river flowing into a black hole, faster than light inside the horizon.",
+    height: W => Math.min(W * .86, 500),
+    init(f) {
+      f.r = 1; f.pts = [];
+      f.slider("Flash of light starts at", .3, 3, .05, 1, v => { f.r = v; f.x = v; f.w = 0; }, v => v.toFixed(2) + " × horizon");
+      f.x = 1; f.w = 0; for (let i = 0; i < 240; i++) f.pts.push({ a: Math.random() * TAU, r: .1 + Math.random() * 4.6 });
+    },
+    draw(f, dt) {
+      const g = f.g, cx = f.W / 2, cy = f.H / 2, U = Math.min(f.W, f.H) / 2 / 3.2, v = r => Math.sqrt(1 / r);
+      dot(g, cx, cy, U, C.panel); g.beginPath(); g.arc(cx, cy, U, 0, TAU); g.strokeStyle = C.ink; g.lineWidth = 1.5; g.stroke();
+      for (const p of f.pts) {
+        if (dt) { p.r -= v(p.r) * dt * .55; if (p.r < .1) { p.r = 4 + Math.random() * .7; p.a = Math.random() * TAU; } }
+        const l = .16 * v(p.r), c = Math.cos(p.a), s = Math.sin(p.a), r2 = p.r + l;
+        g.globalAlpha = .75; line(g, cx + c * p.r * U, cy + s * p.r * U, cx + c * r2 * U, cy + s * r2 * U, C.blue, 1.6); g.globalAlpha = 1;
+      }
+      const net = 1 - v(f.r);
+      if (dt) { f.x += (1 - v(Math.max(f.x, .08))) * dt * .55; f.w += dt; if (f.x > 3.3 || f.x < .12 || f.w > 5) { f.x = f.r; f.w = 0; } }
+      const A = -.6; [0, 1, 2, 3, 4, 5, 6, 7].forEach(i => { const a = A + i * TAU / 8; dot(g, cx + Math.cos(a) * f.x * U, cy + Math.sin(a) * f.x * U, 6, C.paper); dot(g, cx + Math.cos(a) * f.x * U, cy + Math.sin(a) * f.x * U, 4.5, C.gold); });
+      f.text("horizon", cx, cy - U - 8, { align: "center", color: C.ink });
+      const s = v(f.r).toFixed(2);
+      f.say("At the start point, space falls at " + s + " times light speed. Light aimed outward " + (Math.abs(net) < .005 ? "hovers in place." : net > 0 ? "escapes." : "is carried inward."));
+    }
+  };
+
+  /* 7. Moving clocks */
+  FIGS.clocks = {
+    label: "Two clocks. The traveler's clock runs slower as its speed approaches the speed of light.",
+    height: W => Math.min(W * .5, 290),
+    init(f) {
+      f.v = .9; f.e = 0; f.tr = 0;
+      f.slider("Traveler's speed", 0, 100, 1, 50, q => { f.v = q <= 50 ? q / 50 * .9 : 1 - Math.pow(10, -1 - (q - 50) / 50 * 3); }, q => { const v = q <= 50 ? q / 50 * .9 : 1 - Math.pow(10, -1 - (q - 50) / 50 * 3); return (v * 100).toFixed(q <= 50 ? 1 : 2) + "% of light speed"; });
+      if (STILL) { f.e = 1; f.tr = Math.sqrt(1 - .81); }
+    },
+    draw(f, dt) {
+      const gm = 1 / Math.sqrt(1 - f.v * f.v), g = f.g; f.e += dt * .25; f.tr += dt * .25 / gm;
+      const R = Math.min(f.W / 4 - 18, f.H / 2 - 26);
+      [[f.W * .26, f.e, "Earth", C.blue], [f.W * .74, f.tr, "Traveler", C.gold]].forEach(([x, t, n, c]) => {
+        const y = R + 10; g.beginPath(); g.arc(x, y, R, 0, TAU); g.strokeStyle = C.ink; g.lineWidth = 2; g.stroke();
+        for (let i = 0; i < 12; i++) { const a = i / 12 * TAU; line(g, x + Math.sin(a) * R * .87, y - Math.cos(a) * R * .87, x + Math.sin(a) * R * .95, y - Math.cos(a) * R * .95, C.muted, 1.5); }
+        const a = t * TAU; line(g, x, y, x + Math.sin(a) * R * .78, y - Math.cos(a) * R * .78, c, 4); dot(g, x, y, 5, C.ink);
+        f.text(n, x, y + R + 24, { align: "center", color: C.ink, bold: 1, size: 14 });
+      });
+      f.say("One year for the traveler is " + (gm < 10 ? gm.toFixed(2) : gm.toFixed(1)) + " years on Earth.");
+    }
+  };
+
+  /* 8. Page–Wootters */
+  FIGS.pw = {
+    label: "From outside, an entangled clock and system never change. From inside, the system moves as the clock advances.",
+    height: W => W < 450 ? 180 : W < 560 ? 220 : 290,
+    init(f) {
+      f.k = 3; f.auto = !STILL;
+      f.sl = f.slider("Inside clock reads", 0, 11, 1, 3, (v, u) => { f.k = v; f.s0 = v; if (u) f.auto = false; }, v => "" + (v === 0 ? 12 : v));
+      f.button("Let it run", () => { f.auto = true; f.t = f.k * .8; });
+      f.t = 3 * .8;
+    },
+    live: f => f.auto,
+    draw(f, dt) {
+      if (dt) { const k = Math.floor(f.t / .8) % 12; if (k !== f.k) f.sl.set(k); }
+      const g = f.g, h = f.W / 2, R = Math.min(h / 4 - 7, f.H / 3.4), cy = f.H * .55;
+      const face = (x, set, col) => {
+        g.beginPath(); g.arc(x, cy, R, 0, TAU); g.strokeStyle = C.ink; g.lineWidth = 1.5; g.stroke();
+        for (const [k, al] of set) { const a = k / 12 * TAU; g.globalAlpha = al; line(g, x, cy, x + Math.sin(a) * R * .8, cy - Math.cos(a) * R * .8, col, 3.5); } g.globalAlpha = 1;
+      };
+      const full = [...Array(12)].map((_, k) => [k, .32]);
+      const pan = (o, name, set) => {
+        f.text(name, o + h / 2, 22, { align: "center", color: C.ink, bold: 1, size: 14 });
+        face(o + h * .26, set, C.blue); face(o + h * .74, set, C.gold);
+        f.text("clock", o + h * .26, cy + R + 22, { align: "center" }); f.text("system", o + h * .74, cy + R + 22, { align: "center" });
+      };
+      pan(0, "Seen from outside", full); pan(h, "Seen from inside", [[f.k, 1]]);
+      line(g, h, 8, h, f.H - 8, C.line, 1);
+      f.say("Outside: all twelve pairings at once, and nothing ever changes. Inside: whatever the clock reads, the system matches it.");
+    }
+  };
+
+  /* 9. The page that writes itself: Rule 110 */
+  FIGS.rule = {
+    label: "A pattern grows row by row from a fixed rule. Changing one cell in the first row changes much of the page below.",
+    height: W => Math.min(W * .8, 460),
+    init(f) {
+      f.n = 121; f.rows = 96; const s = []; let x = 2026; for (let i = 0; i < f.n; i++) { x = (x * 1103515245 + 12345) % 2147483648; s.push(x / 2147483648 > .5 ? 1 : 0); }
+      f.base = s; f.flip = -1; f.shown = STILL ? f.rows : 0;
+      f.make = r0 => { const G = [r0.slice()]; for (let i = 1; i < f.rows; i++) { const p = G[i - 1], q = []; for (let j = 0; j < f.n; j++) { const c = (p[(j + f.n - 1) % f.n] << 2) | (p[j] << 1) | p[(j + 1) % f.n]; q.push((110 >> c) & 1); } G.push(q); } return G; };
+      f.A = f.make(s); f.B = f.A;
+      f.set = j => { f.flip = j; const t = s.slice(); if (j >= 0) t[j] ^= 1; f.B = f.make(t); f.shown = STILL ? f.rows : 0; };
+      const pick = () => { let j; do j = Math.floor(f.n * (.35 + Math.random() * .6)); while (j === f.flip); return j; };
+      f.button("Change one choice", () => f.set(pick())); f.button("Undo", () => f.set(-1));
+      if (STILL) f.set(100);
+    },
+    live: f => f.shown < f.rows,
+    draw(f, dt) {
+      if (dt) f.shown = Math.min(f.rows, f.shown + dt * 26);
+      const g = f.g, w = f.W / f.n, h = f.H / f.rows; let diff = 0, tot = 0;
+      for (let i = 0; i < Math.floor(f.shown); i++) for (let j = 0; j < f.n; j++) {
+        const b = f.B[i][j], d = b !== f.A[i][j]; tot++; if (d) diff++;
+        if (b || d) { g.globalAlpha = d && !b ? .4 : 1; g.fillStyle = d ? C.gold : C.blue; g.fillRect(j * w, i * h, w + .3, h + .3); }
+      }
+      g.globalAlpha = 1;
+      if (f.flip >= 0) { g.strokeStyle = C.ink; g.lineWidth = 2; g.strokeRect(f.flip * w - 3, 0, w + 6, h + 5); }
+      f.say(f.flip < 0 ? "The rule never changes and nothing is random, yet the only general way to see row 96 is to live through rows 1 to 95." :
+        "One changed choice (boxed) altered " + (tot ? (diff / tot * 100).toFixed(0) : 0) + "% of the cells so far, shown in the second color.");
+    }
+  };
+
+  function boot() {
+    readColors(); document.querySelectorAll("[data-fig]").forEach(mount); kick();
+    let to; addEventListener("resize", () => { clearTimeout(to); to = setTimeout(() => { all.forEach(f => { if (f.host.clientWidth !== f.W) size(f); }); kick(); }, 120); });
+    document.addEventListener("observerchange", () => { readColors(); drawAll(); });
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { drawAll(); });
+    addEventListener("beforeprint", () => { all.forEach(size); drawAll(); });
+  }
+  window.FIGURES = { all, drawAll, size };
+
+  /* Observer switch: same words, different rendering */
+  const NAMES = ["1", "2", "3"];
+  function setObs(n) {
+    document.documentElement.dataset.observer = n; try { localStorage.setItem("observer", n); } catch (e) {}
+    document.querySelectorAll("[data-observer-pick]").forEach(b => b.setAttribute("aria-pressed", b.dataset.observerPick === n));
+    document.dispatchEvent(new Event("observerchange"));
+  }
+  document.addEventListener("DOMContentLoaded", () => {
+    let n = "1"; try { n = localStorage.getItem("observer") || "1"; } catch (e) {}
+    if (!NAMES.includes(n)) n = "1";
+    document.querySelectorAll("[data-observer-pick]").forEach(b => b.addEventListener("click", () => setObs(b.dataset.observerPick)));
+    setObs(n); boot();
+  });
+})();
