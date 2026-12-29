@@ -9,7 +9,7 @@ You live in a simulation, and you are running it. Not on an alien computer: in y
 - **Website:** https://kshot3000.github.io/The-Simulation-/
 - **Paper with animated figures:** [on the site](https://kshot3000.github.io/The-Simulation-/paper.html)
 - **Paper as PDF:** [paper/the-inner-simulation.pdf](paper/the-inner-simulation.pdf)
-- **Shorter papers, one question each:** [papers/](papers/), starting with [What Time Costs](papers/what-time-costs/what-time-costs.pdf) and [The Case for Creation](papers/the-case-for-creation/the-case-for-creation.pdf)
+- **Shorter papers, one question each:** [papers/](papers/), starting with [What Time Costs](papers/what-time-costs/what-time-costs.pdf), [The Case for Creation](papers/the-case-for-creation/the-case-for-creation.pdf) and [Chance or Creation?](papers/arguments-for-a-creator/chance-or-creation.pdf)
 
 ## The theory in five claims
 
@@ -45,6 +45,10 @@ python3 code/build_papers.py --pdf        # rebuild the shorter papers
 python3 papers/what-time-costs/tests.py   # its first tests; also needs cvxpy, about 2.5 minutes
 python3 papers/the-case-for-creation/tests.py   # eclipses and dark energy; seconds
 python3 papers/the-case-for-creation/weigh.py   # how the judgements change the answer
+python3 papers/arguments-for-a-creator/tests.py        # can small steps build a system that needs all its parts?
+python3 papers/arguments-for-a-creator/longer.py       # the same, ten times longer; a few minutes
+python3 papers/arguments-for-a-creator/probability.py  # chance, law, many universes or creation
+python3 papers/arguments-for-a-creator/yardstick.py    # the same, with one yardstick
 ```
 
 Edit the paper in `paper/paper.md`, then rebuild.

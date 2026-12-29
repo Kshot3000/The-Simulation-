@@ -130,6 +130,8 @@ Set the rivals side by side. One lucky universe is a poor explanation. A deeper 
 
 Creation accounts for all of it with one idea: a mind that wanted a world with life in it, and wanted that world to be understood and seen. **On that ground this paper holds that creation is the best single explanation of the universe we have.** It depends on two judgements that the reader is free to refuse: that a creator is not wildly unlikely to begin with, and that a creator would plausibly care about such things. Someone who rejects either can accept every fact in this paper and reasonably disagree.
 
+*Added later the same day:* a companion paper, [Chance or Creation?](../arguments-for-a-creator/index.html), rates 32 more examples and scores the rivals from an equal start. It backs the case against chance. It does not back creation over an undiscovered law unless the creator is assumed to want a world like this one, which is the second judgement above.
+
 What should not be claimed is that science has proven creation, or that the eclipse alone shows it. Neither is true.
 
 ## What would change the balance

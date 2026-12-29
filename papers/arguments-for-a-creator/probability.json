@@ -1,0 +1,132 @@
+{
+ "believer": {
+  "start": 0.5,
+  "middle": 0.8545,
+  "span90": [
+   0.1165,
+   0.9962
+  ],
+  "extremes": [
+   3.37e-06,
+   1.0
+  ],
+  "average": {
+   "chance": 0.0016,
+   "law": 0.1343,
+   "worlds": 0.1364,
+   "creation": 0.7277
+  },
+  "only_chance_or_creation": {
+   "middle": 0.999989,
+   "span90": [
+    0.991625,
+    1.0
+   ]
+  }
+ },
+ "undecided": {
+  "start": 0.25,
+  "middle": 0.6618,
+  "span90": [
+   0.0421,
+   0.9886
+  ],
+  "extremes": [
+   1.12e-06,
+   1.0
+  ],
+  "average": {
+   "chance": 0.0027,
+   "law": 0.2021,
+   "worlds": 0.2045,
+   "creation": 0.5908
+  },
+  "only_chance_or_creation": {
+   "middle": 0.999967,
+   "span90": [
+    0.975289,
+    1.0
+   ]
+  },
+  "swing": {
+   "laws that allow life": [
+    0.55,
+    0.917
+   ],
+   "laws that are orderly and mathematical": [
+    0.673,
+    0.867
+   ],
+   "a beginning in a highly ordered state": [
+    0.55,
+    0.917
+   ],
+   "life got started": [
+    0.722,
+    0.838
+   ],
+   "conscious, reasoning, moral minds": [
+    0.673,
+    0.867
+   ],
+   "extras: perfect eclipses, little dark energy": [
+    0.463,
+    0.94
+   ],
+   "suffering, waste, a hidden creator": [
+    0.341,
+    0.963
+   ]
+  }
+ },
+ "doubter": {
+  "start": 0.05,
+  "middle": 0.2321,
+  "span90": [
+   0.0067,
+   0.9301
+  ],
+  "extremes": [
+   1.7e-07,
+   1.0
+  ],
+  "average": {
+   "chance": 0.005,
+   "law": 0.3399,
+   "worlds": 0.315,
+   "creation": 0.3402
+  },
+  "only_chance_or_creation": {
+   "middle": 0.999802,
+   "span90": [
+    0.868037,
+    1.0
+   ]
+  }
+ },
+ "strong doubter": {
+  "start": 0.001,
+  "middle": 0.0058,
+  "span90": [
+   0.0001,
+   0.2059
+  ],
+  "extremes": [
+   3.37e-09,
+   0.99997
+  ],
+  "average": {
+   "chance": 0.0096,
+   "law": 0.4744,
+   "worlds": 0.4763,
+   "creation": 0.0397
+  },
+  "only_chance_or_creation": {
+   "middle": 0.989145,
+   "span90": [
+    0.105961,
+    0.999985
+   ]
+  }
+ }
+}
