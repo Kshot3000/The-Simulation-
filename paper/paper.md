@@ -285,7 +285,7 @@ Entanglement suggests a replacement for the cause that failed. In Section 5, wea
 - *Inside a black hole*, entanglement does not run out toward the center. For a free field it levels off and freezes.
 - *In a heated field*, space and time can both still be read after all entanglement between the field's parts is gone.
 
-So the proposal is **not supported as stated**. The first test shows entanglement lasting to a place where time ends. The second shows time lasting where that entanglement has ended. What survives is narrower. In the timeless model of Result 2, where nothing has leaked away, time inside stops exactly when the *system and its clock* are no longer entangled. That is a different entanglement from the kind that links the parts of a system to one another. A new candidate for black holes, that time ends where *contact* ends, came out of the first test and has not been tested itself.
+So the proposal is **not supported as stated**. The first test shows entanglement lasting to a place where time ends. The second shows time lasting where that entanglement has ended. What survives is narrower. In the timeless model of Result 2, where nothing has leaked away, time inside stops exactly when the *system and its clock* are no longer entangled. That is a different entanglement from the kind that links the parts of a system to one another. A second candidate for black holes, that time ends where *contact* ends, came out of the first test. It fails too, as Section 10 shows.
 
 **A corrected version can be proven, inside a model.** A companion paper, [What Time Costs](papers/what-time-costs/index.html), gives the still universe a ruler as well as a clock. An observer inside can then tell events apart only by drawing on entanglement, and places and moments share one supply of it. If the system is entangled with nothing at all, space and time end together. Entanglement between two chosen parts is not required, because a clock whose reading has been copied elsewhere still tells time. So the corrected claim is:
 
@@ -364,7 +364,16 @@ before the center. At the horizon that is 180°, just enough to reach the far si
 
 > **Time ends where contact ends.** At a black hole's center every place is cut off from every other within a finite time, with its entanglement frozen in.
 
-This idea was chosen *after* seeing the results, so nothing here counts as a test of it. It also restates something known: loss of contact near singularities is called asymptotic silence [@62]. In its favor, contact is *not* lost in all directions at the edges that fooled the earlier ideas, such as the horizon seen by an accelerating observer in empty space or the inner horizon of an idealized charged black hole. Against it, the center of that charged black hole is an ending of a different kind, and the idea may not cover it. It needs its own rules and its own test. The heated field in round four offers a hint and no more. For a free field, the power of one event to affect another does not depend on temperature, and time stayed readable there after entanglement was gone.
+**This idea has now been checked, and it fails in both directions.** It was chosen after seeing the results above, so it needed a check of its own. Two worked examples settle it, so there was no pass rule to set.
+
+*Time can end while contact lasts.* Take a flat universe filled evenly with matter whose pressure is $-\tfrac13$ of its energy density, collapsing at a steady rate, so that the scale of space is $a=s$ when the time left is $s$. The density is $3/s^2$ and the curvature measure (the Kretschmann scalar) is $12/s^4$, in units where $c=8\pi G=1$. Both become infinite at $s=0$, so time really ends, for everyone. The matter breaks none of the standard energy conditions. But the distance in $x$ that light can still cover is $\int ds/s$, which has no limit. Two people at any fixed $x$ positions could exchange messages without end before the end, in principle.
+
+::: {.fig data-fig="messages" data-cap="**Figure 15b. Talking until the end of time.** Exact. A flash of light bounces between two people as their universe collapses, with each step down the page cutting the time left by the same factor. With ordinary matter, on the left, the messages stop getting through. With the matter described here, on the right, they never stop. Time ends in both."}
+:::
+
+*Contact can be lost where nothing ends.* Pick any moment this evening. The distance light can cover *before that moment* shrinks to zero as it approaches, simply because the time left does. Measured with a ruler and divided by the time left, light's reach is 1 at an ordinary moment. Approaching the black hole's center it is 0.75 along the interior and 3 around the sphere, so by that measure there is no special loss of contact. The vanishing angle above mostly restates that time is running out.
+
+Relativists knew the first half. Loss of contact near singularities is called asymptotic silence [@62], and Lim, Uggla and Wainwright described singularities that break it [@71]. So **neither entanglement nor contact marks the end of time.** The explanation still standing is the older one in Result 4: gravity focuses paths until they cannot continue. This theory has not yet added a cause of its own.
 
 ### Round three: is each of us in a private world? {.unnumbered}
 
@@ -432,7 +441,7 @@ The exact ratio should not be trusted, because it depends on arbitrary choices. 
 
 ### What changed because of the tests {.unnumbered}
 
-- The black hole hypothesis no longer says that fast time causes the end of time. It pointed to entanglement next, and round two counted against that too. Loss of contact is the current candidate, untested.
+- The black hole hypothesis no longer says that fast time causes the end of time. It pointed to entanglement next, and round two counted against that too. Loss of contact was the next candidate, and two worked examples rule it out.
 - Claim 2 now requires independent errors, not just agreement.
 - Claim 1 now says that a rendering is incomplete and personal, not cut off from reality. The stronger reading failed.
 - Claim 3 now carries an open problem: why is the universe in a state that looks like space?
@@ -526,7 +535,7 @@ A reader who believes that meaning comes from God or a higher plane is not contr
 | **Bridge** | In its narrowed form: a scale-free quantum system whose distance law is not logarithmic, or evidence that the brain's map is logarithmic for reasons unrelated to compression. | Vision data, quantum simulators |
 | **Fourth dimension** | Two careful experiments giving different values of $K$, or any giving zero. For space, gravity departing from $1/r^2$ at short range would *reveal* an extra dimension. | Ion clocks, short-range gravity tests |
 | **Time from entanglement** | A quantum clock and system with no entanglement between them that still show change to an observer inside. The wider claim, that space and time both end where entanglement ends, has **already failed two tests** (Section 10). | Photon and trapped-ion clocks |
-| **Time ends with contact** | A place where every direction loses contact within a finite time and spacetime still continues; or an ending where contact survives. | Known solutions of Einstein's equations, quantum gravity models |
+| **Time ends with contact** | Already ruled out: there are endings where contact survives, and ordinary moments that pass the same test. | Known solutions of Einstein's equations |
 
 The rows on the bridge and on time matter most for the future of this theory. They now rest on equations and not only on analogy, but none yet predicts a number that existing physics does not. Until one does, the inner simulation is a way of organizing what others have found, and not a theory in the full scientific sense.
 
@@ -617,4 +626,5 @@ For Section 11, `code/mind_tests.py` holds the rules, committed before the first
 68. Hayden, P., & Preskill, J. (2007). Black holes as mirrors: quantum information in random subsystems. *Journal of High Energy Physics*, 2007(09), 120. [arXiv:0708.4025](https://arxiv.org/abs/0708.4025)
 69. Costin, V., & Vignoles, V. L. (2020). Meaning is about mattering: Evaluating coherence, purpose, and existential mattering as precursors of meaning in life judgments. *Journal of Personality and Social Psychology*, 118(4), 864–884.
 70. Cohen, R., Bavishi, C., & Rozanski, A. (2016). Purpose in life and its relationship to all-cause mortality and cardiovascular events: A meta-analysis. *Psychosomatic Medicine*, 78(2), 122–133. [doi:10.1097/PSY.0000000000000274](https://doi.org/10.1097/PSY.0000000000000274)
+71. Lim, W. C., Uggla, C., & Wainwright, J. (2006). Asymptotic silence-breaking singularities. *Classical and Quantum Gravity*, 23, 2607. [arXiv:gr-qc/0511139](https://arxiv.org/abs/gr-qc/0511139)
 :::
