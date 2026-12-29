@@ -73,6 +73,27 @@
     }
   };
 
+  FIGS.spike = {
+    label: "Two sharp peaks during one turn of the clock. Bars below show entanglement and average energy falling as the peaks sharpen, while the spread in energy grows.",
+    height: W => Math.min(W * .86, 430),
+    init(f) { f.i = 2; f.slider("Sharpness of the visits", 0, SPIKE.length - 1, 1, 2, v => { f.i = Math.round(v); }, v => String(Math.round(v) + 1)); },
+    draw(f) {
+      const g = f.g, S = SPIKE[f.i], q = Math.pow(4, -S[0]), r = 1 - q, L = 8, R = f.W - 8, T = 30, B = f.H - 142, n = 600;
+      const F = (u, sg) => { const x = 1 - sg * r * Math.cos(u), y = sg * r * Math.sin(u); return [Math.log(Math.hypot(x, y)) / Math.log(q), Math.atan2(y, x) / Math.log(q)]; };
+      const at = u => { const a = F(u, 1), b = F(u, -1); return Math.hypot(a[0] - b[0], a[1] - b[1]); }, top = at(0);
+      const Y = u => B - (B - T) * at(u) / top, X = u => L + (R - L) * u / (2 * Math.PI) , sh = Math.PI / 2;
+      const us = []; for (let i = 0; i <= n; i++) us.push(2 * Math.PI * i / n); us.push(sh, 3 * sh); us.sort((a, b) => a - b);
+      g.beginPath(); g.moveTo(L, B); us.forEach(u => g.lineTo(X(u), Y(u - sh))); g.lineTo(R, B); g.closePath(); g.fillStyle = C.panel; g.fill();
+      g.beginPath(); us.forEach((u, i) => i ? g.lineTo(X(u), Y(u - sh)) : g.moveTo(X(u), Y(u - sh))); g.strokeStyle = C.blue; g.lineWidth = 2.5; g.stroke(); line(g, L, B, R, B, C.line, 1);
+      f.text("first moment", X(sh), 16, { align: "center", color: C.ink }); f.text("second moment", X(3 * sh), 16, { align: "center", color: C.ink }); f.text("one turn of the clock →", R, B + 18, { align: "right" });
+      const now = STILL ? sh * .5 : (f.t / 7 % 1) * 2 * Math.PI; dot(g, X(now), Y(now - sh), 6.5, C.gold);
+      const a = SPIKE[0], z = SPIKE[SPIKE.length - 1], w = Math.min(150, f.W * .42);
+      [["entanglement", S[1] / a[1], S[1].toFixed(2)], ["average energy × time", S[2] / a[2], S[2].toFixed(2)], ["energy spread × time", S[3] / z[3], S[3].toFixed(0)]].forEach((b, i) => {
+        const y = B + 40 + i * 32, m = f.W - w - 50; f.text(b[0], 0, y + 11, { color: C.ink }); g.fillStyle = C.panel; g.fillRect(w, y, m, 14); g.fillStyle = C.blue; g.fillRect(w, y, m * b[1], 14); f.text(b[2], f.W, y + 11, { align: "right", color: C.ink }); });
+      f.say(S[2] < 1.57 ? "Average energy × time is " + S[2].toFixed(2) + " ħ. With a fixed energy operator, 1.57 ħ would be the least possible." : "");
+    }
+  };
+
   FIGS.price = {
     label: "Least entanglement against energy spread times time. The curve falls steadily. Dots from a numerical search lie on or just above it, and nothing lies below.",
     height: W => Math.min(W * .74, 400),
