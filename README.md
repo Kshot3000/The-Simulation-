@@ -9,7 +9,7 @@ You live in a simulation, and you are running it. Not on an alien computer: in y
 - **Website:** https://kshot3000.github.io/The-Simulation-/
 - **Paper with animated figures:** [on the site](https://kshot3000.github.io/The-Simulation-/paper.html)
 - **Paper as PDF:** [paper/the-inner-simulation.pdf](paper/the-inner-simulation.pdf)
-- **Shorter papers, one question each:** [papers/](papers/), starting with [What Time Costs](papers/what-time-costs/what-time-costs.pdf)
+- **Shorter papers, one question each:** [papers/](papers/), starting with [What Time Costs](papers/what-time-costs/what-time-costs.pdf) and [The Case for Creation](papers/the-case-for-creation/the-case-for-creation.pdf)
 
 ## The theory in five claims
 
@@ -43,6 +43,8 @@ python3 code/null_comparison.py           # baseline for unrelated sources
 python3 code/build_paper.py --pdf         # rebuild the paper; needs pandoc, Playwright and Chrome
 python3 code/build_papers.py --pdf        # rebuild the shorter papers
 python3 papers/what-time-costs/tests.py   # its first tests; also needs cvxpy, about 2.5 minutes
+python3 papers/the-case-for-creation/tests.py   # eclipses and dark energy; seconds
+python3 papers/the-case-for-creation/weigh.py   # how the judgements change the answer
 ```
 
 Edit the paper in `paper/paper.md`, then rebuild.

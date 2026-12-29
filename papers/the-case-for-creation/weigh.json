@@ -1,0 +1,38 @@
+{
+ "cases": {
+  "generous": 99.8,
+  "middle": 66.1,
+  "doubtful": 1.1,
+  "generous_low_start": 82.3,
+  "generous_published_dark": 100.0
+ },
+ "after": {
+  "moons within a factor of 1.05": [
+   "Moon",
+   "Pandora"
+  ],
+  "moons within a factor of 1.1": [
+   "Moon",
+   "Pandora",
+   "Styx"
+  ],
+  "moons within a factor of 1.2": [
+   "Moon",
+   "Pandora",
+   "Styx",
+   "Kerberos",
+   "Prometheus",
+   "Amalthea"
+  ],
+  "moons within a factor of 1.5": [
+   "Moon",
+   "Pandora",
+   "Styx",
+   "Kerberos",
+   "Prometheus",
+   "Amalthea",
+   "Epimetheus",
+   "Callisto"
+  ]
+ }
+}

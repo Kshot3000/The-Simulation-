@@ -1,0 +1,93 @@
+{
+ "moons": {
+  "count": 70,
+  "best": [
+   {
+    "moon": "Moon",
+    "planet": "Earth",
+    "s": 0.9873,
+    "score": 0.0127
+   },
+   {
+    "moon": "Pandora",
+    "planet": "Saturn",
+    "s": 1.0214,
+    "score": 0.0212
+   },
+   {
+    "moon": "Styx",
+    "planet": "Pluto",
+    "s": 1.0807,
+    "score": 0.0776
+   },
+   {
+    "moon": "Kerberos",
+    "planet": "Pluto",
+    "s": 0.8958,
+    "score": 0.11
+   },
+   {
+    "moon": "Prometheus",
+    "planet": "Saturn",
+    "s": 1.1165,
+    "score": 0.1102
+   },
+   {
+    "moon": "Amalthea",
+    "planet": "Jupiter",
+    "s": 0.8522,
+    "score": 0.1599
+   },
+   {
+    "moon": "Epimetheus",
+    "planet": "Saturn",
+    "s": 1.3081,
+    "score": 0.2686
+   },
+   {
+    "moon": "Callisto",
+    "planet": "Jupiter",
+    "s": 1.4871,
+    "score": 0.3968
+   }
+  ],
+  "test1": "pass",
+  "share": 0.029,
+  "smooth": 0.0252,
+  "n_in_band": 2,
+  "test2": "pass",
+  "some_moon_of_69": 0.832
+ },
+ "dark": {
+  "1e11": {
+   "sigma_today": 2.93,
+   "chance": 0.0325,
+   "median": 35.5
+  },
+  "1e12": {
+   "sigma_today": 2.192,
+   "chance": 0.06982,
+   "median": 14.8
+  },
+  "1e13": {
+   "sigma_today": 1.548,
+   "chance": 0.16413,
+   "median": 5.2
+  },
+  "growth_left": 1.4082,
+  "scale_check": 1.0,
+  "test3": "multiverse passes"
+ },
+ "time": {
+  "first_ring_km": 352925,
+  "last_total_km": 416190,
+  "past_Gyr": 1.26,
+  "future_Gyr": 0.84,
+  "share": 0.419,
+  "test4": "not special",
+  "width_now": [
+   0.917,
+   1.084
+  ]
+ }
+}
