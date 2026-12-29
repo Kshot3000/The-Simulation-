@@ -4,7 +4,7 @@ Recent work on quantum gravity suggests that a closed universe with nobody in it
 
 $$A\;\to\;2^{E},$$
 
-where $E$ is the entanglement between the observer's own record and its surroundings, measured by the logarithmic negativity. The result needs a long history and a record in which no single entry dominates. For short histories, the chance of mistaking one moment for another is set by a different measure of the same entanglement. So two observers in one and the same universe can have different amounts of time, and an observer entangled with nothing has none. The proof is short and rests on a model, not on an accepted theory of quantum gravity. Of seven tests with rules fixed in advance, two passed and five failed as written. The failures corrected the first version of the claim. We found no earlier statement of the result.
+where $E$ is the entanglement between the observer's own record and its surroundings, measured by the logarithmic negativity. The result needs a long history and a record in which no single entry dominates. For short histories, the chance of mistaking one moment for another is set by a different measure of the same entanglement. So two observers in one and the same universe can have different amounts of time, and an observer entangled with nothing has none. There is a rival rule for how an observer enters. Under it the answer is different: the universe sets the number of moments, and an observer's own record shows almost none of them unless it is larger than the universe's own space. The proof is short and rests on a model, not on an accepted theory of quantum gravity. Of fourteen tests with rules fixed in advance, seven passed and seven failed as written. The failures corrected the first version of the claim. We found no earlier statement of the result.
 
 ## The question
 
@@ -37,7 +37,7 @@ If the $d$ records are equally likely, both are $\log_2d$. Otherwise $E$ is larg
 
 ## The result
 
-**Theorem.** *Let $q$ be the largest of the weights $p_a$. As $q\to0$, for a history much longer than $d$ but much shorter than $e^{1/q}$,*
+**Theorem 1.** *Let $q$ be the largest of the weights $p_a$. As $q\to0$, for a history much longer than $d$ but much shorter than $e^{1/q}$,*
 
 $$\frac{A}{2^E}\to1 .$$
 
@@ -68,7 +68,44 @@ So the same record is described by two numbers. $S_2$ says how long the history 
 ::: {.fig data-fig="grow" data-cap="**Figure 2. Everyone has a limit.** Computed, for observers with 8, 16, 32 and 64 equally likely records. While the history is short all of its moments can be told apart. Then each observer reaches a limit of its own."}
 :::
 
+## Two rules for an observer
+
+So far the universe itself was taken to be so large that it never sets a limit. Let its own space have size $D$. In the models $D=e^{2S_0}$, where $S_0$ is the entropy that sets how strong the effects of gravity are. There are also two published rules for how an observer enters. Akers and colleagues wrote both as maps [@7], and the counts can be worked out for each.
+
+**Rule 1: the record is copied** [@1]. Everything, the observer included, is then pressed through the universe's space.
+
+$$x_m=\sum_{a=1}^d\sum_{b=1}^D\sqrt{p_a}\,U_{ab}Y_{bm}|a\rangle .$$
+
+**Rule 2: the observer is left alone** [@2]. Only the matter is pressed through that space. If the observer holds a record of the matter, a moment becomes
+
+$$x_m=\sum_{a=1}^d\sum_{b=1}^D\sqrt{p_a}\,w_{abm}|a\rangle|b\rangle .$$
+
+The numbers in $U$, $Y$ and $w$ behave as independent random numbers when the maps are wide. The records below are equally likely.
+
+**Theorem 2.** *For large records and universes, and long but not exponentially long histories:*
+
+- *Under rule 1, $A\to N(d,D)$, which is the same when $d$ and $D$ trade places. It is close to the smaller of the two when they differ a lot, and $0.72\,d$ when they are equal.*
+- *Under rule 2, an observer with a record of the matter can tell apart $(1+\sqrt{d/D})^2$ moments from that record alone. With everything together the count is $dD$.*
+- *Under rule 2, an observer with no record of the matter can tell nothing alone. Everything together tells $D$ moments apart, whoever the observer is.*
+
+*Proof.* Rule 1: turn to the directions in which $U$ is diagonal, with singular values $s_i$. Then $x_m$ is a record of the first kind, with weights $s_i^2/\sum_ks_k^2$. Theorem 1 gives
+
+$$N(d,D)=\frac{\big(\sum_is_i\big)^2}{\sum_is_i^2}.$$
+
+A matrix and its transpose have the same singular values, so $d$ and $D$ can trade places. The values 0.72 and "the smaller of the two" come from the known spread of singular values of a random matrix.
+
+Rule 2: with a record, this is the state studied in [Time Needs a Majority](../time-needs-a-majority/index.html), with the universe's own space in the role of everyone else. Its Theorem 1 gives the count for the record alone. Together the $dD$ entries form one even record. Without a record of the matter the observer's state is the same in every moment, and the rest is an even record of size $D$. $\blacksquare$
+
+::: {.fig data-fig="rules" data-cap="**Figure 3. The rule decides.** A universe of 10 units, $D=2^{10}$. Under rule 1 a larger observer has more time, until it is as large as the universe. Under rule 2 its own record tells it almost nothing until it is larger than the universe."}
+:::
+
+So the claim that time depends on the observer is a claim about rule 1. Under rule 2 time belongs to the universe. The number of moments is the same for every observer without a record of the matter, and a record of the matter can show them to its holder only if it is larger than the universe's own space.
+
+How large would that be? Nobody knows $S_0$ for our universe. As a guess, take the entropy of the cosmic horizon, about $10^{122}$. Everything inside the observable universe has an entropy of about $10^{104}$ [@8]. If those are the right numbers, no observer could ever hold a large enough record under rule 2. Neither rule is known to be right. The two differ in what they say about time, and that is a way to compare them.
+
 ## What it means
+
+All of this is under rule 1.
 
 **Time belongs to the observer, in this model.** The universe is the same for everyone. The number of moments that can be told apart in it is not. It is fixed by the entanglement between the observer's own record and what surrounds it. This is for one observer, with everything else treated as matter. A follow-up, [Time Needs a Majority](../time-needs-a-majority/index.html), finds that when several observers share a universe, time belongs to the group that holds most of the records.
 
@@ -103,11 +140,23 @@ These failures showed that the first claim was too broad. It needs every single 
 
 The record with weights $1/a$ is a useful warning. Its first entry keeps a sizeable weight however many entries there are, so the theorem does not apply, and $A$ stays 20% above $2^E$ at every size.
 
+**Rounds three to five, on the two rules. Five passed and two failed as written.** Here the maps were built from random orthogonal matrices, as in the original papers.
+
+| Test | Result | What happened |
+|:---|:---|:----------|
+| **Rule 1:** within 5% of $N(d,D)$ at sizes of 32 to 128? | **Failed** | 6% to 10% too high. The values for $(32,128)$ and $(128,32)$ agreed to 0.1%. |
+| **Rule 2, record alone:** within 15% for three pairs of sizes? | **Passed** | The largest miss was 13%. |
+| **Rule 2, together:** within 5% of $dD=256$? | **Passed** | 252 to 253. |
+| **Rule 2, no record:** within 5% of $D=64$? | **Passed** | 63.9 to 64.1. |
+| **Rule 1, larger sizes:** does the excess fall to below 3% at 512? | **Failed** | It fell only to 5.8% and 4.5%. |
+| **The cause:** does a map that is too narrow raise the count by 2% to 6%? | **Passed** | By 5.5%. The test before had used a map only four times wider than the record. |
+| **Rule 1, wide map:** the same test again. | **Passed** | From 6.5% to 0.9%, and from 8.4% to 1.9%. |
+
 ## What is new and what is not
 
 The model, and the finding that an observer's entropy limits what can be told apart in a closed universe, are due to Harlow, Usatyuk and Zhao [@1]. They describe the size of the errors with $S_2$ and put the effective number of states at about the exponential of the observer's entropy. The lower bound in the proof and the value 0.7205 are Montanaro's [@4].
 
-What this paper adds is the count of moments: that it tends to $2^E$, with the logarithmic negativity rather than any other entropy, that short and long histories are ruled by different measures, and when the law breaks. We found no earlier statement of this in several searches. We could read some of the related papers only in part.
+What this paper adds is the count of moments: that it tends to $2^E$, with the logarithmic negativity rather than any other entropy, that short and long histories are ruled by different measures, and when the law breaks. It also adds the count under the rival rule, and the comparison. The sizes of the spaces under each rule are from Akers and colleagues [@7]. We found no earlier statement of this in several searches. We could read some of the related papers only in part.
 
 A first idea did not work out. We hoped that combining the law of [Entanglement, Energy and Time](../entanglement-energy-time/index.html) with gravity's limits on energy and entropy would give a new count of moments for any region of space. It does not. A region can hold so much entanglement that energy alone sets the count, and that count is Lloyd's known limit [@6].
 
@@ -115,17 +164,17 @@ A first idea did not work out. We hoped that combining the law of [Entanglement,
 
 - **It is a toy model.** Gravity is replaced by a random matrix. No one knows whether our universe is closed, or whether the counting argument behind the model is right.
 - **All copies count.** The result is for whoever can measure every copy of the record together. If one copy is out of reach, the count falls to at most $2\ln M+2$, as [Time Needs a Majority](../time-needs-a-majority/index.html) shows. Records with dates in them are not covered by either result.
-- **There is a rival rule.** Abdalla, Antonini, Iliesiu and Levine include the observer in a different way [@2], and Akers and colleagues find that the number of states then also grows with the size of the observer's surroundings [@7]. With that rule the observer's entanglement would not be the only limit.
+- **There are two rules,** and they disagree. Nobody knows which one is right, if either is.
 - **"Moment" has a narrow meaning:** a state that can be told apart from others. It says nothing about how time feels.
 - **It has not been peer reviewed.**
 
 ## Conclusion
 
-In a simple model of a closed universe, time needs someone to have it, and how much there is depends on that observer's entanglement with its surroundings. That is a precise version of an old thought, that time is partly in the eye of the beholder. It holds in a model. Whether it holds in our world is open.
+In a simple model of a closed universe, time needs someone to have it, and how much there is depends on that observer's entanglement with its surroundings. That is a precise version of an old thought, that time is partly in the eye of the beholder. It holds under one of two published rules. Under the other, time belongs to the universe. Whether it holds in our world is open.
 
 ## Methods {.unnumbered}
 
-The best guess was found by an iterative method that also gives a proven ceiling. The two agreed to 0.4% or better in every long-history case. The four kinds of record have equal weights, weights proportional to $a$, weights falling exponentially (thermal), and weights $1/a$. Results are averages over 4 to 400 random universes. Everything can be reproduced with [`tests.py`](tests.py) (seconds), [`round_two.py`](round_two.py) (about a minute and a half) and [`figdata.py`](figdata.py).
+The best guess was found by an iterative method that also gives a proven ceiling. The two agreed to 0.4% or better in every long-history case. The four kinds of record have equal weights, weights proportional to $a$, weights falling exponentially (thermal), and weights $1/a$. Results are averages over 4 to 400 random universes. Everything can be reproduced with [`tests.py`](tests.py) (seconds), [`round_two.py`](round_two.py) (about a minute and a half), [`rules.py`](rules.py), [`rules_two.py`](rules_two.py) and [`rules_three.py`](rules_three.py) (a minute or less each) and [`figdata.py`](figdata.py).
 
 ## References {.unnumbered}
 
@@ -137,4 +186,5 @@ The best guess was found by an iterative method that also gives a proven ceiling
 5. Hausladen, P., & Wootters, W. K. (1994). A 'pretty good' measurement for distinguishing quantum states. *Journal of Modern Optics*, 41, 2385–2390.
 6. Lloyd, S. (2002). Computational capacity of the universe. *Physical Review Letters*, 88, 237901. [arXiv:quant-ph/0110141](https://arxiv.org/abs/quant-ph/0110141)
 7. Akers, C., Bueller, G., DeWolfe, O., Higginbotham, K., Reinking, J., & Rodriguez, R. (2025). On observers in holographic maps. [arXiv:2503.09681](https://arxiv.org/abs/2503.09681)
+8. Egan, C. A., & Lineweaver, C. H. (2010). A larger estimate of the entropy of the universe. *The Astrophysical Journal*, 710, 1825–1834. [arXiv:0909.3983](https://arxiv.org/abs/0909.3983)
 :::
