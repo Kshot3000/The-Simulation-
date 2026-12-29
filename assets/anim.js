@@ -298,6 +298,91 @@
     }
   };
 
+  /* Time from entanglement (exact, two-level Page-Wootters) */
+  FIGS.flow = {
+    label: "A dot circles inside a disc. As entanglement is reduced its circle shrinks to a point and it stops moving.",
+    height: W => Math.min(W * .8, 400),
+    init(f) {
+      f.p = .5; const H = p => p <= 0 ? 0 : -(p * Math.log2(p) + (1 - p) * Math.log2(1 - p));
+      f.slider("Clock and system entanglement", 0, 100, 1, 100, v => { let a = 0, b = .5; for (let i = 0; i < 40; i++) { const m = (a + b) / 2; if (H(m) < v / 100) a = m; else b = m; } f.p = v ? (a + b) / 2 : 0; }, v => v + "%");
+      if (STILL) f.t = 1.1;
+    },
+    draw(f) {
+      const g = f.g, cx = f.W / 2, cy = f.H / 2, R = f.H / 2 - 12, rr = 2 * Math.sqrt(f.p * (1 - f.p)) * (R - 14), a = f.t * 1.3;
+      dot(g, cx, cy, R, C.panel); g.beginPath(); g.arc(cx, cy, R, 0, TAU); g.strokeStyle = C.line; g.lineWidth = 1.5; g.stroke();
+      if (rr > 1) { g.beginPath(); g.arc(cx, cy, rr, 0, TAU); g.strokeStyle = C.blue; g.lineWidth = 2; g.stroke(); }
+      dot(g, cx + Math.cos(a) * rr, cy + Math.sin(a) * rr, 9, C.gold);
+      const v = 2 * f.p * (1 - f.p);
+      f.say(f.p === 0 ? "No entanglement. The clock's readings advance and nothing changes. There is no time in here." : "Average change seen from inside: " + v.toFixed(2) + ". Entanglement measure 1 − Tr ρ²: " + v.toFixed(2) + ". They are always equal.");
+    }
+  };
+
+  /* Same slowdown, different endings (computed) */
+  FIGS.ends = {
+    label: "Distance from the center against the traveler's own time. One path hits the center and stops. The other approaches it forever.",
+    height: W => Math.min(W * .85, 400),
+    init(f) {
+      f.k = STILL ? 6 : 0; f.A = []; f.B = []; let r = 2; const h = .005;
+      for (let t = 0; t <= 6.0001; t += h) { const u = Math.pow(2, 1.5) - 1.5 * t; if (u > 0) f.A.push([t, Math.pow(u, 2 / 3)]); f.B.push([t, r]); r -= h * r / Math.sqrt(r * r * r + .04); }
+      f.A.push([Math.pow(2, 1.5) / 1.5, 0]); f.button("Replay", () => { f.k = 0; });
+    },
+    live: f => f.k < 6,
+    draw(f, dt) {
+      f.k = Math.min(6, f.k + dt * .9);
+      const g = f.g, L = 40, R = f.W - 12, T = 28, B = f.H - 40, X = t => lerp(L, R, t / 6), Y = r => lerp(B, T, r / 2);
+      f.text("Distance from the center", L, 14); f.text("the traveler's own time", (L + R) / 2, B + 34, { align: "center" });
+      [0, 1, 2].forEach(v => { line(g, L, Y(v), R, Y(v), C.line, 1); f.text("" + v, L - 8, Y(v) + 4, { align: "right" }); });
+      [0, 2, 4, 6].forEach(v => f.text("" + v, X(v), B + 17, { align: v === 6 ? "right" : "center" }));
+      f.text("horizon (both within 5% of here)", R, Y(1) - 7, { align: "right" });
+      [[f.B, C.blue], [f.A, C.gold]].forEach(([P, c]) => {
+        g.beginPath(); let q = P[0]; for (const p of P) { if (p[0] > f.k) break; g.lineTo(X(p[0]), Y(p[1])); q = p; }
+        g.strokeStyle = c; g.lineWidth = 2; g.stroke(); dot(g, X(q[0]), Y(q[1]), 7, C.paper); dot(g, X(q[0]), Y(q[1]), 5, c);
+      });
+      if (f.k > 2) { dot(g, X(2.5), Y(1.72), 5, C.gold); f.text("simple: time ends at 1.89", X(2.5) + 11, Y(1.72) + 4, { color: C.ink }); dot(g, X(2.5), Y(1.5), 5, C.blue); f.text("regular: never arrives", X(2.5) + 11, Y(1.5) + 4, { color: C.ink }); }
+      f.say(f.k < 1.89 ? "Both travelers are falling." : "One traveler's time has ended. The other's goes on, getting closer without arriving.");
+    }
+  };
+
+  /* Space dissolving (computed) */
+  FIGS.excite = {
+    label: "The sheet recovered from entanglement collapses into a shapeless cloud as particles are excited.",
+    height: W => Math.min(W * .86, 480),
+    init(f) {
+      f.k = 0; f.go = null; const n = window.TESTS.excite.length - 1;
+      f.sl = f.slider("Excite the system", 0, 100, 1, STILL ? 40 : 0, (v, u) => { f.k = v / 100 * n; if (u) f.go = null; }, v => v + "%");
+      f.k = f.sl.get() / 100 * n; f.button("Replay", () => { f.go = 0; });
+    },
+    enter(f) { f.go = -.8; }, live: f => f.go !== null,
+    draw(f, dt) {
+      if (f.go !== null) { f.go += dt; const p = clamp(f.go / 7, 0, 1); f.sl.set(Math.round(p * 100)); if (p >= 1) f.go = null; }
+      const T = window.TESTS.excite, i = Math.min(T.length - 2, Math.floor(f.k)), u = ease(f.k - i), g = f.g, R = Math.min(f.W, f.H) / 2 - 12;
+      const P = T[i].x.map((p, j) => [f.W / 2 + R * lerp(p[0], T[i + 1].x[j][0], u), f.H / 2 + R * lerp(p[1], T[i + 1].x[j][1], u)]);
+      g.globalAlpha = .7; for (const [a, b] of window.SHEET.gridLinks) line(g, P[a][0], P[a][1], P[b][0], P[b][1], C.line, 1); g.globalAlpha = 1;
+      P.forEach((p, j) => dot(g, p[0], p[1], clamp(f.W / 105, 3.5, 6), mix(C.blue, C.gold, Math.floor(j / 10) / 9)));
+      const q = T[u > .5 ? i + 1 : i];
+      f.say(q.k + " of 50 particles excited. Match to the original space in this run: " + q.r.toFixed(2) + ".");
+    }
+  };
+
+  /* Agreement against accuracy (computed) */
+  FIGS.bias = {
+    label: "As shared bias rises from 0 to 100 percent, agreement between observers rises from 0.11 to 1 while accuracy falls from 0.98 to 0.11.",
+    height: W => Math.min(W * .85, 400),
+    init(f) { f.b = 0; f.go = null; f.sl = f.slider("Shared bias", 0, 100, 1, STILL ? 90 : 0, (v, u) => { f.b = v / 100; if (u) f.go = null; }, v => v + "%"); f.b = f.sl.get() / 100; f.button("Replay", () => { f.go = 0; }); },
+    enter(f) { f.go = -.5; }, live: f => f.go !== null,
+    draw(f, dt) {
+      if (f.go !== null) { f.go += dt; const p = clamp(f.go / 4, 0, 1); f.sl.set(Math.round(p * 90)); if (p >= 1) f.go = null; }
+      const D = window.TESTS.bias, g = f.g, L = 40, R = f.W - 14, T = 20, B = f.H - 40, X = b => lerp(L, R, b), Y = v => lerp(B, T, v);
+      const at = k => { const i = Math.min(9, Math.floor(f.b * 10)); return lerp(D[i][k], D[i + 1][k], f.b * 10 - i); };
+      [0, .5, 1].forEach(v => { line(g, L, Y(v), R, Y(v), C.line, 1); f.text("" + v, L - 8, Y(v) + 4, { align: "right" }); });
+      [0, 50, 100].forEach(v => f.text(v + "%", X(v / 100), B + 17, { align: v === 100 ? "right" : v ? "center" : "left" })); f.text("bias shared by all observers", (L + R) / 2, B + 34, { align: "center" });
+      line(g, X(f.b), T, X(f.b), B, C.muted, 1);
+      [[1, C.gold], [2, C.blue]].forEach(([k, c]) => { g.beginPath(); D.forEach(q => g.lineTo(X(q[0]), Y(q[k]))); g.strokeStyle = c; g.lineWidth = 2; g.stroke(); dot(g, X(f.b), Y(at(k)), 7, C.paper); dot(g, X(f.b), Y(at(k)), 5, c); });
+      f.text("accuracy", X(.17), Y(.82), { color: C.ink }); f.text("agreement", X(.6), Y(.55), { color: C.ink, align: "right" });
+      f.say("Observers match each other " + at(1).toFixed(2) + " and match their own sources " + at(2).toFixed(2) + ".");
+    }
+  };
+
   /* 7. Moving clocks */
   FIGS.clocks = {
     label: "Two clocks. The traveler's clock runs slower as its speed approaches the speed of light.",

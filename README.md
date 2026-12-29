@@ -20,13 +20,15 @@ You live in a simulation, and you are running it. Not on an alien computer: in y
 | 4. A complete universe can still be written partly by the choices inside it | Philosophical position |
 | 5. Something beyond the brain may do the experiencing | Open; not favored by current evidence |
 
-The theory is not proven. The paper lists what would refute each claim. It has not been peer reviewed.
+Six tests with pass rules fixed in advance gave three passes and three failures, and one of the passes was later judged unresolved. The theory was revised to fit. It is not proven. The paper lists what would refute each claim. It has not been peer reviewed.
 
 ## Run it yourself
 
 ```sh
 python3 code/space_from_entanglement.py   # the experiment; needs numpy and scipy
 python3 code/black_hole_clocks.py         # what hovering and falling observers see
+python3 code/exact_results.py             # the four exact results
+python3 code/tests.py                     # the six tests
 python3 code/null_comparison.py           # baseline for unrelated sources
 python3 code/build_paper.py --pdf         # rebuild the paper; needs pandoc, Playwright and Chrome
 ```

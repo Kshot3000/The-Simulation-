@@ -12,7 +12,7 @@ def fig(m):
     cap = re.sub(r"</?p>", "", cap).strip()
     return f'\n```{{=html}}\n<figure id="fig-{m[1]}"><div data-fig="{m[1]}"><p>This figure is an animation and needs JavaScript.</p></div><figcaption>{cap}</figcaption></figure>\n```\n'
 md, n = re.subn(r'::: \{\.fig data-fig="(\w+)" data-cap="(.*?)"\}\n:::', fig, md)
-assert n == 10, n
+assert n == 14, n
 def cite(m):
     nums = re.findall(r"@(\d+)", m[0])
     return "`[" + ", ".join(f'<a class="cite" href="#ref-{k}">{k}</a>' for k in nums) + "]`{=html}"
@@ -39,10 +39,10 @@ tochtml = '<details class="toc"><summary>Contents</summary><ol>' + "".join(f'<li
 page = f"""<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{TITLE}: the paper</title><meta name="description" content="{html.escape(SUB)}">
-<link rel="stylesheet" href="assets/site.css"><script src="assets/data/sheet.js" defer></script><script src="assets/anim.js" defer></script></head>
+<link rel="stylesheet" href="assets/site.css"><script src="assets/data/sheet.js" defer></script><script src="assets/data/tests.js" defer></script><script src="assets/anim.js" defer></script></head>
 <body><a class="skip" href="#main">Skip to the paper</a><div class="wrap">{NAV}</div>
 <main class="paper" id="main"><header><h1>{TITLE}</h1><p class="sub">{SUB}</p>
-<p class="by">Kyle Cox<br>Version 1.2, 28 December 2026. Not peer reviewed.</p>
+<p class="by">Kyle Cox<br>Version 2, 28 December 2026. Not peer reviewed.</p>
 <p class="noprint"><a class="btn" href="paper/the-inner-simulation.pdf">Download PDF</a></p></header>
 {tochtml}
 {body}

@@ -73,6 +73,7 @@ table{border-collapse:collapse;width:100%;font-size:.95rem;line-height:1.4}
 th,td{text-align:left;vertical-align:top;padding:.65rem .9rem .65rem 0;border-bottom:1px solid var(--line)}
 thead th{border-bottom:1.5px solid var(--ink)}
 #refs-list{font-size:1.05rem;line-height:1.4}#refs-list li{margin:.45rem 0;scroll-margin-top:1rem}
+blockquote{margin:1.5rem 0;padding-left:1.1rem;border-left:5px dashed var(--gold)}
 .cite{text-decoration:none;font-family:"Instrument Sans",sans-serif;font-size:.8em;color:var(--blue)}
 .cite:hover{text-decoration:underline}
 code{font-size:.85em;background:var(--panel);padding:.1em .3em}

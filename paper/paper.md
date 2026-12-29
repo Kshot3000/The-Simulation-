@@ -1,6 +1,6 @@
 ## Abstract {.unnumbered}
 
-Nobody experiences reality directly. Each of us lives inside a model that a brain builds from a thin stream of data, and physics increasingly suggests that space and time may themselves be a surface layer over something deeper. This paper joins the two observations into one framework, the *inner simulation*. It makes five claims: (1) every observer lives in a rendering, not in the source; (2) the source is real and constrains every rendering, so what survives a change of observer is our best guide to it; (3) space and time belong to the rendered layer; (4) a complete source can still be "written" partly by the choices inside it; and (5) whether something beyond the brain does the experiencing is an open question. The claims are not equally supported, and each is graded. The first has strong evidence. The second is supported and testable. The third is a serious research program without confirmation. The fourth is a philosophical position compatible with the evidence. The fifth is a conjecture that current evidence does not favor. A small computation shows a two-dimensional space being recovered from quantum entanglement alone (shape correlation 0.977), and forty distorted observers agreeing on its structure while disagreeing about its appearance. The framework is not proven here. The paper says what would refute it.
+Nobody experiences reality directly. Each of us lives inside a model that a brain builds from a thin stream of data, and physics increasingly suggests that space and time may themselves be a surface layer over something deeper. This paper joins the two observations into one framework, the *inner simulation*. It makes five claims: (1) every observer lives in a rendering, not in the source; (2) the source is real and constrains every rendering, so what survives a change of observer is our best guide to it; (3) space and time belong to the rendered layer; (4) a complete source can still be "written" partly by the choices inside it; and (5) whether something beyond the brain does the experiencing is an open question. The claims are not equally supported, and each is graded. The first has strong evidence. The second is supported and testable. The third is a serious research program without confirmation. The fourth is a philosophical position compatible with the evidence. The fifth is a conjecture that current evidence does not favor. A small computation shows a two-dimensional space being recovered from quantum entanglement alone (shape correlation 0.977), and forty distorted observers agreeing on its structure while disagreeing about its appearance. Four exact results are derived, including that in a timeless quantum model the average change seen from inside equals a measure of entanglement. Six tests with pass rules fixed in advance gave three passes and three failures, and the theory was revised to fit. The framework as a whole is not proven, and the paper says what would refute it.
 
 ## What this paper claims, and what it does not
 
@@ -14,7 +14,7 @@ Three kinds of statement appear below, and the difference matters:
 - **Supported or speculative:** argued for in the scientific literature, but unconfirmed or contested.
 - **Proposed:** this paper's own suggestion, or a philosophical position that experiments may never settle.
 
-No paper could prove every part of this theory with the evidence that exists today. A framework earns trust by exposing itself to failure, so Section 10 lists what would sink each claim.
+No paper could prove every part of this theory with the evidence that exists today. A framework earns trust by exposing itself to failure, so Section 12 lists what would sink each claim.
 
 ## The framework
 
@@ -175,7 +175,7 @@ Three results support it.
 Two results limit it.
 
 - **The infinite wait depends on how the clocks are compared.** The falling traveler's own watch shows a short, finite trip, and the light reaching the traveler carries only a finite stretch of outside history. So the traveler reaches *an* end of time, for everything on that path. The theory does not say they arrive at the last moment of the universe.
-- **Fast time is not shown to be the cause.** In Einstein's equations the extreme clock rates and the ending both follow from the curvature of spacetime. The hypothesis goes further by making one produce the other, and nothing yet confirms that step.
+- **Fast time is not the cause.** An earlier version of this paper proposed that the extreme clock rates *produce* the ending. Section 10 tests that idea and it fails: one can exist without the other, in both directions. What ends the paths is focusing, as Section 9 shows. The proposal has been changed to fit.
 
 In the language of claim 3, the hypothesis has a natural reading. If space and time belong to the rendering, the center of a black hole may be **where the rendering stops** and only the source remains. That is speculation. It would fail if a theory of quantum gravity showed that spacetime carries on through the center, as some "bounce" proposals suggest.
 
@@ -209,6 +209,90 @@ The case against deserves equal space:
 
 So claim 5 stays open. It is consistent with claims 1 to 4 and is not supported by them. A reader may hold it as a matter of faith or philosophy. It should not be presented as a result of science.
 
+## What can be proven
+
+Some questions in this theory can be settled with mathematics. The four results below are exact within their stated assumptions. They are known mathematics applied to this framework, not new theorems, and each was also checked numerically.
+
+**Result 1. No set of preset local answers can do what entangled particles do.** Each particle would carry an answer, $+1$ or $-1$, for each of two possible questions: $a, a'$ on one side and $b, b'$ on the other. That makes only 16 possible instruction sets. For every one,
+
+$$a(b-b')+a'(b+b')=\pm 2,$$
+
+because one bracket is always $0$ and the other $\pm2$. Averages over instruction sets therefore never pass 2. The largest eigenvalue of the matching quantum operator is $2\sqrt2$. The experiments in Section 4 exceed 2, so preset local answers are ruled out, given that the detector settings were chosen freely.
+
+**Result 2. In a timeless quantum universe, time is entanglement.** Take the Page and Wootters model from Section 5. The whole universe is one unchanging state that pairs a clock with a system whose energy levels are distinct and have probabilities $p_k$:
+
+$$|\Psi\rangle=\frac{1}{\sqrt N}\sum_t |t\rangle\otimes\sum_k \sqrt{p_k}\,e^{-iE_kt}|k\rangle.$$
+
+The overlap between the system at clock reading $t$ and at the start is $\big|\sum_k p_k e^{-iE_kt}\big|^2$. Averaged over a full cycle of the clock, every cross term cancels and $\sum_k p_k^2$ remains. The same sum is the purity of the system's own reduced state $\rho$. So
+
+$$\text{average change seen from inside}\;=\;1-\operatorname{Tr}\rho^2 .$$
+
+The right-hand side is a standard measure of how entangled the clock and the system are. If it is zero, nothing inside ever changes. If anything changes, they are entangled. In 311 numerical universes the two sides agreed to within rounding error, and the state seen from outside did not change at all.
+
+::: {.fig data-fig="flow" data-cap="**Figure 11. No entanglement, no time.** Exact for a two-level system. The dot is the system's state as the inside clock advances. Reduce the entanglement and its path shrinks to a point: the clock still ticks through its readings, and nothing happens. Seen from outside, the whole never changes at any setting."}
+:::
+
+This is a statement about a model. Whether our universe is built this way is unknown.
+
+**Result 3. The law of distance depends on the kind of quantum matter.** For a one-dimensional chain, how the correlations die away with separation $r$ fixes the entanglement distance used in this paper. At large $r$,
+
+$$d = 2\ln r + c \;\;\text{(no energy gap)},\qquad d = \frac{2r}{\xi}+\ln r + c,\quad \frac1\xi=\operatorname{arcsinh}\frac m2 \;\;\text{(gap set by } m).$$
+
+The measured slopes match the predicted $2/\xi$ to within 3% at four values of $m$. Space in this sense is logarithmic in one kind of system and nearly uniform in the other.
+
+**Result 4. Falling in must end, and the reason is focusing.** Raychaudhuri's equation describes how a bundle of freely falling paths spreads or squeezes. If gravity attracts and the bundle is not twisting, its expansion $\theta$ obeys
+
+$$\frac{d\theta}{d\tau}\le-\frac{\theta^2}{3},$$
+
+so a bundle that has begun to converge must come to a focus within a time $3/|\theta_0|$. Inside a horizon even outgoing light converges, and Penrose's theorem builds on the same focusing, applied to light, to show that some paths cannot continue [@38]. Clock rates appear nowhere in the argument. For a simple black hole the longest possible time from horizon to center is exactly $\tfrac{\pi}{2}\,r_s/c$, which is about 67 seconds for the one in the middle of our galaxy. Firing a rocket cannot extend it.
+
+### A better "because" {.unnumbered}
+
+Entanglement suggests a replacement for the cause that failed. In Section 5, weakening entanglement pulled *space* apart. In Result 2, removing entanglement stopped *time*. That leads to this paper's revised proposal:
+
+> **Space and time both end where entanglement ends.** A black hole's center would be an end of time because the entanglement that makes time there has run out.
+
+The first half holds in the models above. The second is a conjecture. No calculation here shows entanglement vanishing at a black hole's center, and in some well-studied models the entanglement linked to a black hole's interior *grows* for a long time, which may count against it.
+
+## Testing the theory
+
+Each test below had its pass rule written and posted publicly before the first run. Three passed and three failed.
+
+| Test | Result | What it means |
+|:---|:---|:----------|
+| **Does unlimited clock slowdown cause time to end?** | **Failed** | The "because" in the black hole hypothesis is wrong. |
+| **Can the number of dimensions be read from entanglement?** | **Passed** | Correct in 100%, 97.5% and 95% of shuffled 1-, 2- and 3-dimensional systems. |
+| **Does every entangled state give a space?** | **Failed** | Almost none do. Space needs special, calm states. |
+| **Does agreement between observers guarantee accuracy?** | **Failed** | Shared bias produces confident agreement about nothing real. |
+| **Do brains and entanglement share one law of distance?** | **Unresolved** | It met the rule, but the rule was too easy. A harder check split the result. |
+| **Do single choices matter to the end of the story?** | **Passed** | 96% of single changes altered the last row of Figure 10. |
+
+By the rules as written the fifth test passed, which gives the count of three. It is marked unresolved here because the follow-up overturned it.
+
+**The end of time.** There are spacetimes with unlimited clock slowdown where nothing ends. An accelerating observer in empty, flat space has a horizon with the same unlimited slowdown, and a traveler who crosses it notices nothing. "Regular" black holes, proposed as models of what quantum gravity might do, have a horizon too, but their curvature stays finite and a falling traveler never runs out of time [@39]. The reverse also happens: in a universe that collapses in a big crunch, clocks at rest with the matter all agree, and time still ends for everyone.
+
+::: {.fig data-fig="ends" data-cap="**Figure 12. Same slowdown, different endings.** Computed paths of a traveler falling into two black holes that both have a horizon with unlimited clock slowdown. In Einstein's simple black hole the path stops after 1.89 units of the traveler's own time. In the regular one it approaches the center forever. Slowdown alone does not decide which."}
+:::
+
+**Space is rare.** The sheet in Figure 5 came from the system's lowest-energy state. On a slightly irregular sheet, exciting one particle in fifty lowered the average match from 0.97 to 0.81, five lowered it to 0.48, and fully scrambled states scored 0.09, no better than chance. So claim 3 needs an extra ingredient: something has to explain why our universe is in one of the rare states that look like space.
+
+::: {.fig data-fig="excite" data-cap="**Figure 13. Space dissolving.** Computed data. As more particles are excited, the map recovered from entanglement loses its shape. There is just as much quantum matter at the end as at the start. Only the pattern of entanglement has changed."}
+:::
+
+**Agreement can lie.** Twelve observers were each shown a *different* source through instruments with the same built-in bias. As the bias grew, they agreed more and were right less. Claim 2 therefore has to say that agreement counts only between observers whose errors are known to be independent.
+
+::: {.fig data-fig="bias" data-cap="**Figure 14. When agreement means nothing.** Computed data. At 90% shared bias the observers match one another at 0.80 and match their own sources at 0.17."}
+:::
+
+**The bridge.** The human brain's visual map is roughly logarithmic: a step near the center of gaze gets far more cortex than the same step at the edge [@40]. Entanglement distance is logarithmic too, but only in systems with no energy gap (Result 3). When each law was fitted to near distances and asked to predict far ones, the logarithm won easily in the gapless system and lost to a straight line in the gapped one. The bridge survives only in a narrower form: *brains and quantum space may share a law where neither has a built-in scale.* Both could follow from that lack of scale alone, with no deeper link, so this is not yet evidence for the bridge.
+
+### What changed because of the tests {.unnumbered}
+
+- The black hole hypothesis no longer says that fast time causes the end of time. It now points to entanglement, as a conjecture.
+- Claim 2 now requires independent errors, not just agreement.
+- Claim 3 now carries an open problem: why is the universe in a state that looks like space?
+- The bridge hypothesis is limited to systems without a built-in scale.
+
 ## Objections
 
 **"If everything is a rendering, so is the evidence for this theory."** True, and this is why claim 2 is needed. We are never outside the rendering, but we can compare renderings, build instruments that do not share our biases, and keep what survives. That process gives no certainty. It does give better and worse maps.
@@ -219,7 +303,7 @@ So claim 5 stays open. It is consistent with claims 1 to 4 and is not supported 
 
 **"Emergent means unreal."** It does not. A single molecule has no temperature, but a hot stove still burns. If space and time are emergent, they are real at their own level.
 
-**"The bridge hypothesis is only an analogy."** At present, that is fair. It becomes more than an analogy only if it leads to a prediction that neither neuroscience nor physics makes alone. Section 10 suggests where one might be found.
+**"The bridge hypothesis is only an analogy."** At present, that is fair. It becomes more than an analogy only if it leads to a prediction that neither neuroscience nor physics makes alone. Section 12 suggests where one might be found.
 
 ## What would prove this wrong
 
@@ -231,19 +315,20 @@ So claim 5 stays open. It is consistent with claims 1 to 4 and is not supported 
 | **Black holes** | Clocks held near a horizon shown not to slow as relativity says; or signs of a surface or barrier at the horizon that stops anything falling through; or a confirmed theory in which spacetime continues past the center. | Observations of stars and gas near black holes, gravitational waves, quantum gravity |
 | **4. Self-writing** | Not directly testable. It fails if the reasoning fails, for instance if deliberation could be shown to play no causal role in action. | Philosophy, neuroscience of decision |
 | **5. Experiencer** | It has no agreed test, which is its main weakness. A useful version would have to name a mental ability that persists when the brain activity known to support it is absent, under controlled conditions. | Consciousness research |
-| **Bridge** | If brains and physics compress in the same way, distortions of perceived space should follow the same kind of efficiency trade-off, detail lost against structure kept, that relates entanglement to geometry. If the two follow unrelated laws, the bridge fails. | Not yet worked out; this is the next step |
+| **Bridge** | In its narrowed form: a scale-free quantum system whose distance law is not logarithmic, or evidence that the brain's map is logarithmic for reasons unrelated to compression. | Vision data, quantum simulators |
+| **Time from entanglement** | A quantum clock and system with no entanglement between them that still show change to an observer inside; or a calculation showing entanglement surviving at a black hole's center. | Photon and trapped-ion clocks, quantum gravity models |
 
-The last row is the most important one for the future of this theory. Without a worked-out, numerical prediction there, the inner simulation is a way of organizing what others have found. With one, it would be a theory in the full scientific sense.
+The last two rows matter most for the future of this theory. They now rest on equations and not only on analogy, but neither yet predicts a number that existing physics does not. Until one does, the inner simulation is a way of organizing what others have found, and not a theory in the full scientific sense.
 
 ## Conclusion
 
-We are each living in a simulation, in one specific sense: a private rendering, built from a trickle of data, of a source we do not see. The evidence for that is good. The source appears to be real, because it keeps correcting us. It may contain neither space nor time as we know them, and the evidence there is suggestive and incomplete. If the whole of it is already laid out, our choices are still part of what it says. As for whether anything beyond the brain is watching, nobody knows.
+We are each living in a simulation, in one specific sense: a private rendering, built from a trickle of data, of a source we do not see. The evidence for that is good. The source appears to be real, because it keeps correcting us. It may contain neither space nor time as we know them, and the evidence there is suggestive and incomplete. In the simplest quantum model, time inside a still universe is exactly as real as the entanglement within it. If the whole of it is already laid out, our choices are still part of what it says. As for whether anything beyond the brain is watching, nobody knows.
 
 We never get to read the original. But every experiment is a comparison between translations, and what stays the same across all of them is the nearest thing we have to the text.
 
 ## Methods {.unnumbered}
 
-The computation uses free fermions at half filling on a lattice with nearest-neighbor hopping of strength 1 and a staggered on-site mass of 1. The ground state is Gaussian, so the entropy of any one or two sites follows exactly from the correlation matrix $C_{ij}=\langle c_i^\dagger c_j\rangle$, and the mutual information is $I_{ij}=S_i+S_j-S_{ij}$. Each pair is given a length $1-\ln(I_{ij}/I_{\max})$, shortest paths through the resulting network define distance, and classical multidimensional scaling gives the coordinates. Shape correlation is $\sqrt{1-d}$, where $d$ is the Procrustes disparity. Dimension shares are fractions of the sum of positive eigenvalues. The random control uses symmetric Gaussian couplings between 100 sites. The unrelated-source comparison uses 200 pairs of independent 50-site random systems. The Bell figures come from 200,000 simulated pairs per setting. The clock rates in Section 6 are standard results for the Schwarzschild geometry, checked by tracing light rays numerically in `code/black_hole_clocks.py`. The rest can be reproduced with `code/space_from_entanglement.py`, except the unrelated-source comparison, which is in `code/null_comparison.py`.
+The computation uses free fermions at half filling on a lattice with nearest-neighbor hopping of strength 1 and a staggered on-site mass of 1. The ground state is Gaussian, so the entropy of any one or two sites follows exactly from the correlation matrix $C_{ij}=\langle c_i^\dagger c_j\rangle$, and the mutual information is $I_{ij}=S_i+S_j-S_{ij}$. Each pair is given a length $1-\ln(I_{ij}/I_{\max})$, shortest paths through the resulting network define distance, and classical multidimensional scaling gives the coordinates. Shape correlation is $\sqrt{1-d}$, where $d$ is the Procrustes disparity. Dimension shares are fractions of the sum of positive eigenvalues. The random control uses symmetric Gaussian couplings between 100 sites. The unrelated-source comparison uses 200 pairs of independent 50-site random systems. The Bell figures come from 200,000 simulated pairs per setting. The clock rates in Section 6 are standard results for the Schwarzschild geometry, checked by tracing light rays numerically in `code/black_hole_clocks.py`. The rest can be reproduced with `code/space_from_entanglement.py`, except the unrelated-source comparison, which is in `code/null_comparison.py`. The exact results are checked in `code/exact_results.py` and the tests are in `code/tests.py`. Their pass rules were committed to the repository before the first run. Afterwards an error in one integral was corrected, which changed no verdict, the harder follow-up to the fifth test was added, and the third test was repeated on a sheet with bond strengths varied by up to 20%. The repeat was needed because a perfectly symmetric sheet folds mirror-image sites together when scrambled, which exaggerated the loss of space. The verdict held, and the repeated figures are the ones quoted.
 
 ## References {.unnumbered}
 
@@ -286,4 +371,6 @@ The computation uses free fermions at half filling on a lattice with nearest-nei
 36. Marletto, C., & Vedral, V. (2017). Gravitationally induced entanglement between two massive particles is sufficient evidence of quantum effects in gravity. *Physical Review Letters*, 119, 240402.
 37. Hawking, S. W. (1975). Particle creation by black holes. *Communications in Mathematical Physics*, 43, 199–220.
 38. Penrose, R. (1965). Gravitational collapse and space-time singularities. *Physical Review Letters*, 14, 57–59.
+39. Hayward, S. A. (2006). Formation and evaporation of nonsingular black holes. *Physical Review Letters*, 96, 031103.
+40. Horton, J. C., & Hoyt, W. F. (1991). The representation of the visual field in human striate cortex. *Archives of Ophthalmology*, 109, 816–824.
 :::
