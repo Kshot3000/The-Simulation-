@@ -1,0 +1,40 @@
+/* Figures for "The Price of Telling Time". Uses the canvas helpers exposed by assets/anim.js. */
+(function () {
+  "use strict";
+  const { FIGS, C, dot, line, STILL } = window.FIGURES, TAU = Math.PI * 2;
+
+  FIGS.beacon = {
+    label: "Two clocks with the same number of ticks. The silent one only turns its hand. The other sends out a ring at every tick. Bars below show the least energy each needs. The second bar is longer by a factor equal to the number of ticks.",
+    height: W => Math.max(300, Math.min(W * .62, 380)),
+    init(f) { f.k = 6; f.slider("Number of ticks", 2, 12, 1, 6, v => { f.k = Math.round(v); }, v => String(Math.round(v))); },
+    draw(f) {
+      const g = f.g, k = f.k, cy = (f.H - 118) / 2 + 12, R = Math.min(44, f.W * .1), t = STILL ? 2.4 : f.t * 1.1, at = Math.floor(t) % k, xs = [f.W * .25, f.W * .72], mx = Math.min(f.W * .26, cy + 4);
+      for (let i = 0; i < 4; i++) { const age = t - Math.floor(t) + i, r = R + age * (mx - R) / 3.2; if (r < mx && Math.floor(t) - i >= 0) { g.globalAlpha = Math.max(0, 1 - (r - R) / (mx - R)); g.beginPath(); g.arc(xs[1], cy, r, 0, TAU); g.strokeStyle = C.gold; g.lineWidth = 2.5; g.stroke(); g.globalAlpha = 1; } }
+      xs.forEach((x, q) => { dot(g, x, cy, R, C.panel); for (let i = 0; i < k; i++) { const a = i / k * TAU - Math.PI / 2; dot(g, x + Math.cos(a) * R * .82, cy + Math.sin(a) * R * .82, i === at ? 4.5 : 2.5, i === at ? C.gold : C.blue); }
+        const a = at / k * TAU - Math.PI / 2; line(g, x, cy, x + Math.cos(a) * R * .62, cy + Math.sin(a) * R * .62, C.ink, 2.5); });
+      const L = 2, W = f.W - 90, e = .5 * (1 - 1 / k), full = 5.5, y0 = f.H - 92;
+      [["Silent clock", e, C.blue], ["Clock that announces every tick", k * e, C.gold]].forEach(([s, v, c], i) => { const y = y0 + i * 46; f.text(s, L, y, { color: C.ink }); g.fillStyle = c; g.fillRect(L, y + 8, W * v / full, 14); f.text(v.toFixed(2), L + W * v / full + 8, y + 20, { color: C.ink }); });
+      f.say("Least energy, in units of h divided by the time between ticks. With " + k + " ticks the second clock needs " + k + " times as much.");
+    }
+  };
+
+  FIGS.fine = {
+    label: "The finest possible tick against how long the clock has to run. For a silent clock it stays near the Planck time. For a clock that announces every tick it rises with the cube root of the running time.",
+    height: W => Math.min(W * .82, 430),
+    init(f) { f.x = 17.64; f.slider("Running time", -20, 17.64, .01, 17.64, v => { f.x = +v; }, v => { v = +v; const T = Math.pow(10, v); return v > 17.6 ? "age of the universe" : T >= 3.156e7 ? sci(T / 3.156e7) + " years" : sci(T) + " s"; }); },
+    draw(f) {
+      const g = f.g, L = 52, R = f.W - 14, T = 34, B = f.H - 46, X = x => L + (R - L) * (x + 43) / 61, Y = y => B - (B - T) * (y + 44) / 24, told = x => Math.max(-42.87, (Math.log10(2 * Math.PI) - 86.5366 + x) / 3);
+      f.text("Finest tick, in seconds", 0, 14); f.text("running time, in seconds", (L + R) / 2, B + 40, { align: "center" });
+      [-44, -38, -32, -26, -20].forEach(y => { line(g, L, Y(y), R, Y(y), C.line, 1); pow(f, y, L - 8, Y(y) + 4, "right"); });
+      [-40, -20, 0, 17].forEach(x => pow(f, x, X(x), B + 19, "center"));
+      line(g, X(-42.87), Y(-42.87), R, Y(-42.87), C.blue, 2.5);
+      g.beginPath(); for (let x = -42.87; x <= 18; x += .1) x < -42.8 ? g.moveTo(X(x), Y(told(x))) : g.lineTo(X(x), Y(told(x))); g.strokeStyle = C.gold; g.lineWidth = 2.5; g.stroke();
+      f.text("silent", R - 14, Y(-42.87) - 9, { align: "right", color: C.ink }); f.text("announced", X(-12), Y(told(-12)) - 16, { align: "right", color: C.ink });
+      const x = f.x, y = told(x); line(g, X(x), B, X(x), Y(y), C.line, 2); dot(g, X(x), Y(-42.87), 6, C.blue); dot(g, X(x), Y(y), 6, C.gold);
+      f.say("Announced ticks can be no finer than " + sci(Math.pow(10, y)) + " seconds. Silent ones could be as fine as 1.4 × 10⁻⁴³ seconds.");
+    }
+  };
+  const SUP = "⁰¹²³⁴⁵⁶⁷⁸⁹", up = n => (n < 0 ? "⁻" : "") + String(Math.abs(n)).split("").map(c => SUP[+c]).join("");
+  function sci(v) { if (v >= 1 && v < 1000) return String(+v.toPrecision(2)); let e = Math.floor(Math.log10(v)), m = v / Math.pow(10, e); if (m >= 9.95) { m = 1; e++; } return m.toFixed(1) + " × 10" + up(e); }
+  function pow(f, n, x, y, align) { f.text("10" + up(n), x, y, { align }); }
+})();
