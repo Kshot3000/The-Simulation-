@@ -1,6 +1,6 @@
 ## Abstract {.unnumbered}
 
-Nobody experiences reality directly. Each of us lives inside a model that a brain builds from a thin stream of data, and physics increasingly suggests that space and time may themselves be a surface layer over something deeper. This paper joins the two observations into one framework, the *inner simulation*. It makes five claims: (1) every observer lives in a rendering, not in the source; (2) the source is real and constrains every rendering, so what survives a change of observer is our best guide to it; (3) space and time belong to the rendered layer; (4) a complete source can still be "written" partly by the choices inside it; and (5) whether something beyond the brain does the experiencing is an open question. The claims are not equally supported, and each is graded. The first has strong evidence. The second is supported and testable. The third is a serious research program without confirmation. The fourth is a philosophical position compatible with the evidence. The fifth is a conjecture that current evidence does not favor. A small computation shows a two-dimensional space being recovered from quantum entanglement alone (shape correlation 0.977), and forty distorted observers agreeing on its structure while disagreeing about its appearance. Four exact results are derived, including that in a timeless quantum model the average change seen from inside equals a measure of entanglement. Six tests with pass rules fixed in advance gave three passes and three failures, and the theory was revised to fit. A second round asked whether each of us lives in a private world cut off from reality. No observer inside a finite world can experience all of it, which can be proven, but one test passed and four failed: our renderings are incomplete and personal, and they still carry a great deal of truth. A third round asked about the fourth dimension. Time as a fourth dimension passed against experiments spanning 128 years, a fourth large dimension of space failed, and the idea that space and time end together where entanglement ends failed in the model used to test it. The framework as a whole is not proven, and the paper says what would refute it.
+Nobody experiences reality directly. Each of us lives inside a model that a brain builds from a thin stream of data, and physics increasingly suggests that space and time may themselves be a surface layer over something deeper. This paper joins the two observations into one framework, the *inner simulation*. It makes five claims: (1) every observer lives in a rendering, not in the source; (2) the source is real and constrains every rendering, so what survives a change of observer is our best guide to it; (3) space and time belong to the rendered layer; (4) a complete source can still be "written" partly by the choices inside it; and (5) whether something beyond the brain does the experiencing is an open question. The claims are not equally supported, and each is graded. The first has strong evidence. The second is supported and testable. The third is a serious research program without confirmation. The fourth is a philosophical position compatible with the evidence. The fifth is a conjecture that current evidence does not favor. A small computation shows a two-dimensional space being recovered from quantum entanglement alone (shape correlation 0.977), and forty distorted observers agreeing on its structure while disagreeing about its appearance. Thirteen exact results are derived, including that in a timeless quantum model the average change seen from inside equals a measure of entanglement. Twenty-one tests with pass rules fixed in advance gave six passes, thirteen failures and two unresolved results, and the theory was revised to fit. No observer inside a finite world can experience all of it, but our renderings still carry a great deal of truth. Time is a fourth dimension joined to space, and there is no fourth large dimension of space. The proposal that space and time both end where entanglement ends failed twice: entanglement freezes instead of running out toward the center of a black hole, and in a heated field space and time outlast it. Good rendering turned out not to be the same thing as a unified mind, and the mark of a single choice survives only in the whole. The framework as a whole is not proven, and the paper says what would refute it.
 
 ## What this paper claims, and what it does not
 
@@ -14,7 +14,7 @@ Three kinds of statement appear below, and the difference matters:
 - **Supported or speculative:** argued for in the scientific literature, but unconfirmed or contested.
 - **Proposed:** this paper's own suggestion, or a philosophical position that experiments may never settle.
 
-No paper could prove every part of this theory with the evidence that exists today. A framework earns trust by exposing itself to failure, so Section 12 lists what would sink each claim.
+No paper could prove every part of this theory with the evidence that exists today. A framework earns trust by exposing itself to failure, so Section 13 lists what would sink each claim.
 
 ## The framework
 
@@ -274,17 +274,22 @@ $$\ell_{\text{time}}=\frac{\Delta E\,T}{\hbar},$$
 
 where $\Delta E$ is the spread in the system's energy. The spread is zero exactly when clock and system are unentangled. Then the dimension of time has no length at all, although the clock still has all its readings.
 
-### A better "because" {.unnumbered}
+### The entanglement proposal, and what became of it {.unnumbered}
 
-Entanglement suggests a replacement for the cause that failed. In Section 5, weakening entanglement pulled *space* apart. In Result 2, removing entanglement stopped *time*. That leads to this paper's revised proposal:
+Entanglement suggests a replacement for the cause that failed. In Section 5, weakening entanglement pulled *space* apart. In Result 2, removing entanglement stopped *time*. That led to this paper's revised proposal:
 
 > **Space and time both end where entanglement ends.** A black hole's center would be an end of time because the entanglement that makes time there has run out.
 
-The first half holds in the models above. The second is a conjecture. No calculation here shows entanglement vanishing at a black hole's center, and in some well-studied models the entanglement linked to a black hole's interior *grows* for a long time, which may count against it. A later test in a different model, described in Section 10, also went against the idea that the two end together.
+**This proposal has since been tested twice, in Section 10, and both results went against it.**
+
+- *Inside a black hole*, entanglement does not run out toward the center. For a free field it levels off and freezes.
+- *In a heated field*, space and time can both still be read after all entanglement between the field's parts is gone.
+
+So the proposal is **not supported as stated**. The first test shows entanglement lasting to a place where time ends. The second shows time lasting where that entanglement has ended. What survives is narrower. In the timeless model of Result 2, time inside stops exactly when the *system and its clock* are no longer entangled. That is a different entanglement from the kind that links the parts of a system to one another. A new candidate for black holes, that time ends where *contact* ends, came out of the first test and has not been tested itself.
 
 ## Testing the theory
 
-Each test below had its pass rule written and posted publicly before the first run. Three passed and three failed.
+Each test below had its pass rule written and posted publicly before the first run. In this first round, three passed and three failed.
 
 | Test | Result | What it means |
 |:---|:---|:----------|
@@ -314,7 +319,48 @@ By the rules as written the fifth test passed, which gives the count of three. I
 
 **The bridge.** The human brain's visual map is roughly logarithmic: a step near the center of gaze gets far more cortex than the same step at the edge [@40]. Entanglement distance is logarithmic too, but only in systems with no energy gap (Result 3). When each law was fitted to near distances and asked to predict far ones, the logarithm won easily in the gapless system and lost to a straight line in the gapped one. The bridge survives only in a narrower form: *brains and quantum space may share a law where neither has a built-in scale.* Both could follow from that lack of scale alone, with no deeper link, so this is not yet evidence for the bridge.
 
-### Round two: is each of us in a private world? {.unnumbered}
+### Round two: does entanglement run out inside a black hole? {.unnumbered}
+
+This paper staked its black hole claim on one calculation, so here it is. Take a free quantum field inside a simple black hole. Start it at the horizon in the state that a falling observer finds smooth, with the heat Hawking predicted. Follow it inward, and measure the entanglement between neighboring regions with a quantity called negativity, which counts only quantum links and ignores ordinary correlation. The pass rules were again posted before the first run, along with a note that the equations already hinted at failure.
+
+| Test | Rule for a pass | Result |
+|:---|:---|:----------|
+| **Along the interior** | Falls below 1% of its peak | **Unresolved by the rule.** It levels off at 23%. Five of six variations failed, and an unphysically hot start leveled off at 0.95%. |
+| **Around the sphere** | Falls below 1% of its peak | **Failed.** It *grows* twentyfold inside the horizon, then levels off at 63%. All six variations agree. |
+| **Seen with a ruler of fixed size** | Falls below 1%, and does *not* do so around an ordinary point of empty space | **Failed.** It falls to 0.09% in the black hole, and to 0.04% around an ordinary point where nothing ends. |
+
+The conjecture needed all three, so it is **not supported**.
+
+::: {.fig data-fig="frozen" data-cap="**Figure 15. The links freeze and the contact goes.** Computed data. Gold links are entanglement around the sphere. The shaded wedge shows how far a signal from the top dot could still travel before the center. The ring is drawn at a fixed size; the real one shrinks to nothing."}
+:::
+
+**Why it freezes.** This can be shown exactly for a field with any finite number of parts. Use $y=\ln(r_s/r-1)$ as the time inside, so that the center lies at $y\to\infty$. In units where $r_s=c=\hbar=1$, each mode of the field, with momentum $k$ along the interior and angular number $l$, obeys
+
+$$H=\tfrac12 p^2+\tfrac12\big[\,r^4k^2+r^2f\,(l(l+1)+m^2r^2)\,\big]x^2,\qquad f=e^{y},\quad r=\frac{1}{1+e^{y}}.$$
+
+The first term acts on each place separately, and nothing done to places separately can change the entanglement between them. The bracket is what links one place to the next, and near the center it dies away like $e^{-y}$. Free motion makes $x$ grow only in proportion to $y$, so the total effect still to come is at most of order $\int y^2e^{-y}\,dy$, which is finite and shrinks to zero. The entanglement therefore settles to a fixed value. The argument does not say how large that value is. The computation does.
+
+**The unclear case.** The hot start was five times Hawking's temperature. Heat destroys entanglement, and in later checks hotter starts left less: 23% at Hawking's temperature, 1.5% at twice that and 0.2% at ten times. In every case the value froze above zero. The 1% rule could not tell "small" from "running out", which was a flaw in the rule. The verdict stays as written.
+
+**The ruler.** There is one sense in which entanglement does run out. A sphere shrinking to nothing has less and less room for parts of a given size, and entanglement across a surface is known to follow the surface's area [@60]. But the same is true of a small sphere around any point in this room. Running out in that sense does not mark the end of anything.
+
+**What others have found.** For strongly interacting matter described by a different kind of gravity model, Engelhardt and Horowitz found that near some singularities the leading, area-like part of the entanglement goes to zero while the remaining part can grow without limit [@59]. They suggested the free-field case as future work. Caceres and colleagues built a measure of the number of active degrees of freedom that does vanish at such a singularity [@61]. So the question is not closed, and the answer depends on what is counted.
+
+**What this does not show.** The field here does not interact with itself or push back on the black hole. Very fine detail freezes later than coarse detail, so for any fixed distance from the center there is detail that has not frozen yet. Closer than about the Planck length, where quantum gravity should take over, the calculation means nothing.
+
+#### What does end at the center {.unnumbered}
+
+The same equations show what goes when entanglement stays. From radius $r$, light sent around the sphere can still travel through an angle of at most
+
+$$\Delta\phi=2\arcsin\sqrt{r/r_s}$$
+
+before the center. At the horizon that is 180°, just enough to reach the far side. At a hundredth of the horizon radius it is 11°, and at the center it is zero. The reach along the interior, $-r-r_s\ln(1-r/r_s)$ in the standard coordinate, also goes to zero. Neighboring places stay entangled and lose all power to affect one another. That suggests a second replacement for the cause:
+
+> **Time ends where contact ends.** At a black hole's center every place is cut off from every other within a finite time, with its entanglement frozen in.
+
+This idea was chosen *after* seeing the results, so nothing here counts as a test of it. It also restates something known: loss of contact near singularities is called asymptotic silence [@62]. In its favor, contact is *not* lost in all directions at the edges that fooled the earlier ideas, such as the horizon seen by an accelerating observer in empty space or the inner horizon of an idealized charged black hole. Against it, the center of that charged black hole is an ending of a different kind, and the idea may not cover it. It needs its own rules and its own test. The heated field in round four offers a hint and no more. For a free field, the power of one event to affect another does not depend on temperature, and time stayed readable there after entanglement was gone.
+
+### Round three: is each of us in a private world? {.unnumbered}
 
 The boldest reading of this theory is that nobody can see true reality and each of us lives in a simulation of our own. That is several claims, and they do not stand or fall together. Color is a good place to test them, because the light, the eye and the differences between people can all be measured. The people here are simulated, using a published model of normal color vision fitted to 75 real observers [@43]. The surfaces are measured from real materials. The pass rules were again posted before the first run. A difference of about 1 on the color scale used is just noticeable.
 
@@ -328,14 +374,14 @@ The boldest reading of this theory is that nobody can see true reality and each 
 
 **What we miss.** The eye reduces the whole spectrum of a light to three numbers. Sampled at 65 wavelengths, that leaves 62 directions in which a surface can change with no effect on what is seen. The twins are computed, not materials found in nature, but nothing in physics forbids them.
 
-::: {.fig data-fig="twins" data-cap="**Figure 15. Two realities, one experience.** Computed from measured surfaces. In daylight each pair looks identical, though the curves show that the two surfaces are different. Turn the light toward a lamp and they come apart. Each pair was picked for having a typical split, not the largest."}
+::: {.fig data-fig="twins" data-cap="**Figure 16. Two realities, one experience.** Computed from measured surfaces. In daylight each pair looks identical, though the curves show that the two surfaces are different. Turn the light toward a lamp and they come apart. Each pair was picked for having a typical split, not the largest."}
 :::
 
 **What we do not miss.** The three signals still carry most of what matters about the objects around us. Overall lightness is not the whole story: with it removed, in a check added afterwards, the figure was 86%. And one change of lamp breaks nearly every tie. Reality cannot be taken in at a glance, but it can be questioned from another angle.
 
 **Whose world is it?** On a narrow-band screen, a match that is perfect for one person is visibly wrong for most others, with neither of them in error.
 
-::: {.fig data-fig="people" data-cap="**Figure 16. One screen, six people.** Computed. In each disc the left half is a real surface and the right half is a screen that person 1 has adjusted to match it. The other five are the next five simulated people drawn, not chosen. Colors are approximate, since your own screen and eyes come between you and them."}
+::: {.fig data-fig="people" data-cap="**Figure 17. One screen, six people.** Computed. In each disc the left half is a real surface and the right half is a screen that person 1 has adjusted to match it. The other five are the next five simulated people drawn, not chosen. Colors are approximate, since your own screen and eyes come between you and them."}
 :::
 
 Color alone does not make anyone's world unique, but color is one thread of experience. Wang, Murai and Whitney measured where nine people saw objects and how large they looked. Each had a personal pattern of stretched and squeezed space: a person's results matched their own at another session ($r=0.71$) far better than they matched other people's ($r=0.22$) [@44]. That is direct human evidence for private renderings, from a small group.
@@ -346,7 +392,7 @@ Color alone does not make anyone's world unique, but color is one thread of expe
 
 **The verdict.** "Nobody can experience all of reality" is proven, under the two conditions in Result 5. "Each of us has our own rendering" is supported by human evidence. "We cannot experience true reality *at all*" fails: what we have is a partial and personal view of something real, and it can be improved. Some philosophers would go further and say that seeing part of reality is still seeing reality itself. These tests do not rule that out. What cannot be proven, by Result 7, is what anyone else's world feels like.
 
-### Round three: is there a fourth dimension? {.unnumbered}
+### Round four: is there a fourth dimension? {.unnumbered}
 
 "The fourth dimension" can mean two things. One is **time**, joined to space as a single four-dimensional whole. That is what this paper means by spacetime. The other is **a fourth dimension of space**, a direction at right angles to up, across and forward. The two have different answers. The pass rules were again posted before the first run. Relativity is among the best-tested theories there is, so the first and last results below were expected. The others were not certain.
 
@@ -360,14 +406,14 @@ Color alone does not make anyone's world unique, but color is one thread of expe
 
 **Time is the fourth dimension.** By Result 8 the question is the value of $Kc^2$: zero if time stands apart, and one if Einstein was right. Light in flowing water, measured in 1886 [@49], gives $1.03\pm0.04$. Muons circling at nearly light speed, which live about 29 times longer than muons at rest [@50], give $0.999\pm0.002$. Lithium ions at a third of light speed [@51] give $1$ to within four parts in a hundred million. Values near zero are excluded many times over, by three kinds of matter at speeds from a few meters per second to almost that of light. This is as close to proof as physics comes, under the assumptions stated in Result 8.
 
-::: {.fig data-fig="boost" data-cap="**Figure 17. Turning time into space.** Exact. Each dot is an event, something that happens at one place and one moment. Change the observer's speed and the time and distance between the two gold events both change, because motion trades one for the other. The interval does not change. Dashed lines are light."}
+::: {.fig data-fig="boost" data-cap="**Figure 18. Turning time into space.** Exact. Each dot is an event, something that happens at one place and one moment. Change the observer's speed and the time and distance between the two gold events both change, because motion trades one for the other. The interval does not change. Dashed lines are light."}
 :::
 
 **Time can be read out of quantum correlations.** In Section 5 a map of space was recovered from entanglement at a single moment. Here 60 events were scattered through space *and* time in the calmest state of a quantum field. The labels were shuffled, each correlation was given 10% noise, and nothing else was supplied. For this kind of field, the correlation $W$ of two events contains their interval, $\operatorname{Re}\,[1/(4\pi^2W)]$, up to a small constant. Kempf and colleagues have proposed that spacetime distance could be *replaced* by correlation on this basis [@52; @53]. Fed through Result 9, the correlations gave three directions of one sign and one of the other, every time. Dealing the same numbers to the wrong pairs never did. As before, this is reading geometry back out: the field was defined on space and time to begin with, so the test shows that correlations can *carry* the fourth dimension, not that they create it.
 
-**Space and time do not end together.** This paper's revised proposal says that both end where entanglement ends. Heating the field destroys its entanglement, so it gives a direct test in a model. The space reading fell below the pass mark at temperature 0.83 and the time reading at 2.16, a ratio of 2.6 where the rule allowed 2.
+**Space and time do not end together.** This paper's revised proposal says that both end where entanglement ends. Round two tested it inside a black hole. Heating a field destroys its entanglement, which gives a second and separate test. The space reading fell below the pass mark at temperature 0.83 and the time reading at 2.16, a ratio of 2.6 where the rule allowed 2.
 
-::: {.fig data-fig="heat" data-cap="**Figure 18. Heating spacetime.** Computed data. Top: a grid of events in one direction of space (across) and time (up), as recovered from correlations alone. Bottom: how well space and time can be read from the full four-dimensional test. Beyond the dashed line there is provably no entanglement between any parts of the field, yet the time reading is still well above chance."}
+::: {.fig data-fig="heat" data-cap="**Figure 19. Heating spacetime.** Computed data. Top: a grid of events in one direction of space (across) and time (up), as recovered from correlations alone. Bottom: how well space and time can be read from the full four-dimensional test. Beyond the dashed line there is provably no entanglement between any parts of the field, yet the time reading is still well above chance."}
 :::
 
 The exact ratio should not be trusted, because it depends on arbitrary choices. In checks added afterwards, space faded first in every setup tried, but in one of the three alternatives the ratio was 1.7, which would have passed. Another added check matters more. Above temperature 1.44 it can be proven that no entanglement is left between any parts of this field at any one moment. Just past that point the time reading still scored 0.59, against 0.02 for chance. A reader who allows for the heat can still map space there almost perfectly (0.98, against 0.05 for chance). In this model, ordinary correlations are enough to carry both.
@@ -380,12 +426,72 @@ The exact ratio should not be trusted, because it depends on arbitrary choices. 
 
 ### What changed because of the tests {.unnumbered}
 
-- The black hole hypothesis no longer says that fast time causes the end of time. It now points to entanglement, as a conjecture.
+- The black hole hypothesis no longer says that fast time causes the end of time. It pointed to entanglement next, and round two counted against that too. Loss of contact is the current candidate, untested.
 - Claim 2 now requires independent errors, not just agreement.
 - Claim 1 now says that a rendering is incomplete and personal, not cut off from reality. The stronger reading failed.
 - Claim 3 now carries an open problem: why is the universe in a state that looks like space?
 - The bridge hypothesis is limited to systems without a built-in scale.
-- The proposal that space and time *both* end where entanglement ends now has a result against it. Two kinds of entanglement have to be kept apart: between the *parts* of a system, which gave space in Section 5, and between a system and its *clock*, which gives time in Results 2 and 10. Losing the first did not end time. In its narrower form the proposal is that time ends where entanglement with every clock ends.
+- The proposal that space and time *both* end where entanglement ends is no longer held as stated. Two tests in different models went against it. What remains is a result about timeless models: time ends there when the system is no longer entangled with its clock.
+
+## Consciousness and the meaning of life
+
+Two questions sit behind this whole theory: what is consciousness, and what is life for? Neither is proven here, and nobody else has proven them either. What can be done is to separate the parts that mathematics and experiment can reach from the parts they cannot, and then test the reachable parts.
+
+### What consciousness is, on this theory {.unnumbered}
+
+This paper's proposal is: **consciousness is the rendering as it is for the one doing the rendering, with a self drawn inside the picture.** The self belongs to the rendering too. When a rubber hand is stroked in time with a person's own hidden hand, many people come to feel the rubber one as theirs [@63]. The brain had to decide what counts as "me," and it can be led to decide wrongly.
+
+That describes what consciousness *does*. It does not explain why any of it is felt, which is still the hard problem. The next two results, and a return to an earlier one, show how much of that gap can be closed from outside. Like those in Section 9 they are exact, and they apply known mathematics.
+
+**Result 11. Behavior alone cannot settle who is conscious.** Some leading theories tie consciousness to loops in a system's wiring. Take a three-part machine whose output feeds back into itself, and a second machine with no loops at all that keeps a longer list of past inputs. For all 4,096 possible input sequences of length 12, they gave identical outputs. Cutting the looped one at its weakest place loses 1 bit; the loop-free one can be cut with no loss. A theory based on wiring calls these machines different, and nothing they do will ever show it. This is a small case of the "unfolding argument" [@64]. Its authors conclude that such theories are false or beyond science. The milder conclusion is enough here: a proof of consciousness cannot come from behavior alone. Result 7 said that behavior cannot show *what* an experience is like. This one says that behavior cannot settle, between rival theories, *whether* there is one.
+
+::: {.fig data-fig="loop" data-cap="**Figure 20. Same behavior, different insides.** Both machines receive the same random input. The left one feeds its output back into itself. The right one only passes signals forward. Their outputs never differ, for any input this long."}
+:::
+
+**Result 12. A soul that makes a difference must leave a gap.** Let $X$ be the complete state of a brain, $B$ what the person does, and $Z$ a signal from somewhere else. There are two cases. If $I(B;Z\,|\,X)=0$, the signal changes nothing beyond what the brain state already accounts for, and no experiment on brains and behavior can find it. If $I(B;Z\,|\,X)=I>0$, then anyone who can name and record $Z$ can detect it. For a yes-or-no signal and a yes-or-no action, a small effect needs about
+
+$$n\approx\frac{28.5}{I}\ \text{trials}\quad(I\text{ in bits})$$
+
+for a five-sigma result with 90% power. A signal that tips a coin-flip decision between 49% and 51% would need about 99,000 trials. So the receiver idea in claim 5 has a testable form and an untestable one. The testable form has to say what $Z$ is, and so far no version has.
+
+**You cannot see all of yourself.** Result 5 applies inward as well. A record held in one part of a system has fewer possible states than the whole system, so at least two states of the whole must share a record [@41]. No observer can distinguish every state of a system that contains them. An inner simulation always has a blind spot, and part of it is the one running the simulation.
+
+### Test: is good rendering the same as being unified? {.unnumbered}
+
+If consciousness is the rendering, and if leading theories are right that it is also *integration* (the whole carrying more than its separate parts), then better renderers should be more integrated. The pass rule was a rank correlation of at least 0.5 across 300 random five-part networks watching a small hidden world.
+
+**It failed, and in the wrong direction.** The correlation was −0.43 (95% interval −0.53 to −0.32). Follow-up runs, designed after seeing this, explain most of it. Strong internal wiring raises integration and drowns out the senses. With the strength of the wiring held fixed, the link nearly vanishes (−0.13). When 24 networks were tuned to render better, their average information about the world rose from 0.29 to 0.73 bits, while integration barely moved (0.055 to 0.062 bits). Loops did help, because they give memory: the same tuning without loops reached only 0.55 bits.
+
+So rendering well and being unified are two different things, at least in small networks and by this simplified measure. The proposal above has to change: **rendering is not enough for consciousness, even if this theory is right.** Something must be added, and this paper does not know what it is.
+
+::: {.fig data-fig="nets" data-cap="**Figure 21. Rendering is not unity.** Computed data. Each dot is one random network. If rendering and integration were the same thing the dots would climb to the right. The best renderers sit near the bottom."}
+:::
+
+### What can be proven about the meaning of life {.unnumbered}
+
+**Result 13. Facts alone do not fix a purpose.** Hume argued that no "ought" follows from an "is" [@65]. A version of this can be shown exactly. Take a world with fixed laws, and any complete way of living in it. There is always a goal for which that way of living is the single best one: the goal that values exactly those choices. In a small random world with 81 possible ways of living, all 81 came out uniquely best for some goal. That many goals fit the same behavior is well known in machine learning [@66]. So the laws of a world, together with every fact about how someone lives in it, never single out one purpose. In this model a purpose has to be added from somewhere else.
+
+**Test: does a choice leave a mark that lasts?** Many people hope that what they do is never quite erased. Physics can say something about that. A chain of 12 quantum parts evolved under chaotic laws [@67], twice, with a single part different at the start. The *mark* is how well the two histories can be told apart: 1 means perfectly, and 0 means not at all.
+
+- **On the whole, the mark never fades.** It stayed at 1 to within rounding error. This was certain in advance, since a closed quantum system loses nothing, and it served as a check on the code.
+- **Up close, it is lost.** The rule asked whether the best single part still showed a mark of 0.1 at late times. It showed 0.06, so the test **failed**. In a follow-up with 8, 10, 12 and 14 parts it kept shrinking: 0.15, 0.09, 0.06, 0.04.
+
+What remains is a pattern shared across the parts. With half of the chain the two histories could be told apart at 0.59, and with one part more than half, at 0.86. Those numbers were almost the same at every length tried. A closely related rule, that information becomes readable once you hold more than half of a scrambled system, is known from the study of black holes [@68].
+
+::: {.fig data-fig="mark" data-cap="**Figure 22. The mark of one choice.** Computed data, averaged over 20 random starts. One part begins differently. The difference spreads along the chain and fades from every single place, while the chain as a whole keeps all of it. The bars show how much can be read from a piece of each size at late times."}
+:::
+
+In this model a choice is never erased from the whole, and it soon becomes impossible to find in any one place. That is a statement about small closed systems. Whether the universe is one is not known.
+
+### This paper's position on meaning {.unnumbered}
+
+What follows is philosophy, not a result.
+
+**Life has no meaning written into the source that physics could read. Meaning is made inside the rendering, by beings to whom things matter.** That does not make it unreal, any more than temperature is unreal because one molecule has none. If claim 4 is right, your choices are part of what the story says. The model above adds a picture of how that can be true: what you do goes into the whole, even where nobody can point to it.
+
+Psychology studies the *sense* of meaning, which can be measured. In two studies that followed people over a month, feeling that one's life matters predicted later judgments of meaning, while purpose and coherence did not [@69]. Across ten studies with 136,265 people, a stronger sense of purpose went with a 17% lower risk of death over about seven years [@70]. That is an association with signs of publication bias, and it does not show that purpose lengthens life.
+
+A reader who believes that meaning comes from God or a higher plane is not contradicted by anything here. Result 13 says only that laws and facts do not supply a purpose by themselves.
 
 ## Objections
 
@@ -397,7 +503,7 @@ The exact ratio should not be trusted, because it depends on arbitrary choices. 
 
 **"Emergent means unreal."** It does not. A single molecule has no temperature, but a hot stove still burns. If space and time are emergent, they are real at their own level.
 
-**"The bridge hypothesis is only an analogy."** At present, that is fair. It becomes more than an analogy only if it leads to a prediction that neither neuroscience nor physics makes alone. Section 12 suggests where one might be found.
+**"The bridge hypothesis is only an analogy."** At present, that is fair. It becomes more than an analogy only if it leads to a prediction that neither neuroscience nor physics makes alone. Section 13 suggests where one might be found.
 
 ## What would prove this wrong
 
@@ -408,22 +514,29 @@ The exact ratio should not be trusted, because it depends on arbitrary choices. 
 | **3. Interface** | A confirmed theory of quantum gravity in which spacetime is basic; or gravity shown to be unable to entangle two masses, which would undercut the idea that geometry is quantum at heart. | Tabletop gravity-entanglement proposals [@35; @36] |
 | **Black holes** | Clocks held near a horizon shown not to slow as relativity says; or signs of a surface or barrier at the horizon that stops anything falling through; or a confirmed theory in which spacetime continues past the center. | Observations of stars and gas near black holes, gravitational waves, quantum gravity |
 | **4. Self-writing** | Not directly testable. It fails if the reasoning fails, for instance if deliberation could be shown to play no causal role in action. | Philosophy, neuroscience of decision |
-| **5. Experiencer** | It has no agreed test, which is its main weakness. A useful version would have to name a mental ability that persists when the brain activity known to support it is absent, under controlled conditions. | Consciousness research |
+| **5. Experiencer** | It has no agreed test, which is its main weakness. A useful version would have to name a mental ability that persists when the brain activity known to support it is absent, under controlled conditions; or name the outside signal and record it (Result 12). | Consciousness research |
+| **Consciousness as rendering** | A creature with rich, reportable experience and no inner model of the world or itself. Rendering alone is already known to be too little (Section 11). | Neurology, consciousness research |
+| **Meaning is made** | A purpose derived from physical facts alone, with no goal or value assumed. Result 13 shows, in a model, why this should fail. | Philosophy |
 | **Bridge** | In its narrowed form: a scale-free quantum system whose distance law is not logarithmic, or evidence that the brain's map is logarithmic for reasons unrelated to compression. | Vision data, quantum simulators |
 | **Fourth dimension** | Two careful experiments giving different values of $K$, or any giving zero. For space, gravity departing from $1/r^2$ at short range would *reveal* an extra dimension. | Ion clocks, short-range gravity tests |
-| **Time from entanglement** | A quantum clock and system with no entanglement between them that still show change to an observer inside; or a calculation showing entanglement surviving at a black hole's center. | Photon and trapped-ion clocks, quantum gravity models |
+| **Time from entanglement** | A quantum clock and system with no entanglement between them that still show change to an observer inside. The wider claim, that space and time both end where entanglement ends, has **already failed two tests** (Section 10). | Photon and trapped-ion clocks |
+| **Time ends with contact** | A place where every direction loses contact within a finite time and spacetime still continues; or an ending where contact survives. | Known solutions of Einstein's equations, quantum gravity models |
 
-The bridge and time-from-entanglement rows matter most for the future of this theory. They now rest on equations and not only on analogy, but neither yet predicts a number that existing physics does not. Until one does, the inner simulation is a way of organizing what others have found, and not a theory in the full scientific sense.
+The rows on the bridge and on time matter most for the future of this theory. They now rest on equations and not only on analogy, but none yet predicts a number that existing physics does not. Until one does, the inner simulation is a way of organizing what others have found, and not a theory in the full scientific sense.
 
 ## Conclusion
 
-We are each living in a simulation, in one specific sense: a private rendering, built from a trickle of data, of a source we do not see. The evidence for that is good. The source appears to be real, because it keeps correcting us. It may contain neither space nor time as we know them, and the evidence there is suggestive and incomplete. Time is a fourth dimension joined to space, which is measured fact, whatever may lie beneath it. In the simplest quantum model, time inside a still universe is exactly as real as the entanglement within it. If the whole of it is already laid out, our choices are still part of what it says. As for whether anything beyond the brain is watching, nobody knows.
+We are each living in a simulation, in one specific sense: a private rendering, built from a trickle of data, of a source we do not see. The evidence for that is good. The source appears to be real, because it keeps correcting us. It may contain neither space nor time as we know them, and the evidence there is suggestive and incomplete. Time is a fourth dimension joined to space, which is measured fact, whatever may lie beneath it. In the simplest quantum model, time inside a still universe is exactly as real as the entanglement within it. If the whole of it is already laid out, our choices are still part of what it says. As for whether anything beyond the brain is watching, nobody knows. Physics will not hand us a purpose. In this theory, meaning is something the living make, inside the only world they ever see.
 
 We never get to read the original. But every experiment is a comparison between translations, and what stays the same across all of them is the nearest thing we have to the text.
 
 ## Methods {.unnumbered}
 
-The computation uses free fermions at half filling on a lattice with nearest-neighbor hopping of strength 1 and a staggered on-site mass of 1. The ground state is Gaussian, so the entropy of any one or two sites follows exactly from the correlation matrix $C_{ij}=\langle c_i^\dagger c_j\rangle$, and the mutual information is $I_{ij}=S_i+S_j-S_{ij}$. Each pair is given a length $1-\ln(I_{ij}/I_{\max})$, shortest paths through the resulting network define distance, and classical multidimensional scaling gives the coordinates. Shape correlation is $\sqrt{1-d}$, where $d$ is the Procrustes disparity. Dimension shares are fractions of the sum of positive eigenvalues. The random control uses symmetric Gaussian couplings between 100 sites. The unrelated-source comparison uses 200 pairs of independent 50-site random systems. The Bell figures come from 200,000 simulated pairs per setting. The clock rates in Section 6 are standard results for the Schwarzschild geometry, checked by tracing light rays numerically in `code/black_hole_clocks.py`. The rest can be reproduced with `code/space_from_entanglement.py`, except the unrelated-source comparison, which is in `code/null_comparison.py`. The exact results are checked in `code/exact_results.py` and the tests are in `code/tests.py`. The second round is in `code/private_worlds.py`. It uses light sampled every 5 nm from 390 to 710 nm, observers aged 32 viewing a 10-degree patch, the between-person spreads published in [@43], and the CIEDE2000 color difference. The model may overstate the spread between people, and cutting it by 20% changed no verdict. The fourth-dimension tests are in `code/fourth_dimension.py`. The field is a massless scalar on a periodic lattice of $128^3$ sites, with events in a box 16 units on a side and high energies damped by $e^{-2\omega}$, which stands for clocks of finite sharpness. A direction counts if its eigenvalue is at least a quarter of the largest. The scores in the heating test are the shares of variance ($R^2$) in the true positions and times explained by the recovered directions. The value of $K$ from water includes the known correction for dispersion, and the muons' speed was taken as light speed to within 0.1% instead of being worked out from Einstein's formula. Mercury's limit assumes that relativity explains the rest of its motion. All pass rules were committed to the repository before the first run. After the first run of the third round, a mistaken check of Result 8 was corrected and the added checks on the heating test were written. Neither changed a verdict. After the first round an error in one integral was corrected, which changed no verdict, the harder follow-up to the fifth test was added, and the third test was repeated on a sheet with bond strengths varied by up to 20%. The repeat was needed because a perfectly symmetric sheet folds mirror-image sites together when scrambled, which exaggerated the loss of space. The verdict held, and the repeated figures are the ones quoted.
+The computation uses free fermions at half filling on a lattice with nearest-neighbor hopping of strength 1 and a staggered on-site mass of 1. The ground state is Gaussian, so the entropy of any one or two sites follows exactly from the correlation matrix $C_{ij}=\langle c_i^\dagger c_j\rangle$, and the mutual information is $I_{ij}=S_i+S_j-S_{ij}$. Each pair is given a length $1-\ln(I_{ij}/I_{\max})$, shortest paths through the resulting network define distance, and classical multidimensional scaling gives the coordinates. Shape correlation is $\sqrt{1-d}$, where $d$ is the Procrustes disparity. Dimension shares are fractions of the sum of positive eigenvalues. The random control uses symmetric Gaussian couplings between 100 sites. The unrelated-source comparison uses 200 pairs of independent 50-site random systems. The Bell figures come from 200,000 simulated pairs per setting. The clock rates in Section 6 are standard results for the Schwarzschild geometry, checked by tracing light rays numerically in `code/black_hole_clocks.py`. The rest can be reproduced with `code/space_from_entanglement.py`, except the unrelated-source comparison, which is in `code/null_comparison.py`. The exact results are checked in `code/exact_results.py` and the tests are in `code/tests.py`. The second round is in `code/private_worlds.py`. It uses light sampled every 5 nm from 390 to 710 nm, observers aged 32 viewing a 10-degree patch, the between-person spreads published in [@43], and the CIEDE2000 color difference. The model may overstate the spread between people, and cutting it by 20% changed no verdict. The fourth-dimension tests are in `code/fourth_dimension.py`. The field is a massless scalar on a periodic lattice of $128^3$ sites, with events in a box 16 units on a side and high energies damped by $e^{-2\omega}$, which stands for clocks of finite sharpness. A direction counts if its eigenvalue is at least a quarter of the largest. The scores in the heating test are the shares of variance ($R^2$) in the true positions and times explained by the recovered directions. The value of $K$ from water includes the known correction for dispersion, and the muons' speed was taken as light speed to within 0.1% instead of being worked out from Einstein's formula. Mercury's limit assumes that relativity explains the rest of its motion. All pass rules were committed to the repository before the first run. After the first run of the fourth round, a mistaken check of Result 8 was corrected and the added checks on the heating test were written. Neither changed a verdict. After the first round an error in one integral was corrected, which changed no verdict, the harder follow-up to the fifth test was added, and the third test was repeated on a sheet with bond strengths varied by up to 20%. The repeat was needed because a perfectly symmetric sheet folds mirror-image sites together when scrambled, which exaggerated the loss of space. The verdict held, and the repeated figures are the ones quoted.
+
+Round two is in `code/black_hole_entanglement.py`, whose pass rules were committed before the first run. It uses a real scalar field on the fixed interior of a Schwarzschild black hole, in the Hartle-Hawking state, with modes evolved by a fourth-order Magnus method. The interior test uses a ring of 128 sites spaced half a horizon radius apart, two neighboring blocks of 32, and $l\le 8$. The sphere test uses 32 rings of latitude, $|m|\le16$ and 32 momenta. Both run from $r=0.999$ to $10^{-12}$ horizon radii, and both were repeated with half and double the spacing, a massive field, no initial heat, and five times the heat. Percentages depend on the grid: over all the grids tried, the sphere kept 60% to 68% and the interior 18% to 31% at Hawking's temperature. That both level off does not depend on it. The tools were checked first against a two-mode squeezed state, an independent equation solver, and the known entropy of a massless chain. Later checks are in `code/black_hole_follow_up.py`.
+
+For Section 11, `code/mind_tests.py` holds the rules, committed before the first run, and `code/mind_followups.py` holds the checks added afterwards. *Integration* is the smallest information lost, averaged over all network states, when the influence of one group of parts on the rest is replaced by noise; it is a simplified relative of the quantity used in integrated information theory, not the full measure. *Rendering* is the mutual information between the network's state and two hidden bits that flip with probability 0.1 per step and are seen through 20% noise. The networks were tuned by 400 steps of random search with weights limited to ±3. The quantum chain is the mixed-field Ising model with fields 0.9045 and 0.8090, started from random unentangled states; the mark is the trace distance, with late times running from 20 to 40.
 
 ## References {.unnumbered}
 
@@ -486,4 +599,16 @@ The computation uses free fermions at half filling on a lattice with nearest-nei
 56. Lee, J. G., Adelberger, E. G., Cook, T. S., Fleischer, S. M., & Heckel, B. R. (2020). New test of the gravitational 1/r² law at separations down to 52 μm. *Physical Review Letters*, 124, 101101. [arXiv:2002.11761](https://arxiv.org/abs/2002.11761)
 57. Ehrenfest, P. (1917). In what way does it become manifest in the fundamental laws of physics that space has three dimensions? *Proceedings of the Amsterdam Academy*, 20, 200–209.
 58. Tegmark, M. (1997). On the dimensionality of spacetime. *Classical and Quantum Gravity*, 14, L69–L75. [arXiv:gr-qc/9702052](https://arxiv.org/abs/gr-qc/9702052)
+59. Engelhardt, N., & Horowitz, G. T. (2013). Entanglement entropy near cosmological singularities. [arXiv:1303.4442](https://arxiv.org/abs/1303.4442)
+60. Srednicki, M. (1993). Entropy and area. *Physical Review Letters*, 71, 666–669. [arXiv:hep-th/9303048](https://arxiv.org/abs/hep-th/9303048)
+61. Caceres, E., Kundu, A., Patra, A. K., & Shashi, S. (2022). Trans-IR flows to black hole singularities. *Physical Review D*, 106, 046005. [arXiv:2201.06579](https://arxiv.org/abs/2201.06579)
+62. Andersson, L., van Elst, H., Lim, W. C., & Uggla, C. (2005). Asymptotic silence of generic cosmological singularities. *Physical Review Letters*, 94, 051101. [arXiv:gr-qc/0402051](https://arxiv.org/abs/gr-qc/0402051)
+63. Botvinick, M., & Cohen, J. (1998). Rubber hands 'feel' touch that eyes see. *Nature*, 391, 756. [doi:10.1038/35784](https://doi.org/10.1038/35784)
+64. Doerig, A., Schurger, A., Hess, K., & Herzog, M. H. (2019). The unfolding argument: Why IIT and other causal structure theories cannot explain consciousness. *Consciousness and Cognition*, 72, 49–59. [doi:10.1016/j.concog.2019.04.002](https://doi.org/10.1016/j.concog.2019.04.002)
+65. Hume, D. (1739). *A Treatise of Human Nature*, Book 3, Part 1, Section 1.
+66. Ng, A. Y., & Russell, S. (2000). Algorithms for inverse reinforcement learning. *Proceedings of the 17th International Conference on Machine Learning*, 663–670.
+67. Kim, H., & Huse, D. A. (2013). Ballistic spreading of entanglement in a diffusive nonintegrable system. *Physical Review Letters*, 111, 127205. [arXiv:1306.4306](https://arxiv.org/abs/1306.4306)
+68. Hayden, P., & Preskill, J. (2007). Black holes as mirrors: quantum information in random subsystems. *Journal of High Energy Physics*, 2007(09), 120. [arXiv:0708.4025](https://arxiv.org/abs/0708.4025)
+69. Costin, V., & Vignoles, V. L. (2020). Meaning is about mattering: Evaluating coherence, purpose, and existential mattering as precursors of meaning in life judgments. *Journal of Personality and Social Psychology*, 118(4), 864–884.
+70. Cohen, R., Bavishi, C., & Rozanski, A. (2016). Purpose in life and its relationship to all-cause mortality and cardiovascular events: A meta-analysis. *Psychosomatic Medicine*, 78(2), 122–133. [doi:10.1097/PSY.0000000000000274](https://doi.org/10.1097/PSY.0000000000000274)
 :::
