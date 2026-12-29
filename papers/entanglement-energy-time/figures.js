@@ -47,6 +47,32 @@
     }
   };
 
+  FIGS.drive = {
+    label: "Two curves against time. The upper one shows the system moving from the first moment to the second, slowly in the middle and fast at the ends. The lower one shows the energy spread in use, high at the ends and low in the middle.",
+    height: W => Math.min(W * .84, 430),
+    init(f) {
+      const n = 400, h = Q / 2, solve = c => { const t = [0], v = []; for (let i = 0; i <= n; i++) v.push(Math.sqrt(Math.sin(-h + 2 * h * i / n) ** 2 + c));
+        let I = 0; for (let i = 1; i <= n; i++) { const m = Math.sqrt(Math.sin(-h + 2 * h * (i - .5) / n) ** 2 + c); t.push(t[i - 1] + 2 * h / n / m); I += m * 2 * h / n; } return { t, v, T: t[n], y: Math.sqrt(t[n] * I) }; };
+      f.set = y => { let a = -15, b = 9; for (let i = 0; i < 50; i++) { const m = (a + b) / 2; if (solve(Math.exp(m)).y > y) a = m; else b = m; }
+        const s = solve(Math.exp(a)); let e = 0; for (let i = 1; i <= n; i++) e += (s.t[i] - s.t[i - 1]) * Math.sin(-h + 2 * h * (i - .5) / n) ** 2; e /= s.T;
+        f.s = s; f.y = y; f.e = Math.log2(1 + 2 * Math.sqrt(e * (1 - e))); f.rms = y / s.T; f.t = 0; };
+      f.slider("Energy spread × time", 1.6, 2.7, .02, 2.4, f.set, v => v.toFixed(2) + " ħ"); f.set(2.4);
+    },
+    draw(f) {
+      const g = f.g, L = 8, R = f.W - 8, s = f.s, n = s.t.length - 1, mid = f.H * .52, T1 = 26, B1 = mid - 14, T2 = mid + 30, B2 = f.H - 26, X = t => L + (R - L) * t / s.T, now = STILL ? s.T * .8 : Math.min(s.T, (f.t % 7) / 6 * s.T);
+      const Y1 = i => B1 - (B1 - T1) * i / n, Y2 = i => B2 - (B2 - T2) * Math.min(1, s.v[i] / Math.max(...s.v));
+      f.text("second moment", L, T1 - 8, { color: C.ink }); f.text("first moment", R, B1 - 6, { align: "right", color: C.ink });
+      [T1, (T1 + B1) / 2, B1].forEach(y => line(g, L, y, R, y, C.line, 1)); f.text("half way", L, (T1 + B1) / 2 - 6);
+      const path = (Y, c) => { g.beginPath(); for (let i = 0; i <= n; i++) i ? g.lineTo(X(s.t[i]), Y(i)) : g.moveTo(X(s.t[i]), Y(i)); g.strokeStyle = c; g.lineWidth = 2.5; g.stroke(); };
+      g.beginPath(); g.moveTo(L, B2); for (let i = 0; i <= n; i++) g.lineTo(X(s.t[i]), Y2(i)); g.lineTo(R, B2); g.closePath(); g.fillStyle = C.panel; g.fill();
+      path(Y1, C.blue); path(Y2, C.blue); line(g, L, B2, R, B2, C.line, 1);
+      f.text("energy spread in use", L, T2 - 12, { color: C.ink }); f.text("time →", R, B2 + 18, { align: "right" });
+      let k = 0; while (k < n && s.t[k + 1] < now) k++; const u = Math.min(1, (now - s.t[k]) / Math.max(1e-9, s.t[Math.min(n, k + 1)] - s.t[k])), at = Y => Y(k) + (Y(Math.min(n, k + 1)) - Y(k)) * u;
+      line(g, X(now), T1, X(now), B2, C.line, 1); dot(g, X(now), at(Y1), 6.5, C.gold); dot(g, X(now), at(Y2), 6.5, C.gold);
+      f.say(f.y < 1.65 ? "Barely enough energy and time. The system must move steadily, and entanglement is dear: " + f.e.toFixed(2) + " units." : "Slow in the middle, fast at the ends. This history needs " + f.e.toFixed(2) + " units of entanglement, the least possible.");
+    }
+  };
+
   FIGS.price = {
     label: "Least entanglement against energy spread times time. The curve falls steadily. Dots from a numerical search lie on or just above it, and nothing lies below.",
     height: W => Math.min(W * .74, 400),

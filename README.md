@@ -46,6 +46,7 @@ python3 papers/what-time-costs/tests.py   # its first tests; also needs cvxpy, a
 python3 papers/entanglement-energy-time/tests.py  # search for cheaper histories; also needs jax, about 2 minutes
 python3 papers/entanglement-energy-time/check.py  # checks of the proof, about 1 minute
 python3 papers/entanglement-energy-time/many.py   # three to six moments, under a minute; many_check.py is a second route
+python3 papers/entanglement-energy-time/clock.py  # the clock's own bill, about 1.5 minutes; clock_check.py is a second route
 python3 papers/the-case-for-creation/tests.py   # eclipses and dark energy; seconds
 python3 papers/the-case-for-creation/weigh.py   # how the judgements change the answer
 python3 papers/arguments-for-a-creator/tests.py        # can small steps build a system that needs all its parts?
