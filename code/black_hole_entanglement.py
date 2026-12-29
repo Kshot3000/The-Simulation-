@@ -248,6 +248,9 @@ def main():
     print({q: v if isinstance(v, str) else v["verdict"] for q, v in res.items()})
     res["curves"] = curves
     (OUT / "black_hole.json").write_text(json.dumps(res, indent=1))
+    share = lambda q: np.round(np.array(curves[q]["neg"]) / max(curves[q]["neg"]), 4).tolist()
+    web = dict(r=[float("%.4g" % x) for x in curves["BH1"]["r"]], tunnel=share("BH1"), sphere=share("BH2"))
+    (OUT / "hole.js").write_text("window.HOLE=" + json.dumps(web, separators=(",", ":")) + ";\n")
 
 
 if __name__ == "__main__":
