@@ -87,6 +87,6 @@ for f in folders:
             pdf(f)
 metas = sorted(((json.loads((f / "meta.json").read_text()), f.name) for f in folders), key=lambda x: (x[0]["date"], x[1]), reverse=True)
 items = "\n".join(f'<li><strong><a href="{s}/index.html">{m["title"]}</a></strong><br>{m["shown"]}. {m["blurb"]} <a href="{s}/{m["pdf"]}">PDF</a></li>' for m, s in metas)
-(ROOT / "papers/index.html").write_text(shell("Papers: The Inner Simulation", "Short papers that each settle one question raised by The Inner Simulation.", "../",
+(ROOT / "papers/index.html").write_text(shell("Papers: The Inner Simulation", "Short papers that each take on one open question, from The Inner Simulation and beyond.", "../",
     f'<main class="paper" id="main"><header><h1>Papers</h1><p class="sub">Each one takes a single open question, fixes the pass rules first, and reports what happened, failures included.</p></header>\n<ul class="work">\n{items}\n<li><strong><a href="../paper.html">The Inner Simulation</a></strong><br>The main paper, which these build on.</li>\n</ul></main>'))
 print("papers/index.html lists", len(metas))

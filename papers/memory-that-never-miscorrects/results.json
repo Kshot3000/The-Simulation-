@@ -1,0 +1,180 @@
+{
+ "tests": {
+  "1 32 data bits with 9 check bits": true,
+  "7 agreement": true,
+  "2 8 data bits need 7 check bits": true,
+  "3 16 data bits need 8 check bits": true
+ },
+ "codes": [
+  {
+   "name": "8 data bits",
+   "check_bits": 7,
+   "data_bits": 8,
+   "passed": true,
+   "ones": 34,
+   "triples": {
+    "all": 23.1,
+    "adjacent": 0.0,
+    "undetected": 0
+   }
+  },
+  {
+   "name": "16 data bits",
+   "check_bits": 8,
+   "data_bits": 16,
+   "passed": true,
+   "ones": 64,
+   "triples": {
+    "all": 20.5,
+    "adjacent": 0.0,
+    "undetected": 0
+   }
+  },
+  {
+   "name": "32 data bits",
+   "check_bits": 9,
+   "data_bits": 32,
+   "passed": true,
+   "ones": 135,
+   "triples": {
+    "all": 16.4,
+    "adjacent": 0.0,
+    "undetected": 0
+   }
+  },
+  {
+   "name": "36 data bits",
+   "check_bits": 9,
+   "data_bits": 36,
+   "passed": true,
+   "ones": 174,
+   "triples": {
+    "all": 18.6,
+    "adjacent": 0.0,
+    "undetected": 0
+   }
+  },
+  {
+   "name": "64 data bits",
+   "check_bits": 11,
+   "data_bits": 64,
+   "passed": true,
+   "ones": 264,
+   "triples": {
+    "all": 9.1,
+    "adjacent": 0.0,
+    "undetected": 0
+   }
+  },
+  {
+   "name": "128 data bits",
+   "check_bits": 12,
+   "data_bits": 128,
+   "passed": true,
+   "ones": 612,
+   "triples": {
+    "all": 7.6,
+    "adjacent": 0.0,
+    "undetected": 0
+   }
+  },
+  {
+   "name": "13 data bits, longest possible with 7",
+   "check_bits": 7,
+   "data_bits": 13,
+   "passed": true,
+   "ones": 57,
+   "triples": {
+    "all": 31.3,
+    "adjacent": 5.6,
+    "undetected": 0
+   }
+  }
+ ],
+ "longest": {
+  "any weight, 4 check bits": {
+   "search": 5,
+   "simple": 5,
+   "agree": true,
+   "nodes_search": 2,
+   "nodes_simple": 5
+  },
+  "any weight, 5 check bits": {
+   "search": 7,
+   "simple": 7,
+   "agree": true,
+   "nodes_search": 15,
+   "nodes_simple": 16
+  },
+  "any weight, 6 check bits": {
+   "search": 12,
+   "simple": 12,
+   "agree": true,
+   "nodes_search": 4706,
+   "nodes_simple": 7968
+  },
+  "odd weight, 4 check bits": {
+   "search": 4,
+   "simple": 4,
+   "agree": true,
+   "nodes_search": 4,
+   "nodes_simple": 4
+  },
+  "odd weight, 5 check bits": {
+   "search": 6,
+   "simple": 6,
+   "agree": true,
+   "nodes_search": 6,
+   "nodes_simple": 6
+  },
+  "odd weight, 6 check bits": {
+   "search": 10,
+   "simple": 10,
+   "agree": true,
+   "nodes_search": 27,
+   "nodes_simple": 43
+  },
+  "odd weight, 7 check bits": {
+   "search": 15,
+   "simple": 15,
+   "agree": true,
+   "nodes_search": 100642,
+   "nodes_simple": 169789
+  }
+ },
+ "brute": {
+  "any weight, 4 check bits": 5,
+  "odd weight, 4 check bits": 4
+ },
+ "seven": {
+  "n20_found": true,
+  "n21_found": false,
+  "nodes21": 445579599,
+  "carried_over": true
+ },
+ "comparison": {
+  "usual": {
+   "name": "usual SEC-DED-DAEC, 7 check bits, 32 data bits",
+   "miscorrected": 414,
+   "nonadjacent_doubles": 703,
+   "share": 58.9,
+   "triples": {
+    "all": 59.3,
+    "adjacent": 51.4,
+    "undetected": 0
+   }
+  },
+  "odd": {
+   "name": "odd-weight zero-miscorrection code, 10 check bits, 32 data bits",
+   "miscorrected": 0,
+   "nonadjacent_doubles": 820,
+   "share": 0.0,
+   "triples": {
+    "all": 9.3,
+    "adjacent": 0.0,
+    "undetected": 0
+   }
+  }
+ },
+ "seconds": 4
+}

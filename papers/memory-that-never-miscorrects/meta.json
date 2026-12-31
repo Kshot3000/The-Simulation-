@@ -1,0 +1,8 @@
+{
+ "title": "Memory That Never Miscorrects",
+ "sub": "Nine check bits are enough to guard 32 bits of computer memory against the commonest radiation hits, without ever repairing the wrong bits. The best published design needs ten",
+ "date": "2026-12-31",
+ "shown": "31 December 2026",
+ "blurb": "Rests on computer search and computer proof. Memory chips use codes that repair one flipped bit or two side by side, and the strictest never 'repair' the wrong bits when two bits far apart flip. The best published such code needs 10 check bits for 32 data bits. We give one with 9, and one for 128 data bits with 12. By exhaustive search we prove that 8 data bits need 7 check bits and 16 need 8, so our codes for those sizes cannot be beaten. The trick is to drop the rule that every column must have an odd number of ones.",
+ "pdf": "memory-that-never-miscorrects.pdf"
+}
