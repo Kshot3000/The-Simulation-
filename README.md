@@ -9,7 +9,7 @@ You live in a simulation, and you are running it. Not on an alien computer: in y
 - **Website:** https://kshot3000.github.io/The-Simulation-/
 - **Paper with animated figures:** [on the site](https://kshot3000.github.io/The-Simulation-/paper.html)
 - **Paper as PDF:** [paper/the-inner-simulation.pdf](paper/the-inner-simulation.pdf)
-- **Shorter papers, one question each:** [papers/](papers/), starting with [What Time Costs](papers/what-time-costs/what-time-costs.pdf), [The Case for Creation](papers/the-case-for-creation/the-case-for-creation.pdf), [Chance or Creation?](papers/arguments-for-a-creator/chance-or-creation.pdf), [Entanglement, Energy and Time](papers/entanglement-energy-time/entanglement-energy-time.pdf), [An Observer's Time](papers/an-observers-time/an-observers-time.pdf), [Time Needs a Majority](papers/time-needs-a-majority/time-needs-a-majority.pdf) and [The Price of Telling Time](papers/the-price-of-telling-time/the-price-of-telling-time.pdf)
+- **Shorter papers, one question each:** [papers/](papers/), starting with [Memory That Never Miscorrects](papers/memory-that-never-miscorrects/memory-that-never-miscorrects.pdf), [What Time Costs](papers/what-time-costs/what-time-costs.pdf), [The Case for Creation](papers/the-case-for-creation/the-case-for-creation.pdf), [Chance or Creation?](papers/arguments-for-a-creator/chance-or-creation.pdf), [Entanglement, Energy and Time](papers/entanglement-energy-time/entanglement-energy-time.pdf), [An Observer's Time](papers/an-observers-time/an-observers-time.pdf), [Time Needs a Majority](papers/time-needs-a-majority/time-needs-a-majority.pdf) and [The Price of Telling Time](papers/the-price-of-telling-time/the-price-of-telling-time.pdf)
 
 ## The theory in five claims
 
@@ -52,6 +52,7 @@ python3 papers/entanglement-energy-time/many.py   # three to six moments, under 
 python3 papers/entanglement-energy-time/clock.py  # the clock's own bill, about 1.5 minutes; clock_check.py is a second route
 python3 papers/entanglement-energy-time/ground.py  # clocks with a lowest energy, seconds; ground_check.py checks uneven readings
 python3 papers/entanglement-energy-time/lab.py  # a small laboratory test, seconds; lab_check.py works out noise and run counts
+python3 papers/memory-that-never-miscorrects/tests.py  # memory codes: checks every code, quick searches; --long reruns the 7-check-bit proof (needs gcc)
 python3 papers/the-case-for-creation/tests.py   # eclipses and dark energy; seconds
 python3 papers/the-case-for-creation/weigh.py   # how the judgements change the answer
 python3 papers/arguments-for-a-creator/tests.py        # can small steps build a system that needs all its parts?
